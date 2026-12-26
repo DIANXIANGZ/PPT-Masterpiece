@@ -1,0 +1,102 @@
+# Editorial Scientific Slides — Design Tokens
+# Reverse-engineered from the 3 reference benchmark decks (Chinese STEM course report,
+# Chinese thesis proposal, and English scientific storytelling talk).
+
+preset_name: editorial_sci_warm_cool
+version: "1.0.0"
+
+canvas:
+  width_in: 13.333
+  height_in: 7.500
+  aspect_ratio: "16:9"
+  render_width_px: 1920
+  render_height_px: 1080
+  margin_left_in: 0.60
+  margin_right_in: 0.60
+  margin_top_in: 0.42
+  header_rule_y_in: 1.24
+  content_top_in: 1.44
+  content_bottom_in: 5.82
+  takeaway_y_in: 5.98
+  footer_rule_y_in: 6.80
+  footer_y_in: 6.92
+
+palette:
+  # Primary 3-color semantic system (70% navy structure / 15% terracotta focus / 15% steel support)
+  navy: "#133447"          # Titles, structure lines, primary nodes, table header, cover scrim
+  navy_deep: "#0F2B3C"     # Cover left-edge scrim anchor
+  terracotta: "#D96528"    # Focal emphasis, KPI hero numbers, takeaway line, 3rd column accent
+  terracotta_soft: "#E69B71" # Secondary warm data bar (e.g., weaker light / pair B tint)
+  steel: "#5F93AE"         # Secondary series (water / baseline), connectors, timeline rails
+  steel_light: "#C9E0EB"   # Soft diagram fills (liquid phase / translucent wash)
+
+  # Neutrals & typography
+  ink: "#263238"           # Main body text (softer than pure black)
+  muted: "#6B7278"         # Footnotes, citations, axis labels, secondary captions
+  hairline: "#C5CDD2"      # Thin horizontal/vertical structural rules
+  badge_bg: "#ECEAE4"      # Subtle warm circle fill for numbered list badges
+  white: "#FFFFFF"         # Cover text & dark-node numbers
+
+  # Background gradient stops (Tier C editorial canvas)
+  bg_warm_sand: "#F1DEC5"
+  bg_ivory: "#FAF9F6"
+  bg_ice_blue: "#D6E9F0"
+  bg_wave_warm: "#E8E2D5"
+  bg_wave_cool: "#D9E4E4"
+  bg_arc_cool: "#CEE0E6"
+
+typography:
+  zh:
+    title_font: "PingFang SC"
+    body_font: "PingFang SC"
+    kpi_font: "Georgia"
+    footer_font: "Songti SC"
+    fallback_sans: "Noto Sans SC"
+    fallback_serif: "Noto Serif SC"
+  en:
+    title_font: "Georgia"
+    body_font: "Georgia"
+    kpi_font: "Georgia"
+    footer_font: "Georgia"
+    fallback_sans: "Helvetica Neue"
+    fallback_serif: "Times New Roman"
+
+font_sizes_pt:
+  cover_title: 44
+  cover_subtitle: 20
+  cover_meta: 15
+  slide_title: 30
+  kicker: 13
+  section_heading: 19
+  body: 16
+  body_compact: 14.5
+  table_header: 14.5
+  table_cell: 13.5
+  kpi_hero: 56
+  takeaway: 20
+  footer: 10.5
+  page_num: 10.5
+
+# Hard QA thresholds enforced by validate_blueprint.py and qa_audit.py
+qa_limits:
+  min_title_pt: 24
+  min_body_pt: 13
+  min_table_pt: 12
+  min_footer_pt: 9.0
+  max_body_chars_zh_warn: 85
+  max_body_chars_zh_fail: 115
+  max_body_words_en_warn: 65
+  max_body_words_en_fail: 90
+  max_title_chars_zh: 24
+  max_title_words_en: 12
+  overlap_area_ratio_fail: 0.08
+  color_tolerance_rgb: 18
+  allowed_extra_colors:
+    - "#000000"  # sometimes default XML auto-black before explicit color
+    - "#333333"
+    - "#4A555C"
+    - "#E5E7EB"
+    - "#F4F6F8"
+    - "#D1D9DF"
+    - "#E2E8EC"
+    - "#ECEAE4"

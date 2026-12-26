@@ -1,0 +1,69 @@
+# ==============================================================================
+# PPT 开发任务书标准模板（Machine-Readable Brief Template）
+# 用法：复制本文件为 brief.yaml，填满 6 大区块后运行：
+#       python3 scripts/validate_brief.py brief.yaml
+# ==============================================================================
+
+meta:
+  project_id: "demo_project_2026"
+  title: "主标题：建议为问题句或核心研究题目"
+  subtitle: "副标题或切入视角（可选）"
+  context_label: "《课程名/会议名》汇报类型"
+  deck_type: "course_report"          # course_report | thesis_proposal | paper_talk | tech_briefing
+  language: "zh"                      # zh | en | bilingual
+  target_slides:
+    min: 8
+    max: 12
+  duration_min: 10
+  audience: "明确受众背景及他们最关心的问题"
+  presenter: "演讲人姓名"
+  team: "小组成员（可选）"
+  affiliation: "单位/学院（可选）"
+  date: "2026 年 12 月"
+
+narrative:
+  central_hook: "开场要抛出的核心问题或反直觉现象（1句话）"
+  take_home_message: "听众离场唯一必须记住的终极结论（≤25字 / ≤15词）"
+  tone: "pedagogical_clear"           # pedagogical_clear | rigorous_falsifiable | editorial_storytelling
+  story_beats:
+    - beat: 1
+      purpose: "破题/情境引入：建立直观问题意识"
+    - beat: 2
+      purpose: "核心机制/方法拆解：用可视化建立直觉"
+    - beat: 3
+      purpose: "关键数据/证据展示：定量回答核心问题"
+    - beat: 4
+      purpose: "边界/风险/延伸行动：给出适用条件与下一步"
+
+# 事实与证据底账（所有将在 PPT 出现的数字、结论、模型均须在此登记）
+ground_truth_ledger:
+  - id: "E1"
+    epistemic_tag: "VERIFIED_DATA"    # VERIFIED_DATA | LITERATURE_CITED | CONCEPTUAL_MODEL | HYPOTHESIS_UNVERIFIED
+    claim: "精确事实描述（含数值与单位）"
+    source: "教材第 XX 页表 X-X / Author et al. (2024), DOI: ..."
+    notes: "使用边界或换算口径"
+  - id: "E2"
+    epistemic_tag: "CONCEPTUAL_MODEL"
+    claim: "用于教学演示的简化示意或假设数字"
+    source: "概念示意，非实测数据"
+    notes: "页面脚注必须标注‘示意/非实测’"
+
+visual_constraints:
+  theme_preset: "editorial_sci_warm_cool"
+  slide2_photo_bridge: true
+  cover_photo:
+    source: "本地图片路径，或写明需要检索/生成的写实主题描述"
+    attribution: "作者 / 协议（如 CC BY-SA 4.0 / CC0 / 自摄）"
+  mandatory_visuals:
+    - "必须包含的关键图件 1（如 x-y 相图 / 装置示意图 / 实测柱状图）"
+
+references:
+  full_bibliography_in_notes: true
+  key_citations:
+    - id: "[1]"
+      text: "Author et al., Journal, Year, Vol, Pages. DOI: ..."
+
+red_lines:
+  - "严禁编造 ground_truth_ledger 之外的实验数据"
+  - "禁止出现带阴影的卡片盒与大段文字墙"
+  - "中英文标点与上下标严格规范"

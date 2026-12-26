@@ -1,0 +1,255 @@
+# ==============================================================================
+# End-to-End Sample: Brief + Compiled Blueprint (Ethanol-Water Azeotrope, 6-Slide Mini Demo)
+# Demonstrates exact mapping from Stage 1 Brief -> Stage 2 Blueprint -> Stage 3 PPTX -> Stage 4 QA
+# ==============================================================================
+
+brief:
+  meta:
+    project_id: "ethanol_azeotrope_demo"
+    title: "为什么反复蒸馏也得不到无水乙醇？"
+    subtitle: "从乙醇和水的汽液平衡说起"
+    context_label: "《化工热力学》结课汇报"
+    deck_type: "course_report"
+    language: "zh"
+    target_slides:
+      min: 6
+      max: 10
+    duration_min: 6
+    audience: "化工专业本科生与任课教师，重点考察相图读法与共沸概念清晰度"
+    presenter: "谢君涛"
+    team: "谢君涛 王浩名 余钊 许珂鑫"
+    date: "2026 年 12 月"
+  narrative:
+    central_hook: "为什么把乙醇水溶液反复加热蒸馏，浓度却停在 95.6% 再也提不上去？"
+    take_home_message: "先用相图判断蒸馏边界，过共沸点必须改用吸附等其他脱水方法"
+    tone: "pedagogical_clear"
+    story_beats:
+      - beat: 1
+        purpose: "用一次蒸馏建立液相 x 与汽相 y 的对照定义"
+      - beat: 2
+        purpose: "用十点阵直观感受一轮汽液富集"
+      - beat: 3
+        purpose: "展示常压共沸点 0.894 精确数据与等组成不变性"
+      - beat: 4
+        purpose: "用压力实验数据证明共沸点可移动，并总结脱水方法切换时机"
+  ground_truth_ledger:
+    - id: "E1"
+      epistemic_tag: "CONCEPTUAL_MODEL"
+      claim: "教学假设十点阵演示：液相 x=0.40 对应汽相 y=0.60，一轮增加 20 个百分点"
+      source: "教学假设 · 点数仅演示组成，非实测"
+      notes: "页脚必须显式标注非实测"
+    - id: "E2"
+      epistemic_tag: "VERIFIED_DATA"
+      claim: "0.101 MPa、78.3 °C 下乙醇-水共沸点液相与汽相摩尔分数均为 x=y=0.894（质量分数 95.6%）"
+      source: "教材第 252 页表 8-7 首行、图 8-5(c)"
+      notes: "100 mol 共沸液折合乙醇 4119 g、水 191 g"
+    - id: "E3"
+      epistemic_tag: "VERIFIED_DATA"
+      claim: "压力从 0.101 MPa 升至 2.068 MPa，共沸液相乙醇摩尔分数由 0.894 降至 0.852（降 4.2 个百分点）"
+      source: "教材第 252 页表 8-7 · 实验压力与液相组成"
+      notes: "五组数据：(0.101,0.894), (0.345,0.882), (0.690,0.874), (1.379,0.862), (2.068,0.852)"
+    - id: "E4"
+      epistemic_tag: "LITERATURE_CITED"
+      claim: "到达共沸点后可采用选择性吸附材料除水以获得无水乙醇"
+      source: "教材 §8.2.2 · 吸附除水为应用延伸"
+      notes: "明确标注为应用延伸"
+  visual_constraints:
+    theme_preset: "editorial_sci_warm_cool"
+    slide2_photo_bridge: true
+    cover_photo:
+      source: "铜蒸馏釜工业实拍图（若本地未提供则自动生成深海蓝工程质感底图）"
+      attribution: "教材 §8.2.2，第 252 页 · 图示意"
+    mandatory_visuals:
+      - "十点阵富集示意"
+      - "常压共沸点 KPI 与组成条"
+      - "压力-共沸组成散点图"
+  references:
+    full_bibliography_in_notes: true
+    key_citations:
+      - id: "[1]"
+        text: "化工热力学教材 §8.2.2，第 252–253 页，表 8-7 与图 8-5(c)。"
+  red_lines:
+    - "所有教学示意数字必须在页脚注明非实测"
+    - "禁止堆砌大段文字与阴影卡片盒"
+
+blueprint:
+  deck_meta:
+    project_id: "ethanol_azeotrope_demo"
+    title: "为什么反复蒸馏\n也得不到无水乙醇？"
+    subtitle: "从乙醇和水的汽液平衡说起"
+    context_label: "《化工热力学》结课汇报"
+    language: "zh"
+    presenter: "谢君涛"
+    team: "谢君涛 王浩名 余钊 许珂鑫"
+    date: "2026 年 12 月"
+    theme_preset: "editorial_sci_warm_cool"
+
+  visual_plan:
+    cover_photo_path: ""
+    cover_photo_attribution: "教材 §8.2.2，第 252 页 · 概念底图"
+    slide2_photo_bridge: true
+
+  slides:
+    - slide_number: 1
+      layout_id: "L01"
+      background_tier: "cover_photo_scrim"
+      title: "为什么反复蒸馏\n也得不到无水乙醇？"
+      footer_left: ""
+      epistemic_tags: []
+      evidence_ids: []
+      content:
+        subtitle: "从乙醇和水的汽液平衡说起"
+        context_label: "《化工热力学》结课汇报"
+        meta_lines:
+          - "小组成员：谢君涛 王浩名 余钊 许珂鑫"
+          - "演讲人：谢君涛"
+      speaker_notes: "开场抛出日常反直觉问题：酒精沸点比水低，为什么反复蒸馏却始终停在约 95.6%？今天从汽液平衡相图给出清晰答案。"
+
+    - slide_number: 2
+      layout_id: "L04"
+      background_tier: "gradient_warm_left"
+      title: "蒸气里多了多少乙醇？"
+      takeaway: "这一轮增加了 20 个百分点"
+      footer_left: "教学假设 · 点数仅演示组成，非实测"
+      epistemic_tags: ["CONCEPTUAL_MODEL"]
+      evidence_ids: ["E1"]
+      primary_visual:
+        type: "dot_array"
+        spec:
+          left_label: "液相  x = 0.40"
+          left_orange: 4
+          left_total: 10
+          right_label: "汽相  y = 0.60"
+          right_orange: 6
+          right_total: 10
+          legend_orange: "乙醇"
+          legend_blue: "水"
+      content:
+        heading: "每组十个点"
+        bullets:
+          - "左边四个代表乙醇"
+          - "右边六个代表乙醇"
+          - "乙醇占比从 40% 变为 60%"
+      speaker_notes: "用十点阵建立富集直觉：同样取 10 份分子，沸腾液相中乙醇占 4 份，平衡蒸气里乙醇上升到 6 份，一次平衡提升了 20 个百分点。需说明此处为教学示意数，非实测。"
+
+    - slide_number: 3
+      layout_id: "L05"
+      background_tier: "gradient_cool_left"
+      title: "89.4% 和 95.6% 为什么都对？"
+      takeaway: "同一样品，计量基准不同"
+      footer_left: "教材第 252 页表 8-7 首行换算 · 摩尔质量单位为 g/mol"
+      epistemic_tags: ["VERIFIED_DATA"]
+      evidence_ids: ["E2"]
+      primary_visual:
+        type: "stacked_bars"
+        spec:
+          bars:
+            - title: "按物质的量"
+              left_label: "乙醇  89.4%"
+              right_label: "水  10.6%"
+              left_pct: 89.4
+            - title: "按质量"
+              left_label: "乙醇  95.6%"
+              right_label: "水  4.4%"
+              left_pct: 95.6
+      content:
+        kpi_value: "95.6%"
+        kpi_label: "乙醇的质量分数"
+        lines:
+          - "取 100 mol 共沸液"
+          - "乙醇  89.4 × 46.07 ≈ 4 119 g"
+          - "水  10.6 × 18.02 ≈ 191 g"
+      speaker_notes: "解释教材与日常说法的差异：0.101 MPa 共沸点上乙醇摩尔分数是 89.4%，但乙醇摩尔质量远大于水，按质量折算后就是常说的 95.6% 工业酒精。"
+
+    - slide_number: 4
+      layout_id: "L06"
+      background_tier: "gradient_warm_left"
+      title: "再蒸一次，比例会改变吗？"
+      takeaway: "反复蒸馏仍会回到同一组成"
+      footer_left: "据教材表 8-7 首行推演 · 环图为组成示意"
+      epistemic_tags: ["VERIFIED_DATA", "CONCEPTUAL_MODEL"]
+      evidence_ids: ["E2"]
+      primary_visual:
+        type: "donut_trio"
+        spec:
+          pct: 89.4
+          labels:
+            - "平衡液相"
+            - "平衡汽相"
+            - "全部冷凝后"
+      content:
+        heading: "从共沸液开始"
+        lines:
+          - "蒸气中乙醇占 89.4%"
+          - "全部冷凝后仍占 89.4%"
+          - "同压再蒸，起点相同"
+      speaker_notes: "一旦抵达共沸组成 x=y=0.894，平衡蒸气与液相完全同浓度，全凝后组成纹丝不动，继续反复蒸馏只是在原地打转。"
+
+    - slide_number: 5
+      layout_id: "L05"
+      background_tier: "gradient_cool_left"
+      title: "改变压力，共沸组成会移动吗？"
+      takeaway: "表中压力越高，共沸液的乙醇摩尔分数越低"
+      footer_left: "教材第 252 页表 8-7 · 采用实验压力与液相组成"
+      epistemic_tags: ["VERIFIED_DATA"]
+      evidence_ids: ["E3"]
+      primary_visual:
+        type: "scatter_plot"
+        spec:
+          top_label: "共沸液相乙醇摩尔分数"
+          x_label: "压力 p / MPa"
+          y_min: 0.84
+          y_max: 0.91
+          points:
+            - [0.101, 0.894]
+            - [0.345, 0.882]
+            - [0.690, 0.874]
+            - [1.379, 0.862]
+            - [2.068, 0.852]
+      content:
+        kpi_value: "4.2"
+        kpi_label: "个百分点"
+        lines:
+          - "0.101 MPa 时，x = 0.894"
+          - "2.068 MPa 时，x = 0.852"
+          - "五个点对应不同沸点"
+      speaker_notes: "共沸组成并非固定常数，而随体系压力变化。依据教材表 8-7 五组实测数据，压力升高至 2.068 MPa 时共沸点向下移动了 4.2 个百分点。"
+
+    - slide_number: 6
+      layout_id: "L08"
+      background_tier: "gradient_warm_left"
+      title: "什么时候该换一种脱水方法？"
+      takeaway: "先用相图判断蒸馏能走到哪里"
+      footer_left: "教材 §8.2.2 · 吸附除水为应用延伸"
+      epistemic_tags: ["LITERATURE_CITED"]
+      evidence_ids: ["E4"]
+      content:
+        columns:
+          - heading: "富水侧"
+            accent: "navy"
+            items:
+              - "蒸气更富乙醇"
+              - "可通过精馏提浓"
+          - heading: "共沸点"
+            accent: "navy"
+            items:
+              - "汽液组成相同"
+              - "再蒸也难以提浓"
+          - heading: "进一步脱水"
+            accent: "terracotta"
+            items:
+              - "可考虑选择性吸附"
+              - "用吸附材料除水"
+      speaker_notes: "收束整场汇报：精馏在富水侧高效，遇到共沸点即触及热力学边界；突破边界需切换机制（如分子筛选择性吸附除水）。"
+
+    - slide_number: 7
+      layout_id: "L13"
+      background_tier: "gradient_cool_left"
+      title: "感谢聆听"
+      footer_left: "完整参考资料见备注"
+      epistemic_tags: []
+      evidence_ids: []
+      content:
+        references:
+          - "[1] 化工热力学教材 §8.2.2，第 252–253 页，表 8-7 与图 8-5(c)。"
+      speaker_notes: "感谢各位老师和同学聆听，欢迎提问交流。完整数据引自化工热力学教材第 252–253 页表 8-7 与图 8-5(c)。"

@@ -1,0 +1,50 @@
+# ==============================================================================
+# Deck Blueprint Schema Contract (Stage 2 Output -> Stage 3 Input)
+# Supports both Mode A (preset) and Mode B (custom template / custom rules)
+# Validated by scripts/validate_blueprint.py and compiled by scripts/build_deck.py
+# ==============================================================================
+
+deck_meta:
+  mode: "preset" | "custom"           # Defaults to "preset" when omitted
+  project_id: string                  # Matches brief.meta.project_id
+  title: string
+  subtitle: string                    # Optional
+  context_label: string
+  language: "zh" | "en" | "bilingual"
+  presenter: string
+  team: string                        # Optional
+  affiliation: string                 # Optional
+  date: string                        # Optional
+  theme_preset: string                # "editorial_sci_warm_cool" or "custom"
+  template_pptx: string               # Custom mode: absolute path to user .pptx template (optional)
+  inheritance_policy: string          # strict_master | layout_adapt | style_reference
+
+visual_plan:
+  cover_photo_path: string            # Optional local path (preset or custom cover)
+  cover_photo_attribution: string
+  slide2_photo_bridge: boolean
+
+slides:
+  - slide_number: integer             # 1..N strictly sequential
+    layout_id: string                 # One of L01..L13 (defines semantic content structure)
+    template_layout_index: integer    # Custom mode: index into user template.slide_layouts (optional)
+    background_tier: string           # cover_photo_scrim | photo_veil | gradient_warm_left | gradient_cool_left | template_inherited
+    section_tag: string               # Custom mode: maps slide to a brief.content_requirements.mandatory_outline section
+    kicker: string                    # Optional small label above title
+    title: string                     # Question or assertion title
+    title_accent_line: string         # Optional second line rendered in accent color
+    takeaway: string                  # Optional bottom accent conclusion sentence
+    footer_left: string               # Required on content slides (source / attribution / epistemic disclaimer)
+    epistemic_tags:
+      - "VERIFIED_DATA" | "LITERATURE_CITED" | "CONCEPTUAL_MODEL" | "HYPOTHESIS_UNVERIFIED"
+    evidence_ids:                     # Must match IDs in brief.ground_truth_ledger
+      - "E1"
+    primary_visual:
+      type: string                    # image | user_asset | dot_array | stacked_bars | donut_trio | scatter_plot | none
+      asset_id: string                # Custom mode: references brief.user_assets[].asset_id
+      asset_path: string              # Optional direct path (if type=image)
+      crop_policy: string             # preserve_full | allow_crop_fill (inherited from user_assets when asset_id set)
+      caption: string                 # Optional muted caption under visual
+      spec: object                    # Structured payload for built-in chart renderers
+    content: object                   # Layout-specific structured payload (L01..L13)
+    speaker_notes: string             # Required non-empty narration + full details/citations
