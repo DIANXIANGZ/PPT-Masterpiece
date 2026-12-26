@@ -98,7 +98,10 @@ def render_via_keynote(pptx_path: Path, out_dir: Path) -> list[Path]:
 def _pick_font(font_name: str | None, bold: bool, size_px: int, italic: bool = False):
     candidates = []
     fn = (font_name or "").lower()
-    if "times" in fn:
+    if fn in ("simhei", "simsun"):
+        file = "SimHei.ttf" if fn == "simhei" else "Simsun.ttc"
+        candidates += [f"C:/Windows/Fonts/{file}", f"/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts/{file}"]
+    elif "times" in fn:
         if bold and italic:
             candidates.append("/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf")
         elif italic:

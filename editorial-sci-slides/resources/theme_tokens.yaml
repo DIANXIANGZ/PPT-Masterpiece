@@ -47,10 +47,10 @@ palette:
 
 typography:
   zh:
-    title_font: "PingFang SC"
-    body_font: "PingFang SC"
+    title_font: "SimHei"
+    body_font: "SimSun"
     kpi_font: "Georgia"
-    footer_font: "Songti SC"
+    footer_font: "SimSun"
     fallback_sans: "Noto Sans SC"
     fallback_serif: "Noto Serif SC"
   en:

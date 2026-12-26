@@ -1186,6 +1186,26 @@ class DeckBuilder:
     def build(self, out_path: Path):
         for sdata in self.bp["slides"]:
             self.build_slide(sdata)
+        # PowerPoint uses a:ea for Chinese even when a:latin is set.
+        if self.mode == "preset" and self.lang != "en":
+            for slide in self.prs.slides:
+                for shape in slide.shapes:
+                    heading = shape.name.endswith(("title", "heading", "side_h")) or "_h_" in shape.name
+                    for run in shape._element.xpath(".//a:r"):
+                        if not re.search(r"[一-龥]", run.findtext(qn("a:t")) or ""):
+                            continue
+                        props = run.get_or_add_rPr()
+                        latin = props.find(qn("a:latin"))
+                        header = heading or (shape.has_table and latin is not None
+                                             and latin.get("typeface") == self.typo["title_font"])
+                        font = self.typo["title_font" if header else "body_font"]
+                        if latin is not None and latin.get("typeface") != self.typo["kpi_font"]:
+                            latin.set("typeface", font)
+                        ea = props.find(qn("a:ea"))
+                        if ea is None:
+                            ea = OxmlElement("a:ea")
+                            props.append(ea)
+                        ea.set("typeface", font)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         self.prs.save(str(out_path))
         tpl_note = " (template-inherited)" if self.using_template else ""

@@ -31,14 +31,14 @@
 ### 1.3 字体配对与字号阶梯
 | 场景 | 中文字体栈 (`zh`) | 英文字体栈 (`en`) | 字号 |
 | :--- | :--- | :--- | :--- |
-| 封面大标题 | PingFang SC / Source Han Sans SC Bold | Georgia / Source Serif 4 Bold | `42–46 pt` |
-| 内容页标题 | PingFang SC / Source Han Sans SC Bold | Georgia / Source Serif 4 Bold | `28–32 pt` |
+| 封面大标题 | 黑体（SimHei） | Georgia / Source Serif 4 Bold | `42–46 pt` |
+| 内容页标题 | 黑体（SimHei） | Georgia / Source Serif 4 Bold | `28–32 pt` |
 | 巨型 KPI 数字 | Georgia / Source Han Serif Bold | Georgia / Source Serif 4 Bold | `48–62 pt` |
-| 分区小标题 | PingFang SC / Noto Sans SC Bold | Georgia Bold | `18–20 pt` |
-| 正文短句 | PingFang SC / Noto Sans SC Regular | Georgia / Cambria Regular | `15–17 pt` |
-| 橙色结论栏 | PingFang SC / Noto Sans SC Bold | Georgia Bold | `19–21 pt` |
-| 表格正文 | PingFang SC Regular | Georgia Regular | `13.5–15 pt` |
-| 页脚与图注 | Songti SC / Noto Serif SC / PingFang SC | Georgia Regular | `10–11 pt` |
+| 分区小标题 | 黑体（SimHei） | Georgia Bold | `18–20 pt` |
+| 正文短句 | 宋体（SimSun） | Georgia / Cambria Regular | `15–17 pt` |
+| 橙色结论栏 | 宋体（SimSun） | Georgia Bold | `19–21 pt` |
+| 表格正文 | 宋体（SimSun） | Georgia Regular | `13.5–15 pt` |
+| 页脚与图注 | 宋体（SimSun） | Georgia Regular | `10–11 pt` |
 
 ### 1.4 三层背景编排（Background Choreography）
 - **Tier A (`cover_photo_scrim`)**：仅用于 Slide 1。全幅高清实拍领域图 + 从左（`#0F2B3C` 94% 不透明）向右（`#133447` 38% 不透明）的平滑暗蓝蒙版，确保左侧白色大标题具备高对比度，同时右侧保留真实影像质感。
