@@ -9,25 +9,26 @@ deck_meta:
   theme_preset: editorial_sci_warm_cool
 visual_plan:
   cover_photo_path: assets/glacier_cover.png
-  cover_photo_attribution: 封面：程序化极地冰川概念插画（非真实卫星影像）
+  cover_photo_attribution: 第 2 页底图为极地概念插画。封面采用 AI 生成的冰川航拍示意图。
   slide2_photo_bridge: true
 slides:
 - slide_number: 1
   layout_id: L01
   background_tier: cover_photo_scrim
-  kicker: 地球科学专题演讲 · 预设模式示例
-  title: '冰川消融与
-
-    全球气候变化'
+  bg_asset: glacier-aerial.png
+  title: 冰川消融与全球气候变化
   footer_left: ''
   epistemic_tags: []
   evidence_ids: []
   content:
-    subtitle: 从卫星影像边界识别到物质平衡误差评估
-    meta_lines:
-    - 示例讲者  ·  8 页完整示范
-    - 2026 年
-  speaker_notes: 以全幅冰川封面切入，说明本报告将区分遥感真实评估值与概念示意图。
+    subtitle: 从卫星影像到冰川质量变化
+  text_rows:
+    - {id: kicker, style: label, text: 'EARTH SCIENCE     /     02', rect_cm: [1.95, 1.35, 13, 1]}
+    - {id: cover_title, style: headline, text: 冰川消融与, rect_cm: [1.9, 5.25, 14, 2.2]}
+    - {id: climate_title, style: headline, text: 全球气候变化, rect_cm: [1.9, 7.5, 15, 2.2]}
+    - {id: subtitle_text, style: sub, text: 从卫星影像到冰川质量变化, rect_cm: [2, 10.65, 15, 1.3]}
+    - {id: series, style: label, text: '地球科学   /   冰川遥感专题', rect_cm: [2, 16.4, 14, 1]}
+  speaker_notes: 封面为 AI 生成的冰川示意图，不是卫星观测数据。本报告将区分遥感评估值与概念示意图。
 - slide_number: 2
   layout_id: L10
   background_tier: photo_veil
@@ -214,3 +215,8 @@ slides:
       century. Nature, 2021, 592, 726–731.'
     - '[2] IPCC AR6 WG1, Chapter 9: Ocean, Cryosphere and Sea Level Change, 2021.'
   speaker_notes: 感谢聆听。封面为程序化极地冰川概念插画，数据引用自 Hugonnet et al. (2021) 与 IPCC AR6。
+
+style_table:
+  headline: {pt: 52, bold: true, color: '#FFFFFF'}
+  label: {pt: 15, bold: false, color: '#DCE6EC'}
+  sub: {pt: 22, bold: false, color: '#E3F6FF'}

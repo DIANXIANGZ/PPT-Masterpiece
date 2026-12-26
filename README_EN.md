@@ -14,28 +14,25 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/example-1.png" width="100%" alt="Glacier boundaries"/><br/><strong>Glacier boundaries</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx">Download PPTX</a> · 2 slides</td>
-<td width="50%" align="center"><img src="docs/example-2.png" width="100%" alt="The lotus effect"/><br/><strong>The lotus effect</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx">Download PPTX</a> · 2 slides</td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/01_battery_preview.png" width="100%" alt="Battery materials"/><br/><strong>Battery materials</strong> · 12 slides<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx">Download PPTX</a> · <a href="./examples/01_battery_materials/qa_report.md">QA report</a></td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/02_glacier_preview.png" width="100%" alt="Glacier melt and climate change"/><br/><strong>Glacier melt and climate change</strong> · 8 slides<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/raw/refs/heads/main/examples/02_glacier_climate/Glacier_Melt_Climate_8p.pptx">Download PPTX</a> · <a href="./examples/02_glacier_climate/qa_report.md">QA report</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/slide-3.png" width="100%" alt="Ethanol distillation"/><br/><strong>Ethanol distillation</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx">Download PPTX</a> · 6 slides</td>
-<td width="50%" align="center"><img src="docs/saturn.png" width="100%" alt="Saturn’s rings"/><br/><strong>Saturn’s rings</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx">Download PPTX</a> · 2 slides</td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/03_lotus_preview.png" width="100%" alt="Lotus-inspired materials"/><br/><strong>Lotus-inspired materials</strong> · 8 slides<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx">Download PPTX</a> · <a href="./examples/03_lotus_bionics_custom/qa_report.md">QA report</a></td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/04_ai_trends_preview.png" width="100%" alt="AI industry trends"/><br/><strong>AI industry trends</strong> · 10 slides<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx">Download PPTX</a> · <a href="./examples/04_ai_industry_trends/qa_report.md">QA report</a></td>
 </tr>
 </table>
 
-The glacier, lotus and Saturn backgrounds are AI-generated. Click any image to enlarge.
+The glacier cover is an AI-generated illustration, not a satellite observation.
 
-<details>
-<summary><strong>Explore four full decks and QA reports · v1.1.0 · 38 slides</strong></summary>
+<details><summary>More examples and resources</summary>
 
-| Topic | Slides | Preview | Download | QA |
-| --- | :---: | :---: | :---: | :---: |
-| Battery materials | 12 | [Preview](./examples/previews/01_battery_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx) | [Report](./examples/01_battery_materials/qa_report.md) |
-| Glacier melt and climate change | 8 | [Preview](./examples/previews/02_glacier_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx) | [Report](./examples/02_glacier_climate/qa_report.md) |
-| Lotus-inspired materials | 8 | [Preview](./examples/previews/03_lotus_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx) | [Report](./examples/03_lotus_bionics_custom/qa_report.md) |
-| AI industry trends | 10 | [Preview](./examples/previews/04_ai_trends_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx) | [Report](./examples/04_ai_industry_trends/qa_report.md) |
-
-[View the ethanol brief and outline](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
+- [Glacier boundaries](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx)
+- [The lotus effect](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx)
+- [Ethanol distillation](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx)
+- [Saturn’s rings](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx)
+- [Glacier deck · v1.1.0 archive](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx)
+- [View the ethanol brief and outline](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
 
 </details>
 

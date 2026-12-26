@@ -10,28 +10,25 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/example-1.png" width="100%" alt="冰川的边界"/><br/><strong>冰川的边界</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx">下载 PPTX</a> · 2 页</td>
-<td width="50%" align="center"><img src="docs/example-2.png" width="100%" alt="荷叶效应"/><br/><strong>荷叶效应</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx">下载 PPTX</a> · 2 页</td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/01_battery_preview.png" width="100%" alt="新能源电池材料研究进展"/><br/><strong>新能源电池材料研究进展</strong> · 12 页<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx">下载 PPTX</a> · <a href="./examples/01_battery_materials/qa_report.md">质检报告</a></td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/02_glacier_preview.png" width="100%" alt="冰川消融与全球气候变化"/><br/><strong>冰川消融与全球气候变化</strong> · 8 页<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/raw/refs/heads/main/examples/02_glacier_climate/Glacier_Melt_Climate_8p.pptx">下载 PPTX</a> · <a href="./examples/02_glacier_climate/qa_report.md">质检报告</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/slide-3.png" width="100%" alt="乙醇蒸馏"/><br/><strong>乙醇蒸馏</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx">下载 PPTX</a> · 6 页</td>
-<td width="50%" align="center"><img src="docs/saturn.png" width="100%" alt="土星环的秘密"/><br/><strong>土星环的秘密</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx">下载 PPTX</a> · 2 页</td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/03_lotus_preview.png" width="100%" alt="仿生材料与荷叶效应"/><br/><strong>仿生材料与荷叶效应</strong> · 8 页<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx">下载 PPTX</a> · <a href="./examples/03_lotus_bionics_custom/qa_report.md">质检报告</a></td>
+<td width="50%" align="center" valign="top"><img src="./examples/previews/04_ai_trends_preview.png" width="100%" alt="人工智能产业发展趋势"/><br/><strong>人工智能产业发展趋势</strong> · 10 页<br/><a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx">下载 PPTX</a> · <a href="./examples/04_ai_industry_trends/qa_report.md">质检报告</a></td>
 </tr>
 </table>
 
-冰川、荷叶与土星背景由 AI 生成。点击图片可查看大图。
+冰川封面为 AI 生成的示意图，非实测卫星影像。
 
-<details>
-<summary><strong>查看 v1.1.0 完整案例与质检报告（4 套，共 38 页）</strong></summary>
+<details><summary>更多示例与资料</summary>
 
-| 主题 | 页数 | 预览 | 下载 | 质检 |
-| --- | :---: | :---: | :---: | :---: |
-| 新能源电池材料研究进展 | 12 | [预览](./examples/previews/01_battery_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx) | [报告](./examples/01_battery_materials/qa_report.md) |
-| 冰川消融与全球气候变化 | 8 | [预览](./examples/previews/02_glacier_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx) | [报告](./examples/02_glacier_climate/qa_report.md) |
-| 仿生材料与荷叶效应 | 8 | [预览](./examples/previews/03_lotus_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx) | [报告](./examples/03_lotus_bionics_custom/qa_report.md) |
-| 人工智能产业发展趋势 | 10 | [预览](./examples/previews/04_ai_trends_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx) | [报告](./examples/04_ai_industry_trends/qa_report.md) |
-
-[查看乙醇蒸馏示例的任务书与大纲](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
+- [冰川的边界](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx)
+- [荷叶效应](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx)
+- [乙醇蒸馏](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx)
+- [土星环的秘密](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx)
+- [冰川示例 · v1.1.0 归档版](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx)
+- [查看乙醇蒸馏示例的任务书与大纲](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
 
 </details>
 
