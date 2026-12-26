@@ -1,0 +1,53 @@
+mode: preset
+meta:
+  project_id: ex02_glacier_climate
+  title: 冰川消融与全球气候变化
+  subtitle: 从卫星遥感边界到物质平衡观测误差
+  context_label: 地球科学专题演讲 · 示例演示
+  deck_type: paper_talk
+  language: zh
+  target_slides:
+    min: 8
+    max: 10
+  duration_min: 8
+  audience: 地学与环境科学跨学科听众
+  presenter: 示例讲者
+  date: 2026 年
+narrative:
+  central_hook: 卫星如何穿透云层与碎屑覆盖，准确量化全球山地冰川的加速消融？
+  take_home_message: 遥感与实地观测相互校核，同时报告趋势与测量误差才是可靠结论
+  tone: editorial_storytelling
+  story_beats:
+  - beat: 1
+    purpose: 冰川遥感监测的宏观图景与目录
+  - beat: 2
+    purpose: 遥感边界识别与多源观测互补
+  - beat: 3
+    purpose: 时间变化曲线、测量误差与海平面影响
+ground_truth_ledger:
+- id: E1
+  epistemic_tag: LITERATURE_CITED
+  claim: IPCC AR6 评估显示 2000–2019 年全球山地冰川年均失冰约 267 ± 16 Gt/yr
+  source: Hugonnet et al., Nature 2021; IPCC AR6 WG1 Ch.9
+- id: E2
+  epistemic_tag: CONCEPTUAL_MODEL
+  claim: 冰川边界识别流程与累积物质平衡趋势示意
+  source: 遥感方法与公开评估综合示意（非原始单景影像）
+visual_constraints:
+  theme_preset: editorial_sci_warm_cool
+  slide2_photo_bridge: true
+acceptance_criteria:
+- id: AC1
+  rule: 总页数为 8 页
+  check_type: auto
+  check: slide_count
+  expected: 8
+- id: AC2
+  rule: 保留卫星观测与误差说明
+  check_type: auto
+  check: verbatim
+  expected:
+  - 267 ± 16 Gt/yr
+red_lines:
+- 严格区分示意图与真实观测评估值
+- 所有时间序列注明统计年份范围与不确定度

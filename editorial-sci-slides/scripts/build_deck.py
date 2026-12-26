@@ -31,6 +31,20 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Cm, Inches, Pt
 
 
+def set_run_fonts(run, latin_font: str, ea_font: str | None = None):
+    """Set BOTH Latin (<a:latin>) and East Asian (<a:ea>) font typefaces in PPTX XML."""
+    run.font.name = latin_font
+    rPr = run._r.get_or_add_rPr()
+    ea_name = ea_font or latin_font
+    existing_ea = rPr.find(qn("a:ea"))
+    if existing_ea is not None:
+        existing_ea.set("typeface", ea_name)
+    else:
+        ea_el = OxmlElement("a:ea")
+        ea_el.set("typeface", ea_name)
+        rPr.append(ea_el)
+
+
 def rgb(hex_str: str) -> RGBColor:
     h = hex_str.lstrip("#")
     return RGBColor(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
@@ -91,11 +105,13 @@ class DeckBuilder:
         assets_dir: Path,
         brief: dict | None = None,
         template_profile: dict | None = None,
+        brief_dir: Path | None = None,
     ):
         self.bp = bp
         self.tokens = tokens
         self.assets_dir = assets_dir
         self.brief = brief or {}
+        self.brief_dir = brief_dir
         self.tpl_profile = template_profile or {}
         self.meta = bp["deck_meta"]
         self.mode = self.meta.get("mode") or self.brief.get("mode") or "preset"
@@ -124,9 +140,12 @@ class DeckBuilder:
             or (self.brief.get("template_spec") or {}).get("template_pptx")
             or ""
         ).strip()
+        tpl_path = Path(tpl_path_str) if tpl_path_str else None
+        if tpl_path and not tpl_path.is_absolute() and self.brief_dir:
+            tpl_path = self.brief_dir / tpl_path
         self.using_template = False
-        if self.mode == "custom" and tpl_path_str and Path(tpl_path_str).exists():
-            self.prs = Presentation(tpl_path_str)
+        if self.mode == "custom" and tpl_path and tpl_path.exists():
+            self.prs = Presentation(str(tpl_path))
             clear_existing_slides(self.prs)
             self.using_template = True
             self.blank_layout = self._pick_cleanest_layout()
@@ -430,7 +449,10 @@ class DeckBuilder:
             raw_path = vis.get("asset_path") or meta_a.get("path") or ""
             p = Path(raw_path)
             if not p.is_absolute():
-                p = self.assets_dir / p
+                if self.brief_dir and (self.brief_dir / p).exists():
+                    p = self.brief_dir / p
+                else:
+                    p = self.assets_dir / p
             if p.exists():
                 crop_policy = vis.get("crop_policy") or meta_a.get("crop_policy") or "preserve_full"
                 caption = vis.get("caption") or meta_a.get("caption") or ""
@@ -1186,26 +1208,38 @@ class DeckBuilder:
     def build(self, out_path: Path):
         for sdata in self.bp["slides"]:
             self.build_slide(sdata)
-        # PowerPoint uses a:ea for Chinese even when a:latin is set.
-        if self.mode == "preset" and self.lang != "en":
+        # Ensure East Asian (<a:ea>) font is explicitly written for BOTH preset and custom modes
+        # so PowerPoint/Keynote renders exact Chinese fonts (T04) instead of falling back to system defaults.
+        if self.lang != "en":
             for slide in self.prs.slides:
                 for shape in slide.shapes:
-                    heading = shape.name.endswith(("title", "heading", "side_h")) or "_h_" in shape.name
+                    heading = shape.name.endswith(("title", "heading", "side_h", "takeaway", "quote_accent")) or "_h_" in shape.name
                     for run in shape._element.xpath(".//a:r"):
-                        if not re.search(r"[一-龥]", run.findtext(qn("a:t")) or ""):
+                        txt = run.findtext(qn("a:t")) or ""
+                        if not re.search(r"[\u4e00-\u9fff]", txt):
                             continue
                         props = run.get_or_add_rPr()
                         latin = props.find(qn("a:latin"))
-                        header = heading or (shape.has_table and latin is not None
-                                             and latin.get("typeface") == self.typo["title_font"])
-                        font = self.typo["title_font" if header else "body_font"]
+                        ea = props.find(qn("a:ea"))
+                        if self.mode == "preset":
+                            is_header = heading or (
+                                shape.has_table and latin is not None and latin.get("typeface") == self.typo["title_font"]
+                            )
+                            font = self.typo["title_font" if is_header else "body_font"]
+                        else:
+                            # Custom mode: preserve explicit run font if already set; else use effective_tokens typography
+                            cur = (ea.get("typeface") if ea is not None else None) or (latin.get("typeface") if latin is not None else None)
+                            font = cur or self.typo["title_font" if heading else "body_font"]
                         if latin is not None and latin.get("typeface") != self.typo["kpi_font"]:
                             latin.set("typeface", font)
-                        ea = props.find(qn("a:ea"))
                         if ea is None:
                             ea = OxmlElement("a:ea")
                             props.append(ea)
                         ea.set("typeface", font)
+        # Scrub personal metadata from docProps/core.xml
+        self.prs.core_properties.author = "PPT Masterpiece"
+        self.prs.core_properties.last_modified_by = ""
+        self.prs.core_properties.title = str(self.meta.get("title", "")).replace("\n", " ")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         self.prs.save(str(out_path))
         tpl_note = " (template-inherited)" if self.using_template else ""
@@ -1231,7 +1265,8 @@ def main() -> int:
         brief = b_raw.get("brief", b_raw)
     tpl_profile = yaml.safe_load(args.template_profile.open("r", encoding="utf-8")) if (args.template_profile and args.template_profile.exists()) else None
 
-    builder = DeckBuilder(bp, tokens, args.assets, brief=brief, template_profile=tpl_profile)
+    brief_dir = args.brief.parent if args.brief else None
+    builder = DeckBuilder(bp, tokens, args.assets, brief=brief, template_profile=tpl_profile, brief_dir=brief_dir)
     builder.build(args.out)
     return 0
 

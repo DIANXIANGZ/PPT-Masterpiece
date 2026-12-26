@@ -151,15 +151,17 @@ def inspect_pptx_template(pptx_path: Path) -> dict:
     }
 
 
-def inspect_user_assets(brief: dict) -> list[dict]:
+def inspect_user_assets(brief: dict, brief_dir: Path | None = None) -> list[dict]:
     results = []
     for item in brief.get("user_assets") or []:
         if not isinstance(item, dict):
             continue
         p = Path(str(item.get("path", "")))
+        if not p.is_absolute() and brief_dir is not None:
+            p = brief_dir / p
         rec = {
             "asset_id": item.get("asset_id"),
-            "path": str(p),
+            "path": str(item.get("path", "")),
             "kind": item.get("kind", "figure"),
             "usage_rule": item.get("usage_rule", "optional"),
             "crop_policy": item.get("crop_policy", "preserve_full"),
@@ -309,12 +311,16 @@ def main() -> int:
     tspec = brief.get("template_spec") or {}
     tpl_str = (tspec.get("template_pptx") or "").strip()
     tpl_profile = None
+    brief_dir = args.brief.parent
     if tpl_str:
         tpl_path = Path(tpl_str)
+        if not tpl_path.is_absolute():
+            tpl_path = brief_dir / tpl_path
         if not tpl_path.exists():
             print(f"[ERROR] Template PPTX not found: {tpl_path}", file=sys.stderr)
             return 1
         tpl_profile = inspect_pptx_template(tpl_path)
+        tpl_profile["template_pptx"] = tpl_str
     else:
         tpl_profile = {
             "template_pptx": "",
@@ -327,7 +333,7 @@ def main() -> int:
 
     tpl_profile["inheritance_policy"] = tspec.get("inheritance_policy", "layout_adapt")
     tpl_profile["declared_protected_elements"] = tspec.get("protected_elements") or []
-    tpl_profile["user_assets_audit"] = inspect_user_assets(brief)
+    tpl_profile["user_assets_audit"] = inspect_user_assets(brief, brief_dir=brief_dir)
 
     eff_tokens = merge_effective_tokens(base_tokens, tpl_profile if tpl_str else None, brief)
 

@@ -1,0 +1,216 @@
+deck_meta:
+  mode: preset
+  project_id: ex02_glacier_climate
+  title: '冰川消融与
+
+    全球气候变化'
+  language: zh
+  presenter: 示例讲者
+  theme_preset: editorial_sci_warm_cool
+visual_plan:
+  cover_photo_path: assets/glacier_cover.png
+  cover_photo_attribution: 封面：程序化极地冰川概念插画（非真实卫星影像）
+  slide2_photo_bridge: true
+slides:
+- slide_number: 1
+  layout_id: L01
+  background_tier: cover_photo_scrim
+  kicker: 地球科学专题演讲 · 预设模式示例
+  title: '冰川消融与
+
+    全球气候变化'
+  footer_left: ''
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    subtitle: 从卫星影像边界识别到物质平衡误差评估
+    meta_lines:
+    - 示例讲者  ·  8 页完整示范
+    - 2026 年
+  speaker_notes: 以全幅冰川封面切入，说明本报告将区分遥感真实评估值与概念示意图。
+- slide_number: 2
+  layout_id: L10
+  background_tier: photo_veil
+  title: 我们如何量化全球冰川正在消失多少？
+  takeaway: 先定冰川边界，再测高程与重力变化，最后核算不确定度
+  footer_left: 目录与方法框架示意 · 背景为概念冰川淡化底图，非实拍影像
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E2
+  content:
+    steps:
+    - num: '01'
+      heading: 边界识别
+      lines:
+      - 多光谱指数提取
+      - 排除季节积雪
+    - num: '02'
+      heading: 时间序列
+      lines:
+      - 1980–2020 累积量
+      - 2000 后加速信号
+    - num: '03'
+      heading: 测量误差
+      lines:
+      - 云层与表碛遮挡
+      - 密度换算不确定
+    - num: '04'
+      heading: 区域影响
+      lines:
+      - 海平面上升贡献
+      - 流域径流拐点
+  speaker_notes: 概述从卫星边界提取到误差评估的四步主线。
+- slide_number: 3
+  layout_id: L07
+  background_tier: gradient_warm_left
+  title: 三种观测手段如何互补识别冰川变化？
+  takeaway: 光学定边界、测高定厚度、重力定总质量
+  footer_left: 遥感观测方法对比 · 依据 IPCC AR6 WG1 第 9 章方法总结
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    headers:
+    - 方式
+    - 观测量
+    - 年份
+    - 主要误差源
+    rows:
+    - - 光学卫星
+      - 面积与雪线
+      - 1970s–今
+      - 云层表碛混淆
+    - - 高程 DEM
+      - 高程变化 Δh
+      - 2000–2019
+      - 密度假定插值
+    - - GRACE 重力
+      - 质量变化 Gt
+      - 2002–今
+      - 分辨率粗串扰
+    - - 实地花杆
+      - 点位净平衡
+      - 局部百年
+      - 站点稀疏偏差
+    highlight_last_col: true
+  speaker_notes: 清晰区分不同观测手段的直接物理量与误差来源，不把局部站点外推为全球实测。
+- slide_number: 4
+  layout_id: L05
+  background_tier: gradient_cool_left
+  title: 过去四十年冰川物质平衡如何演变？
+  takeaway: 2000 年后全球山地冰川消融速率呈持续加速态势
+  footer_left: 曲线为参考冰川累积趋势概念示意；267 ± 16 Gt/yr 源自 Hugonnet et al. (2021) / IPCC AR6
+  epistemic_tags:
+  - LITERATURE_CITED
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  - E2
+  primary_visual:
+    type: image
+    asset_path: figures/glacier_mass_curve.png
+  content:
+    kpi_value: '267'
+    kpi_label: 2000–2019 年均失冰 (Gt/yr)
+    lines:
+    - 文献评估：267 ± 16 Gt/yr
+    - 对应海平面上升约 0.74 mm/yr
+    - 图示阴影带表征插值不确定度
+  speaker_notes: 明确区分左侧趋势示意图与右侧 Hugonnet et al. (2021) 实测评估数值及其 ±16 Gt/yr 误差范围。
+- slide_number: 5
+  layout_id: L08
+  background_tier: gradient_warm_left
+  title: 测量误差主要藏在哪些环节？
+  takeaway: 诚实报告误差带，才能区分真实气候信号与测量噪声
+  footer_left: 观测误差来源分析 · 依据遥感冰川学文献综合
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 边界错分风险
+      accent: navy
+      items:
+      - 碎屑覆盖冰舌光谱接近裸岩
+      - 跨季影像易混入临时积雪
+    - heading: 体积转质量假设
+      accent: navy
+      items:
+      - 常假定密度 850 ± 60 kg/m^{3}
+      - 短期粒雪压实导致换算偏差
+    - heading: 空间外推偏差
+      accent: terracotta
+      items:
+      - 实地观测多集中于易达中小冰川
+      - 需用卫星全覆盖标定区域权重
+  speaker_notes: 拆解冰川学中最易被忽略的三类系统误差。
+- slide_number: 6
+  layout_id: L09
+  background_tier: gradient_cool_left
+  title: 冰川消融的双重水文与气候影响
+  takeaway: 短期径流先增后降，海平面贡献具数十年滞后
+  footer_left: 机制与影响总结 · 依据 IPCC AR6 WG1 第 9 章
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    items:
+    - num: '01'
+      heading: 海平面持续抬升
+      body: 贡献 21 世纪初约五分之一海平面上升
+    - num: '02'
+      heading: 流域径流拐点
+      body: 越过峰值后旱季补给锐减
+    - num: '03'
+      heading: 冰湖溃决风险
+      body: 终碛湖扩张威胁下游设施安全
+    quote_accent: 观测 + 误差并报
+    quote_note: 区分真实遥感观测与未来情景预测
+  speaker_notes: 解释短期增水假象与长期水资源拐点。
+- slide_number: 7
+  layout_id: L08
+  background_tier: gradient_warm_left
+  title: 研究与监测的三条核心结论
+  takeaway: 高时空分辨率卫星与实地核验并行，是未来监测基石
+  footer_left: 结论归纳 · 严格限定于已公开观测与评估口径
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 加速消融已证实
+      accent: navy
+      items:
+      - 2000–2019 失冰 267 ± 16 Gt/yr
+      - 多数区域均呈净亏损
+    - heading: 多源校准不可少
+      accent: navy
+      items:
+      - 光学定边界、DEM 与重力校质量
+      - 显著压缩单一传感器偏差
+    - heading: 报告须附时间口径
+      accent: terracotta
+      items:
+      - 影像与曲线必标年份和来源
+      - 示意图与实测图严格区分
+  speaker_notes: 收束全文三条结论。
+- slide_number: 8
+  layout_id: L13
+  background_tier: gradient_cool_left
+  title: 感谢聆听
+  footer_left: 完整观测出处与术语口径见本页备注。
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    meta_lines:
+    - 冰川消融与全球气候变化 · PPT Masterpiece 预设模式示例
+    references:
+    - '[1] Hugonnet, R. et al. Accelerated global glacier mass loss in the early twenty-first
+      century. Nature, 2021, 592, 726–731.'
+    - '[2] IPCC AR6 WG1, Chapter 9: Ocean, Cryosphere and Sea Level Change, 2021.'
+  speaker_notes: 感谢聆听。封面为程序化极地冰川概念插画，数据引用自 Hugonnet et al. (2021) 与 IPCC AR6。

@@ -1,9 +1,9 @@
-# Editorial Scientific Slides — Design Tokens
-# Reverse-engineered from the 3 reference benchmark decks (Chinese STEM course report,
-# Chinese thesis proposal, and English scientific storytelling talk).
+# Editorial Scientific Slides — Design Tokens (v1.1.0)
+# Preset mode: Chinese titles in Heiti (黑体), Chinese body in Songti (宋体).
+# Custom mode overrides via template_profile.yaml & brief.format_requirements.
 
 preset_name: editorial_sci_warm_cool
-version: "1.0.0"
+version: "1.1.0"
 
 canvas:
   width_in: 13.333
@@ -22,22 +22,19 @@ canvas:
   footer_y_in: 6.92
 
 palette:
-  # Primary 3-color semantic system (70% navy structure / 15% terracotta focus / 15% steel support)
-  navy: "#133447"          # Titles, structure lines, primary nodes, table header, cover scrim
-  navy_deep: "#0F2B3C"     # Cover left-edge scrim anchor
-  terracotta: "#D96528"    # Focal emphasis, KPI hero numbers, takeaway line, 3rd column accent
-  terracotta_soft: "#E69B71" # Secondary warm data bar (e.g., weaker light / pair B tint)
-  steel: "#5F93AE"         # Secondary series (water / baseline), connectors, timeline rails
-  steel_light: "#C9E0EB"   # Soft diagram fills (liquid phase / translucent wash)
+  navy: "#133447"
+  navy_deep: "#0F2B3C"
+  terracotta: "#D96528"
+  terracotta_soft: "#E69B71"
+  steel: "#5F93AE"
+  steel_light: "#C9E0EB"
 
-  # Neutrals & typography
-  ink: "#263238"           # Main body text (softer than pure black)
-  muted: "#6B7278"         # Footnotes, citations, axis labels, secondary captions
-  hairline: "#C5CDD2"      # Thin horizontal/vertical structural rules
-  badge_bg: "#ECEAE4"      # Subtle warm circle fill for numbered list badges
-  white: "#FFFFFF"         # Cover text & dark-node numbers
+  ink: "#263238"
+  muted: "#6B7278"
+  hairline: "#C5CDD2"
+  badge_bg: "#ECEAE4"
+  white: "#FFFFFF"
 
-  # Background gradient stops (Tier C editorial canvas)
   bg_warm_sand: "#F1DEC5"
   bg_ivory: "#FAF9F6"
   bg_ice_blue: "#D6E9F0"
@@ -47,11 +44,12 @@ palette:
 
 typography:
   zh:
+    # Preset standard (v1.1.0): Chinese titles use Heiti (黑体), body uses Songti (宋体)
     title_font: "SimHei"
     body_font: "SimSun"
     kpi_font: "Georgia"
     footer_font: "SimSun"
-    fallback_sans: "Noto Sans SC"
+    fallback_sans: "PingFang SC"
     fallback_serif: "Noto Serif SC"
   en:
     title_font: "Georgia"
@@ -77,7 +75,6 @@ font_sizes_pt:
   footer: 10.5
   page_num: 10.5
 
-# Hard QA thresholds enforced by validate_blueprint.py and qa_audit.py
 qa_limits:
   min_title_pt: 24
   min_body_pt: 13
@@ -92,7 +89,7 @@ qa_limits:
   overlap_area_ratio_fail: 0.08
   color_tolerance_rgb: 18
   allowed_extra_colors:
-    - "#000000"  # sometimes default XML auto-black before explicit color
+    - "#000000"
     - "#333333"
     - "#4A555C"
     - "#E5E7EB"

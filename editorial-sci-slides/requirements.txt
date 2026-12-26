@@ -1,0 +1,15 @@
+# PPT Masterpiece (editorial-sci-slides) Core Runtime Dependencies (Verified on Python 3.12)
+# Install via: python -m pip install -r requirements.txt
+
+PyYAML>=6.0,<7.0
+python-pptx>=1.0.0,<2.0.0
+Pillow>=10.0.0,<13.0.0
+
+# Optional PDF-to-PNG rasterization for LibreOffice rendering backend:
+#   pip install PyMuPDF>=1.24.0,<2.0.0
+#
+# External rendering backends (recommended for true-to-PowerPoint Gate B visual QA):
+#   - Cross-platform: LibreOffice (`soffice --headless --convert-to pdf`) + PyMuPDF or `pdftoppm`
+#   - macOS optional: Apple Keynote (`/Applications/Keynote.app`)
+#   Note: Built-in `pillow_preview` fallback is for quick structural layout inspection only
+#         and MUST NOT be treated as equivalent to actual PowerPoint playback verification.

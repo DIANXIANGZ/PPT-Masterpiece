@@ -1,0 +1,231 @@
+deck_meta:
+  mode: custom
+  project_id: ex03_lotus_bionics_custom
+  title: '仿生超疏水材料与
+
+    荷叶效应'
+  language: zh
+  presenter: 示例讲者
+  theme_preset: custom
+  template_pptx: template/bionics_lab_template.pptx
+  inheritance_policy: strict_master
+slides:
+- slide_number: 1
+  layout_id: L01
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 封面
+  kicker: 仿生界面材料实验室 · 自定义模板模式示例
+  title: '仿生超疏水材料与
+
+    荷叶效应'
+  footer_left: ''
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    subtitle: 从微纳双级表面结构到仿生涂层耐久性
+    meta_lines:
+    - 示例讲者  ·  自定义母版 + 原图零畸变示范
+    - 2026 年
+  speaker_notes: 本示例完整演示自定义模式：继承实验室翡翠绿-鎏金母版，保护右上角徽标与底部标识栏。
+- slide_number: 2
+  layout_id: L10
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 目录与问题
+  title: 目录：从水滴现象到仿生工程
+  takeaway: 看现象、析结构、做仿生、查耐久，四步走完材料逻辑
+  footer_left: 目录框架示意 · 仿生界面材料实验室示例
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E2
+  content:
+    steps:
+    - num: '01'
+      heading: 水滴现象
+      lines:
+      - θ > 150° 定义
+      - 自清洁滚落
+    - num: '02'
+      heading: 微纳结构
+      lines:
+      - 双级粗糙特征
+      - 气垫复合接触
+    - num: '03'
+      heading: 仿生应用
+      lines:
+      - 防污防冰涂层
+      - 油水分离膜
+    - num: '04'
+      heading: 耐久瓶颈
+      lines:
+      - 磨损破坏微结构
+      - 抗压失效边界
+  speaker_notes: 介绍四段汇报路线。
+- slide_number: 3
+  layout_id: L08
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 水滴现象
+  title: 光滑蜡面与荷叶表面的润湿差异
+  takeaway: 仅靠低表面能化学涂层最高约 120°，突破 150° 必须靠粗糙度
+  footer_left: 依据界面润湿经典理论 (Young / Wenzel / Cassie-Baxter)
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 光滑低能表面
+      accent: navy
+      items:
+      - 平整蜡膜接触角约 105°–120°
+      - 水滴粘附不易滚落
+    - heading: Wenzel 浸润态
+      accent: navy
+      items:
+      - 液体渗入微沟槽钉扎
+      - 接触角大但滚动阻力高
+    - heading: Cassie-Baxter 态
+      accent: terracotta
+      items:
+      - 水滴悬于微乳突与空气垫上
+      - 接触角 > 150° 且滚动角 < 10°
+  speaker_notes: 阐明为什么单靠化学氟化/蜡质不足以实现荷叶般的低粘附滚落。
+- slide_number: 4
+  layout_id: L03
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 微纳结构机理
+  title: 荷叶微纳双级结构如何托起水滴？
+  takeaway: 微米乳突与纳米蜡毛共同锁住空气垫，大幅削减固-液接触面积
+  footer_left: 依据 Barthlott & Neinhuis (1997) 结构特征重绘 · 概念示意，非电镜实拍
+  epistemic_tags:
+  - LITERATURE_CITED
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  - E2
+  primary_visual:
+    type: user_asset
+    asset_id: A1
+  content:
+    steps:
+    - num: '01'
+      heading: ''
+      text: 微米乳突（5–15 μm）：撑起主骨架，降低水滴宏观接触率
+    - num: '02'
+      heading: ''
+      text: 纳米蜡毛（100–300 nm）：在微突表面二次防渗，稳住空气垫
+    - num: '03'
+      heading: ''
+      text: Cassie-Baxter 复合界面：水滴近球形滚落并粘附带走微尘
+  speaker_notes: 核心图文对应页：左侧原图 A1 保持完整比例零裁切，右侧三条编号逐一与图内微米乳突、纳米蜡毛与空气垫对应。
+- slide_number: 5
+  layout_id: L07
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 仿生应用与耐久
+  title: 典型仿生超疏水应用与工况要求
+  takeaway: 不同场景对透光、耐冲刷与耐候性的约束差异大
+  footer_left: 仿生涂层工程应用综述 · 综合公开文献归纳
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    headers:
+    - 场景
+    - 核心收益
+    - 制备方法
+    - 工程约束
+    rows:
+    - - 光伏自清洁
+      - 减少积灰水渍
+      - 纳米粒子喷涂
+      - 高透光抗紫外
+    - - 叶片防覆冰
+      - 延缓结冰粘附
+      - 激光织构修饰
+      - 霜冻易转浸润态
+    - - 油水分离膜
+      - 高通量选择分离
+      - 金属网刻蚀
+      - 表面活性剂污染
+    highlight_last_col: true
+  speaker_notes: 横向梳理三大代表应用及各自最现实的工程短板。
+- slide_number: 6
+  layout_id: L09
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 仿生应用与耐久
+  title: 仿生超疏水涂层的耐久性瓶颈
+  takeaway: 荷叶可生物再生，人造微结构磨平即永久失效
+  footer_left: 耐久性挑战分析 · 界面材料工程实践归纳
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    items:
+    - num: '01'
+      heading: 微凸起机械脆弱
+      body: 砂砾擦拭极易压垮微米乳突
+    - num: '02'
+      heading: 高压水击穿气垫
+      body: 雨滴冲击诱发 Cassie→Wenzel 转变
+    - num: '03'
+      heading: 低能层化学老化
+      body: 紫外与酸雨降解疏水基团
+    quote_accent: 铠甲微结构 + 自修复
+    quote_note: 用硬质微框架保护内部脆弱纳米层
+  speaker_notes: 指出生物体自愈与工程涂层的本质差异，以及铠甲结构等新思路。
+- slide_number: 7
+  layout_id: L08
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 结论与致谢
+  title: 核心结论与工程选型建议
+  takeaway: 先评估机械磨损与润湿转变风险，再决定是否采用超疏水方案
+  footer_left: 阶段总结 · 仿生界面材料实验室
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 机理本质
+      accent: navy
+      items:
+      - 低表面能 + 双级微纳粗糙
+      - 缺一不可形成稳态空气垫
+    - heading: 应用边界
+      accent: navy
+      items:
+      - 低磨损轻冲刷场景率先落地
+      - 强磨损环境须配铠甲骨架
+    - heading: 评价规范
+      accent: terracotta
+      items:
+      - 同时报告接触角与滚动角
+      - 必测耐磨循环后衰减曲线
+  speaker_notes: 总结机理、应用边界与测试评价规范。
+- slide_number: 8
+  layout_id: L13
+  template_layout_index: 6
+  background_tier: template_inherited
+  section_tag: 结论与致谢
+  title: 感谢聆听
+  footer_left: 本演示严格继承自定义母版与保护区规范 · 详见备注
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    meta_lines:
+    - 仿生界面材料实验室  ·  自定义模式完整示例
+    references:
+    - '[1] Barthlott, W. & Neinhuis, C. Purity of the sacred lotus, or escape from
+      contamination in biological surfaces. Planta, 1997, 202, 1–8.'
+    - '[2] Wang, D. et al. Design of robust superhydrophobic surfaces. Nature, 2020,
+      582, 55–59.'
+  speaker_notes: 感谢聆听。本示例演示自定义模式下母版继承、保护区避让、强制原图零畸变与结构化 AC 逐条验收。

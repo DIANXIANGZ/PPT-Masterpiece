@@ -1,5 +1,5 @@
 # ==============================================================================
-# PPT 开发任务书标准模板 — 自定义模式（Custom Mode Brief Template）
+# PPT 开发任务书标准模板 — 自定义模式（Custom Mode Brief Template, v1.1.0）
 # 适用场景：用户提供自有 .pptx 模版、本地素材图、自定义格式/配色/字体或固定大纲要求
 # 校验命令：python3 scripts/validate_brief.py brief_custom.yaml
 # ==============================================================================
@@ -18,18 +18,18 @@ meta:
     max: 15
   duration_min: 10
   audience: "明确评审/听众画像与最关注的问题"
-  presenter: "汇报人"
-  affiliation: "单位/学院"
+  presenter: "示例讲者"
+  affiliation: "示例单位"
   date: "2026 年 12 月"
 
 # ---------- 自定义区块 1：模版继承契约 ----------
 template_spec:
-  template_pptx: ""                   # 填入用户 .pptx 模版绝对路径；若无模版则留空 ""
+  template_pptx: ""                   # 填入用户 .pptx 模版路径；若无模版则留空 ""
   inheritance_policy: "strict_master" # strict_master | layout_adapt | style_reference
   protected_elements:
     - "右上角机构 Logo"
     - "底部固定标识栏"
-  layout_mapping_hints:               # 可选：留空则由 Agent 根据 inspect_template.py 自动映射
+  layout_mapping_hints:
     cover: 0
     content: 1
     closing: 0
@@ -37,29 +37,29 @@ template_spec:
 # ---------- 自定义区块 2：用户素材资产台账 ----------
 user_assets:
   - asset_id: "A1"
-    path: "/abs/path/to/figure1.png"
+    path: "assets/figure1.png"
     kind: "figure"                    # figure | photo | logo | table_data | icon
     usage_rule: "mandatory"           # mandatory (必须落位) | optional
     crop_policy: "preserve_full"      # preserve_full (严禁裁切变形) | allow_crop_fill
     target_slide_hint: "核心实验结果页"
     caption: "图 1  实验曲线说明"
-    attribution: "本课题组实测"
+    attribution: "课题组实测"
 
-# ---------- 自定义区块 3：自定义格式契约（覆盖默认 theme_tokens.yaml） ----------
+# ---------- 自定义区块 3：自定义格式契约（优先级：用户要求 > 模版 > 预设默认） ----------
 format_requirements:
   aspect_ratio: "inherit_template"    # inherit_template | 16:9 | 4:3
-  palette_override:                   # 填 HEX 色值，或填 inherit_template / 留空沿用基准
-    navy: "#8B1A1A"                   # 例：校徽深红作为主色
-    terracotta: "#C58B2A"             # 例：鎏金作为强调色
+  palette_override:
+    navy: "#8B1A1A"
+    terracotta: "#C58B2A"
     steel: "#4E6E81"
     ink: "#222222"
     muted: "#666666"
-  typography_override:                # 留空则沿用模版或默认字体
-    title_font: "PingFang SC"
-    body_font: "PingFang SC"
+  typography_override:
+    title_font: "STHeiti"
+    body_font: "Songti SC"
     min_title_pt: 24
     min_body_pt: 14
-  density_override:                   # 留空则沿用默认密度红线
+  density_override:
     max_body_chars_zh_warn: 95
     max_body_chars_zh_fail: 130
   chrome_requirements:
@@ -69,7 +69,7 @@ format_requirements:
     show_page_num: true
     page_num_format: "padded"         # padded (02 / 10) | simple (2)
 
-# ---------- 自定义区块 4：自定义内容契约与验收标准 ----------
+# ---------- 自定义区块 4：自定义内容契约与结构化验收标准 (v1.1.0) ----------
 content_requirements:
   mandatory_outline:
     - section: "研究背景与意义"
@@ -81,16 +81,37 @@ content_requirements:
   verbatim_phrases:
     - "填写必须一字不差保留的课题名称、定义或机构全称"
 
+# v1.1.0 逐条证据化验收标准：
+#   - 保留 id、rule、check_type (auto | visual | manual)
+#   - 新增 check (slide_count | verbatim | outline_order | required_assets) 与 expected
+#   - 旧版未填写 check 的自由文本规则仍可读取，但在质检报告中强制标为 PENDING（待人工核验），绝不猜测自动通过
 acceptance_criteria:
   - id: "AC1"
-    rule: "完整继承提供的 .pptx 模版母版与 Logo，任何新增文字/图片不得遮挡 Logo"
-    check_type: "auto"                # auto | visual | manual
+    rule: "演示文稿总页数必须恰好为 8 页"
+    check_type: "auto"
+    check: "slide_count"
+    expected: 8
   - id: "AC2"
-    rule: "所有 usage_rule=mandatory 的用户原图 100% 放入且无拉伸裁切变形"
+    rule: "必选原图 A1 完整落位且未裁切拉伸"
     check_type: "auto"
+    check: "required_assets"
+    expected: ["A1"]
   - id: "AC3"
-    rule: "按 mandatory_outline 顺序覆盖所有必填章节并保留全部 verbatim_phrases"
+    rule: "章节标题按研究背景、实验结果、结论顺序排列"
     check_type: "auto"
+    check: "outline_order"
+    expected:
+      - {section: "研究背景", keywords: ["背景", "问题"]}
+      - {section: "实验结果", keywords: ["实验", "结果"]}
+      - {section: "结论与展望", keywords: ["结论", "总结"]}
+  - id: "AC4"
+    rule: "保留指定原句（不含备注）"
+    check_type: "auto"
+    check: "verbatim"
+    expected: ["示例单位"]
+  - id: "AC5"
+    rule: "逐页视觉复核：校徽无遮挡、中文字体与对比度清晰"
+    check_type: "visual"
 
 narrative:
   central_hook: "开场核心问题（1 句话）"

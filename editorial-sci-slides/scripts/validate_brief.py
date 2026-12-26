@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Gate 1 Validator: Validate a Stage 1 PPT Development Brief (brief.yaml).
-Supports BOTH Mode A (`preset`) and Mode B (`custom`: user PPTX template,
-user assets, custom formatting requirements, custom outlines & acceptance criteria).
+Gate 1 Validator: Validate a Stage 1 PPT Development Brief (brief.yaml) — v1.1.0.
+Supports BOTH Mode A (`preset`) and Mode B (`custom`).
 
-Exit codes:
-  0 = PASS (0 errors; warnings allowed)
-  1 = FAIL (1 or more blocking errors)
+v1.1.0 Acceptance Criteria Validation:
+  - Preserves backward compatibility with legacy free-text rules (without `check`).
+  - Enforces unique `id`, valid `check_type` (auto | visual | manual).
+  - For `check: slide_count`, validates `expected` is a positive integer (> 0, non-bool).
+  - Unknown `check` values emit a warning (and will be marked PENDING in qa_audit.py, never auto-passed).
 """
 
 import argparse
@@ -28,6 +29,8 @@ VALID_INHERITANCE = {"strict_master", "layout_adapt", "style_reference"}
 VALID_ASSET_KINDS = {"figure", "photo", "logo", "table_data", "icon"}
 VALID_USAGE_RULES = {"mandatory", "optional"}
 VALID_CROP_POLICIES = {"preserve_full", "allow_crop_fill"}
+VALID_CHECK_TYPES = {"auto", "visual", "manual"}
+KNOWN_STRUCTURED_CHECKS = {"slide_count", "verbatim", "outline_order", "required_assets"}
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 PLACEHOLDER_MARKERS = ("暂定", "精确事实描述", "明确受众背景", "开场要抛出", "填写必须一字不差", "/abs/path/to/")
 
@@ -38,8 +41,70 @@ def is_placeholder(text: str) -> bool:
     return any(m in text for m in PLACEHOLDER_MARKERS)
 
 
-def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str]):
-    # 1. template_spec
+def resolve_path(raw: str, base_dir: Path | None) -> Path:
+    p = Path(raw)
+    if p.is_absolute() or base_dir is None:
+        return p
+    return base_dir / p
+
+
+def validate_acceptance_criteria(acs, errors: list[str], warnings: list[str], mode: str):
+    if acs is None:
+        if mode == "custom":
+            warnings.append("Custom mode brief has no `acceptance_criteria`. Adding AC1..ACn enables Gate C sign-off.")
+        return
+    if not isinstance(acs, list):
+        errors.append("`acceptance_criteria` must be a list.")
+        return
+    if len(acs) == 0 and mode == "custom":
+        warnings.append("Custom mode brief has empty `acceptance_criteria`.")
+        return
+
+    seen_ac = set()
+    for idx, ac in enumerate(acs, 1):
+        if not isinstance(ac, dict) or not ac.get("id") or not ac.get("rule"):
+            errors.append(f"acceptance_criteria[{idx}] must specify `id` and `rule`.")
+            continue
+        cid = str(ac["id"]).strip()
+        if cid in seen_ac:
+            errors.append(f"Duplicate acceptance_criteria id: `{cid}`.")
+            continue
+        seen_ac.add(cid)
+
+        ctype = ac.get("check_type", "manual")
+        if ctype not in VALID_CHECK_TYPES:
+            errors.append(
+                f"acceptance_criteria[{cid}].check_type `{ctype}` invalid; must be one of {sorted(VALID_CHECK_TYPES)}."
+            )
+
+        chk = ac.get("check")
+        if chk is not None:
+            chk_str = str(chk).strip()
+            if chk_str not in KNOWN_STRUCTURED_CHECKS:
+                warnings.append(
+                    f"acceptance_criteria[{cid}].check `{chk_str}` is not a built-in check "
+                    f"({sorted(KNOWN_STRUCTURED_CHECKS)}); QA will mark it PENDING for manual verification."
+                )
+            elif chk_str == "slide_count":
+                exp = ac.get("expected")
+                if isinstance(exp, bool) or not isinstance(exp, int) or exp <= 0:
+                    errors.append(
+                        f"acceptance_criteria[{cid}] (`slide_count`) requires `expected` to be a positive integer, got `{exp}`."
+                    )
+            elif chk_str in ("verbatim", "outline_order", "required_assets"):
+                exp = ac.get("expected")
+                if exp is not None and not isinstance(exp, (str, list)):
+                    errors.append(
+                        f"acceptance_criteria[{cid}] (`{chk_str}`) `expected` must be a string or list."
+                    )
+        elif ctype == "auto":
+            warnings.append(
+                f"acceptance_criteria[{cid}] has `check_type: auto` without a structured `check` field; "
+                "legacy free-text rule will be preserved and marked PENDING (never guessed)."
+            )
+
+
+def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str], base_dir: Path | None):
     tspec = brief.get("template_spec")
     if isinstance(tspec, dict):
         policy = tspec.get("inheritance_policy", "layout_adapt")
@@ -47,13 +112,12 @@ def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str]
             errors.append(f"template_spec.inheritance_policy `{policy}` invalid; use {sorted(VALID_INHERITANCE)}.")
         tpl = (tspec.get("template_pptx") or "").strip()
         if tpl:
-            p = Path(tpl)
+            p = resolve_path(tpl, base_dir)
             if not p.exists():
                 errors.append(f"template_spec.template_pptx not found: `{tpl}`.")
             elif p.suffix.lower() != ".pptx":
                 errors.append(f"template_spec.template_pptx must be a .pptx file: `{tpl}`.")
 
-    # 2. user_assets
     assets = brief.get("user_assets")
     if assets is not None:
         if not isinstance(assets, list):
@@ -84,13 +148,12 @@ def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str]
                 apath = str(item.get("path") or "").strip()
                 if not apath or is_placeholder(apath):
                     errors.append(f"user_assets[{aid or idx}].path is empty or placeholder.")
-                elif not Path(apath).exists():
+                elif not resolve_path(apath, base_dir).exists():
                     if usage == "mandatory":
                         errors.append(f"Mandatory user asset `{aid}` file not found: `{apath}`.")
                     else:
                         warnings.append(f"Optional user asset `{aid}` file not found: `{apath}`.")
 
-    # 3. format_requirements
     fmt = brief.get("format_requirements")
     if isinstance(fmt, dict):
         ar = fmt.get("aspect_ratio", "inherit_template")
@@ -102,29 +165,14 @@ def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str]
                 if v and v != "inherit_template" and not HEX_RE.match(str(v)):
                     errors.append(f"format_requirements.palette_override.{k} `{v}` must be a 6-digit HEX (e.g. #8B1A1A).")
 
-    # 4. content_requirements
     creq = brief.get("content_requirements")
     if isinstance(creq, dict):
         for idx, vp in enumerate(creq.get("verbatim_phrases") or [], 1):
             if is_placeholder(str(vp)):
                 warnings.append(f"content_requirements.verbatim_phrases[{idx}] appears to contain placeholder text.")
 
-    # 5. acceptance_criteria
-    acs = brief.get("acceptance_criteria")
-    if not isinstance(acs, list) or len(acs) == 0:
-        warnings.append("Custom mode brief has no `acceptance_criteria`. Adding AC1..ACn enables Gate C contract sign-off.")
-    else:
-        seen_ac = set()
-        for idx, ac in enumerate(acs, 1):
-            if not isinstance(ac, dict) or not ac.get("id") or not ac.get("rule"):
-                errors.append(f"acceptance_criteria[{idx}] must specify `id` and `rule`.")
-            elif ac["id"] in seen_ac:
-                errors.append(f"Duplicate acceptance_criteria id: `{ac['id']}`.")
-            else:
-                seen_ac.add(ac["id"])
 
-
-def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
+def validate_brief(data: dict, base_dir: Path | None = None) -> tuple[list[str], list[str], str]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -136,7 +184,6 @@ def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
     if mode not in VALID_MODES:
         errors.append(f"`mode` must be one of {sorted(VALID_MODES)}, got `{mode}`.")
 
-    # 1. Meta section
     meta = brief.get("meta")
     if not isinstance(meta, dict):
         errors.append("Missing required section: `meta`.")
@@ -160,7 +207,6 @@ def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
             if not (isinstance(ts["min"], int) and isinstance(ts["max"], int) and 3 <= ts["min"] <= ts["max"] <= 60):
                 errors.append("meta.target_slides min/max must satisfy 3 <= min <= max <= 60.")
 
-    # 2. Narrative section
     narrative = brief.get("narrative")
     if not isinstance(narrative, dict):
         errors.append("Missing required section: `narrative`.")
@@ -175,7 +221,6 @@ def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
         if not isinstance(beats, list) or len(beats) < 3:
             errors.append("narrative.story_beats must contain at least 3 logical beats.")
 
-    # 3. Ground truth ledger
     ledger = brief.get("ground_truth_ledger")
     if not isinstance(ledger, list) or len(ledger) == 0:
         errors.append("Missing or empty `ground_truth_ledger`: register at least 1 verifiable claim or model.")
@@ -204,9 +249,8 @@ def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
             if not item.get("source"):
                 errors.append(f"ground_truth_ledger[{eid or idx}] missing `source` (required for traceability).")
 
-    # 4. Mode-specific validation
     if mode == "custom":
-        validate_custom_sections(brief, errors, warnings)
+        validate_custom_sections(brief, errors, warnings, base_dir)
     else:
         vc = brief.get("visual_constraints")
         if not isinstance(vc, dict):
@@ -216,7 +260,8 @@ def validate_brief(data: dict) -> tuple[list[str], list[str], str]:
             if isinstance(cp, dict) and cp.get("source") and not cp.get("attribution"):
                 warnings.append("visual_constraints.cover_photo has `source` but no `attribution` for Slide 2 footer.")
 
-    # 5. Red lines
+    validate_acceptance_criteria(brief.get("acceptance_criteria"), errors, warnings, mode)
+
     rl = brief.get("red_lines")
     if not isinstance(rl, list) or len(rl) == 0:
         warnings.append("No `red_lines` specified. Consider adding explicit epistemic or style guardrails.")
@@ -236,7 +281,7 @@ def main() -> int:
     with args.brief_path.open("r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
-    errors, warnings, mode = validate_brief(data)
+    errors, warnings, mode = validate_brief(data, base_dir=args.brief_path.parent)
 
     print(f"=== Gate 1 Brief Validation ({mode} mode): {args.brief_path.name} ===")
     for w in warnings:

@@ -1,0 +1,346 @@
+deck_meta:
+  mode: preset
+  project_id: ex01_battery_materials
+  title: '高比能锂离子电池
+
+    材料研究进展'
+  language: zh
+  presenter: 示例讲者
+  theme_preset: editorial_sci_warm_cool
+visual_plan:
+  cover_photo_path: ''
+  cover_photo_attribution: 程序化抽象封面
+  slide2_photo_bridge: false
+slides:
+- slide_number: 1
+  layout_id: L01
+  background_tier: cover_photo_scrim
+  kicker: 新能源材料专题综述 · 预设模式示例
+  title: '高比能锂离子电池
+
+    材料研究进展'
+  footer_left: ''
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    subtitle: 从容量瓶颈到界面稳定性的横向比较
+    meta_lines:
+    - 示例讲者  ·  12 页完整示范
+    - 2026 年
+  speaker_notes: 开场引出高比能电池材料在容量、寿命与安全之间的系统约束。
+- slide_number: 2
+  layout_id: L10
+  background_tier: gradient_warm_left
+  title: 目录与汇报主线
+  takeaway: 先定口径，再比路线，最后落回待验证工程边界
+  footer_left: 全套共四部分 · 预设模式目录示意
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E3
+  content:
+    steps:
+    - num: '01'
+      heading: 问题切入
+      lines:
+      - 能量密度约束
+      - 容量-寿命矛盾
+    - num: '02'
+      heading: 正负极对比
+      lines:
+      - 主流正极横向表
+      - 硅碳负极膨胀
+    - num: '03'
+      heading: 失效与调控
+      lines:
+      - 相变与产气
+      - 表界面修饰
+    - num: '04'
+      heading: 待验证问题
+      lines:
+      - 工况一致性
+      - 中试放大边界
+  speaker_notes: 介绍四段逻辑结构，强调本汇报严格标注测试条件，不做跨条件排名。
+- slide_number: 3
+  layout_id: L09
+  background_tier: gradient_cool_left
+  title: 为什么单看克容量会误判材料？
+  takeaway: 电芯指标受电压、压实与首效共同制约
+  footer_left: 基础电化学能量密度关系 · 概念示意
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E3
+  content:
+    items:
+    - num: '01'
+      heading: 半/全电池口径不同
+      body: 锂片过量掩盖首周锂损耗
+    - num: '02'
+      heading: 倍率载量改变实测
+      body: 0.1C 扣电不能外推快充
+    - num: '03'
+      heading: 体积能量密度受限
+      body: 低振实密度限制装机上限
+    quote_accent: 禁止跨条件直接排名
+    quote_note: 同类对比必标倍率、电压与出处
+  speaker_notes: 说明材料评价常见误区，建立后续横向比较的严格口径。
+- slide_number: 4
+  layout_id: L05
+  background_tier: gradient_warm_left
+  title: 主流正极处于怎样的容量-电压区间？
+  takeaway: 高镍与富锂提升比容量，但抬高界面副反应风险
+  footer_left: 来源：公开锂电正极综述典型区间（0.1C 扣电口径）· 概念示意
+  epistemic_tags:
+  - LITERATURE_CITED
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  - E3
+  primary_visual:
+    type: image
+    asset_path: figures/battery_scatter.png
+  content:
+    kpi_value: '205'
+    kpi_label: NCM811 典型比容量 (mAh/g)
+    lines:
+    - LFP 约 160 mAh/g · 3.4 V
+    - NCM811 约 205 mAh/g · 3.8 V
+    - 富锂锰基 > 240 mAh/g
+  speaker_notes: 借助散点图展示不同正极材料在比容量与工作电压上的分布区间。
+- slide_number: 5
+  layout_id: L07
+  background_tier: gradient_cool_left
+  title: 四类代表性电极材料的横向比较
+  takeaway: 无全能材料，选型取决于寿命、成本与安全权重
+  footer_left: 来源：公开锂电综述典型值（扣电 0.1C 口径）；不同载量温度禁止跨条件排名
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  - E2
+  content:
+    headers:
+    - 体系
+    - 比容量 (mAh/g)
+    - 测试口径
+    - 核心局限
+    rows:
+    - - LFP
+      - 155–165
+      - 0.1C · 2.5–3.65 V
+      - 能量密度上限低
+    - - NCM811
+      - 200–210
+      - 0.1C · 2.8–4.3 V
+      - 微裂纹与产气
+    - - 富锂 LMR
+      - 240–260
+      - 0.1C · 2.0–4.8 V
+      - 首效低与压降
+    - - 硅碳 Si/C
+      - 450–650
+      - 0.1C · 0.01–1.5 V
+      - 膨胀致 SEI 破裂
+    highlight_last_col: true
+  speaker_notes: 本页作为核心横向对比表，明确列出单位、测试倍率、截止电压与局限，避免脱离条件的排名。
+- slide_number: 6
+  layout_id: L06
+  background_tier: gradient_warm_left
+  title: 硅基负极的高容量代价是什么？
+  takeaway: 高比容量伴随剧烈体积变化，需用纳米化与碳骨架缓冲
+  footer_left: 来源：硅负极理论值 (Li15Si4) 与文献体积膨胀率 · 环图仅示意保持率对比
+  epistemic_tags:
+  - LITERATURE_CITED
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E2
+  primary_visual:
+    type: donut_trio
+    spec:
+      pct: 85.0
+      labels:
+      - 低硅掺杂
+      - 多孔硅碳
+      - 预锂化补救
+  content:
+    heading: 300% 体积膨胀引发连锁失效
+    lines:
+    - 颗粒粉化导致导电网络断裂
+    - SEI 膜反复破碎持续消耗活性锂
+    - 工业端常以 5%–10% 掺硅折中
+  speaker_notes: 解析硅负极从 3579 mAh/g 理论容量到工业掺硅折中的工程逻辑。
+- slide_number: 7
+  layout_id: L08
+  background_tier: gradient_cool_left
+  title: 高电压与高镍体系的三类主要失效机制
+  takeaway: 晶格应力、表界面副反应与过渡金属溶出相互耦合
+  footer_left: 依据高镍三元失效机制综述归纳
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 体相结构退化
+      accent: navy
+      items:
+      - H2→H3 相变引发各向异性收缩
+      - 二次颗粒晶界产生微裂纹
+    - heading: 表界面副反应
+      accent: navy
+      items:
+      - 表层岩盐相生长推高阻抗
+      - 晶格氧析出加剧电解液氧化
+    - heading: 正负极串扰
+      accent: terracotta
+      items:
+      - 过渡金属溶出迁移至负极
+      - 破坏石墨/硅表面 SEI 稳定性
+  speaker_notes: 归纳三类耦合失效机制，为下一节表面与体相调控方案提供靶点。
+- slide_number: 8
+  layout_id: L11
+  background_tier: gradient_warm_left
+  title: 四类材料改性策略的作用层级
+  takeaway: 体相掺杂稳骨架，表面包覆阻副反应，电解液调界面
+  footer_left: 改性路线层级归类 · 概念示意
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E3
+  content:
+    quadrants:
+    - heading: 体相掺杂
+      body: 抑制相变应力与阳离子混排
+    - heading: 表面包覆
+      body: 构建人工导离子隔离层
+    - heading: 单晶化形貌
+      body: 消除内部晶界减少微裂纹
+    - heading: 电解液添加剂
+      body: 原位构筑致密 CEI / SEI
+    hero_symbol: 体相 + 界面
+    hero_caption: '多尺度协同
+
+      而非单一手段'
+  speaker_notes: 用 2x2 矩阵梳理材料合成、形貌工程与电解液配方的分工。
+- slide_number: 9
+  layout_id: L05
+  background_tier: gradient_cool_left
+  title: 实验室扣电指标为何在量产电芯中折损？
+  takeaway: 高面载量与低注液系数显著放大极化与老化差异
+  footer_left: 工程放大典型约束对比 · 教学示意
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E3
+  primary_visual:
+    type: stacked_bars
+    spec:
+      bars:
+      - title: 实验室扣式半电池（低载量）
+        left_label: 活性物质 70%
+        right_label: 非活性 30%
+        left_pct: 70.0
+      - title: 车规软包全电池（高载量）
+        left_label: 活性物质 94%
+        right_label: 非活性 6%
+        left_pct: 94.0
+  content:
+    kpi_value: 3×
+    kpi_label: 面载量提升带来的传输考验
+    lines:
+    - 工业极片面载量常 > 15 mg/cm^{2}
+    - 电解液用量压缩至 < 3 g/Ah
+    - 必须补充全电池循环验证
+  speaker_notes: 说明从扣电论文数据到工程电芯验证之间的鸿沟。
+- slide_number: 10
+  layout_id: L08
+  background_tier: gradient_warm_left
+  title: 当前尚待验证的三项开放科学问题
+  takeaway: 明确未验证边界，比给出乐观预测更有研究价值
+  footer_left: 开放问题清单 · 均属待验证假设，非已有定论
+  epistemic_tags:
+  - HYPOTHESIS_UNVERIFIED
+  evidence_ids:
+  - E4
+  content:
+    columns:
+    - heading: 宽温域界面演进
+      accent: navy
+      items:
+      - -20 °C 快充析锂边界待定
+      - 高温存储产气机制需原位表征
+    - heading: 全固态固-固接触
+      accent: navy
+      items:
+      - 低堆压下循环保持率待验证
+      - 界面空间电荷层定量模型不足
+    - heading: 回收再生一致性
+      accent: terracotta
+      items:
+      - 直接修复正极批次稳定性待验
+      - 全生命周期碳足迹需统一核算
+  speaker_notes: 按说明书要求，专门提出尚未解决、仍需实验与中试验证的问题。
+- slide_number: 11
+  layout_id: L12
+  background_tier: gradient_cool_left
+  title: 材料筛选到全电池验证的阶段路线
+  takeaway: 先统一基础口径，再投入高成本软包验证
+  footer_left: 拟定研发验证里程碑示意 · 非已执行记录
+  epistemic_tags:
+  - HYPOTHESIS_UNVERIFIED
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E4
+  content:
+    months:
+    - 阶段 1
+    - 阶段 2
+    - 阶段 3
+    - 阶段 4
+    bars:
+    - label: 统一口径初筛
+      start: 1
+      span: 1
+      color: steel
+    - label: 软包全电池验证
+      start: 2
+      span: 2
+      color: navy
+    - label: 热安全复核
+      start: 4
+      span: 1
+      color: terracotta
+    milestones:
+    - heading: 准入门槛
+      lines:
+      - 统一 0.1C 倍率
+      - 记录压实首效
+      gate: 同条件可比
+    - heading: 全电池闭环
+      lines:
+      - 匹配 N/P 比
+      - 阻抗长程跟踪
+      gate: 保留负面结果
+    - heading: 工程放行
+      lines:
+      - 热失控评估
+      - 成本工艺评审
+      gate: 明确适用边界
+  speaker_notes: 展示分阶段门禁路线，确保每步验证都有客观放行标准。
+- slide_number: 12
+  layout_id: L13
+  background_tier: gradient_warm_left
+  title: 感谢聆听
+  footer_left: 完整文献与测试口径核查表见演讲者备注。
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    meta_lines:
+    - 新能源电池材料研究进展 · PPT Masterpiece 预设模式完整示例
+    references:
+    - '[1] Li, W. et al. High-Nickel Layered Oxide Cathodes for Lithium-Based Automotive
+      Batteries. Nature Energy, 2020.'
+    - '[2] Chae, S. et al. Confronting Issues of the Practical Implementation of Si
+      Anode in High-Energy Li-Ion Batteries. Joule, 2017.'
+  speaker_notes: 感谢聆听。本示例演示预设模式下 12 页完整学术综述的版式节奏、口径规范与待验证边界标注。
