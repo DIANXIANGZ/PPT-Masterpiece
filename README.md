@@ -14,15 +14,17 @@
 
 ## 示例 PPT 预览
 
-点击图片可查看大图。左下角是预设模式的课堂汇报页，其余三页用自定义模式制作，分别展示全幅背景、图文分栏和自选配色。
+点击图片可查看大图，点击图片下方的链接可直接下载对应的 PowerPoint 文件。每份示例都保留了可编辑的文字，背景图片可替换。
 
 | 冰川的边界 · 全幅封面 | 荷叶效应 · 图文分栏 |
-| --- | --- |
-| ![深蓝海面衬托白色标题，右侧为冰川](docs/example-1.png) | ![左侧荷叶水珠特写，右侧解释荷叶效应](docs/example-2.png) |
-| **乙醇含量 · 比例对比** | **压力与共沸组成 · 数据趋势** |
-| ![两条堆叠条形图对比摩尔分数与质量分数](docs/slide-3.png) | ![散点图展示不同压力下的乙醇摩尔分数](docs/example-3.png) |
+| :---: | :---: |
+| ![冰川的边界](docs/example-1.png) | ![水珠为什么会滚下荷叶](docs/example-2.png) |
+| [下载《冰川的边界》 · PPTX · 2 页](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx) | [下载《荷叶效应》 · PPTX · 2 页](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx) |
+| **乙醇含量 · 比例对比** | **土星环的秘密 · 天文科普** |
+| ![乙醇摩尔分数与质量分数对比](docs/slide-3.png) | ![金色土星环与黑色太空背景](docs/saturn.png) |
+| [下载《乙醇蒸馏》 · PPTX · 6 页](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx) | [下载《土星环的秘密》 · PPTX · 2 页](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx) |
 
-冰川和荷叶背景由 AI 生成，仅用于演示排版。四张预览均从实际制作的 PPT 导出。
+乙醇蒸馏示例使用预设模式，其他三份使用自定义模式。冰川、荷叶和土星背景由 AI 生成，仅用于演示排版。
 
 ## 它会怎样帮你做 PPT？
 
