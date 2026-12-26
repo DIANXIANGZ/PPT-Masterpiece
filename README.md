@@ -27,21 +27,14 @@
 
 ---
 
-## 安装到 Agent 的 Skill 库
+## 安装方式
 
-运行脚本建议使用 Python 3.12。在虚拟环境中执行 `python -m pip install PyYAML python-pptx Pillow`。使用 PDF 渲染时另装 PyMuPDF。
+1. 在 [发布页面](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/latest) 下载 PPT Masterpiece 压缩包并解压。
+2. 将包含 `SKILL.md` 的 `editorial-sci-slides` 文件夹整体复制到所用 AI 工具的技能目录。具体位置请参阅该工具的安装指南。
+3. 重新加载技能或重启工具，打开新对话即可使用。
 
-安装前请备份已有的 `editorial-sci-slides` 目录，安装脚本会覆盖它。包内沿用该 Skill 标识。`resources/blueprint_schema.yaml` 是字段说明，不能直接作为 YAML 输入。
+首次生成 PPT 时，如果工具提示缺少 Python 依赖，可以让它帮你安装 `PyYAML`、`python-pptx` 和 `Pillow`。
 
-```bash
-# 1) 安装到 Antigravity 全局 Skill 库 (~/.gemini/config/skills/editorial-sci-slides)
-bash install.sh --target antigravity-global
+安装后可以试着这样说：
 
-# 2) 安装到当前项目工作区 (.agents/skills/editorial-sci-slides)
-bash install.sh --target workspace --dir /path/to/your/project
-
-# 3) 安装到 Claude Code 全局 Skill 库 (~/.claude/skills/editorial-sci-slides)
-bash install.sh --target claude-global
-```
-
-也可直接解压 [PPT Masterpiece 发布包](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/latest) 将 `editorial-sci-slides/` 放入目标 Agent 的 `skills/` 目录。
+> 请用 PPT Masterpiece 根据这篇论文制作一份 10 页的中文学术汇报 PPT，先给我看每页的大纲。
