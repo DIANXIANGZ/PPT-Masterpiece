@@ -1,0 +1,286 @@
+deck_meta:
+  mode: preset
+  project_id: ex04_ai_industry_trends
+  title: '人工智能产业
+
+    发展趋势（2021–2026）'
+  language: zh
+  presenter: 示例讲者
+  theme_preset: editorial_sci_warm_cool
+visual_plan:
+  cover_photo_path: ''
+  cover_photo_attribution: 程序化抽象封面
+  slide2_photo_bridge: false
+slides:
+- slide_number: 1
+  layout_id: L01
+  background_tier: cover_photo_scrim
+  kicker: 产业研究专题汇报 · 预设模式示例
+  title: '人工智能产业
+
+    发展趋势（2021–2026）'
+  footer_left: ''
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    subtitle: 限定统计口径下的技术渗透、投入与约束
+    meta_lines:
+    - 示例讲者  ·  10 页完整示范
+    - 2026 年
+  speaker_notes: 开场明确本汇报先界定时间与统计口径，再讨论趋势、场景与限制。
+- slide_number: 2
+  layout_id: L10
+  background_tier: gradient_warm_left
+  title: 目录与分析框架
+  takeaway: 口径先行、数据分层、场景落脚、约束收束
+  footer_left: 全套共四部分 · 产业研究分析框架示意
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  content:
+    steps:
+    - num: '01'
+      heading: 口径界定
+      lines:
+      - 2021–2026 窗口
+      - 实测与预测分离
+    - num: '02'
+      heading: 渗透趋势
+      lines:
+      - 企业引入曲线
+      - 推理成本变化
+    - num: '03'
+      heading: 场景对比
+      lines:
+      - 软件/制造/医疗
+      - 试点转生产差距
+    - num: '04'
+      heading: 投入与限制
+      lines:
+      - 算力与电力约束
+      - 合规与 ROI 边界
+  speaker_notes: 简述汇报四部分结构。
+- slide_number: 3
+  layout_id: L08
+  background_tier: gradient_cool_left
+  title: 先限定时间范围与统计口径
+  takeaway: 脱离样本口径谈增长，极易得出矛盾结论
+  footer_left: 口径定义示意 · 严格区分历史统计与预测区间
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  content:
+    columns:
+    - heading: 时间与对象
+      accent: navy
+      items:
+      - 2021–2025 历史 + 2026E 预测
+      - 聚焦大中型企业与云基建
+    - heading: 口径界定
+      accent: navy
+      items:
+      - 引入含试点与生产
+      - 规模生产占比低于引入率
+    - heading: 数据纪律
+      accent: terracotta
+      items:
+      - 区分历史统计与预测
+      - 预测值加 * 并附假设
+  speaker_notes: 按说明书要求，先限定时间与统计范围，避免口径混淆。
+- slide_number: 4
+  layout_id: L09
+  background_tier: gradient_warm_left
+  title: 2024–2026 产业演进三条主线
+  takeaway: 焦点正从预训练规模转向推理效率与工作流集成
+  footer_left: 依据公开行业年度报告趋势归纳
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E2
+  content:
+    items:
+    - num: '01'
+      heading: 推理成本下行
+      body: 量化与 MoE 显著降低调用费用
+    - num: '02'
+      heading: 多模态与工具调用
+      body: 从问答走向代码与跨系统执行
+    - num: '03'
+      heading: 开源闭源差距收窄
+      body: 混合部署获得更高性价比
+    quote_accent: 从尝鲜到算账
+    quote_note: 采购核心转为可量化业务回报
+  speaker_notes: 概括推动企业采用曲线上移的三股核心技术力量。
+- slide_number: 5
+  layout_id: L05
+  background_tier: gradient_cool_left
+  title: 企业 AI 引入率趋势：历史统计 vs 预测
+  takeaway: 引入覆盖快速抬升，但 2026E 属预测区间且不等同于全面盈利
+  footer_left: 历史区间为公开年度调研综合趋势示意；2026E* 为预测值，非实测统计
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  - HYPOTHESIS_UNVERIFIED
+  evidence_ids:
+  - E1
+  - E3
+  primary_visual:
+    type: image
+    asset_path: figures/ai_adoption_trend.png
+  content:
+    kpi_value: 71%
+    kpi_label: 2025 调研口径综合示意
+    lines:
+    - 2021–2025 为历史调研区间
+    - 2026E* (82%) 标明预测属性
+    - 全面规模化生产占比仍待核实
+  speaker_notes: 本页清晰用垂直虚线与着色区分历史统计与 2026E 预测区间，避免将预测当事实。
+- slide_number: 6
+  layout_id: L07
+  background_tier: gradient_warm_left
+  title: 四大行业应用场景成熟度对比
+  takeaway: 软件与客服最先跑通闭环，强监管行业审慎试点
+  footer_left: 行业落地对比 · 综合公开案例研究归纳
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E2
+  content:
+    headers:
+    - 行业
+    - 典型任务
+    - 成熟度
+    - 核心卡点
+    rows:
+    - - 软件研发
+      - 代码补全与单测
+      - 较高
+      - 跨仓安全审计
+    - - 客户服务
+      - 工单与知识问答
+      - 较高
+      - 赔付权限兜底
+    - - 工业制造
+      - 视觉质检与运维
+      - 中等
+      - 产线数据孤岛
+    - - 医疗金融
+      - 辅助检索与初筛
+      - 审慎试点
+      - 强合规与可解释
+    highlight_last_col: true
+  speaker_notes: 对比不同行业的落地差异，解释为什么高合规行业必须慢而稳。
+- slide_number: 7
+  layout_id: L11
+  background_tier: gradient_cool_left
+  title: 算力基建与电力资源的四大约束
+  takeaway: 电力并网、散热与治理成本成为新硬瓶颈
+  footer_left: 基础设施投入与物理约束归纳 · 依据公开云厂商趋势
+  epistemic_tags:
+  - LITERATURE_CITED
+  evidence_ids:
+  - E2
+  content:
+    quadrants:
+    - heading: 资本周期长
+      body: 重资产折旧与变现节奏错配
+    - heading: 电力散热难
+      body: 高密度机柜推高液冷并网门槛
+    - heading: 数据治理贵
+      body: 清洗与权限隔离常超模型采购费
+    - heading: 合规边界严
+      body: 跨境数据与语料版权约束增强
+    hero_symbol: CapEx ↔ ROI
+    hero_caption: '物理与治理约束
+
+      决定扩张斜率'
+  speaker_notes: 客观呈现产业高速投入背后的物理与财务约束。
+- slide_number: 8
+  layout_id: L08
+  background_tier: gradient_warm_left
+  title: 试点走向规模生产的三个门槛
+  takeaway: 成败关键不在榜单分数，而在评测与回滚机制
+  footer_left: 企业工程化实践总结 · 含待验证演进判断
+  epistemic_tags:
+  - HYPOTHESIS_UNVERIFIED
+  evidence_ids:
+  - E3
+  content:
+    columns:
+    - heading: 业务评测缺失
+      accent: navy
+      items:
+      - 通用高分不等于业务准确
+      - 须建行业题库持续回归
+    - heading: 权限审计不足
+      accent: navy
+      items:
+      - 写操作须设最小权限
+      - 高危动作留人工审批
+    - heading: 经济账未闭环
+      accent: terracotta
+      items:
+      - 多步调用放大推理费用
+      - 2026 ROI 仍待财报验证
+  speaker_notes: 强调工程治理和人工门禁在企业 AI 中的关键作用。
+- slide_number: 9
+  layout_id: L12
+  background_tier: gradient_cool_left
+  title: 企业推进 AI 落地的分阶段路线
+  takeaway: 小切口验证单点收益，过评测门禁再扩投入
+  footer_left: 建议实施路线示意 · 节奏因企业数据基础而异
+  epistemic_tags:
+  - CONCEPTUAL_MODEL
+  evidence_ids:
+  - E1
+  content:
+    months:
+    - Q1
+    - Q2
+    - Q3
+    - Q4
+    bars:
+    - label: 数据治理与选景
+      start: 1
+      span: 1
+      color: steel
+    - label: 受控试点与评测门禁
+      start: 2
+      span: 2
+      color: navy
+    - label: 审计后推广
+      start: 4
+      span: 1
+      color: terracotta
+    milestones:
+    - heading: 选场景
+      lines:
+      - 优先高重复流程
+      - 定量化指标
+      gate: 无指标不立项
+    - heading: 控风险
+      lines:
+      - 建离线在线评测
+      - 高危人工复核
+      gate: 幻觉达标放行
+    - heading: 算总账
+      lines:
+      - 核算推理全成本
+      - 季度复盘 ROI
+      gate: 不达标止损
+  speaker_notes: 给出克制、可审计的企业落地四季度路线。
+- slide_number: 10
+  layout_id: L13
+  background_tier: gradient_warm_left
+  title: 感谢聆听
+  footer_left: 统计口径说明与扩展参考来源见演讲者备注。
+  epistemic_tags: []
+  evidence_ids: []
+  content:
+    meta_lines:
+    - 人工智能产业发展趋势（2021–2026）· PPT Masterpiece 预设模式示例
+    references:
+    - '[1] Stanford HAI. Artificial Intelligence Index Report (Annual Series, 2024–2025).'
+    - '[2] IEA. Electricity 2025: Data Centres and AI Energy Demand Analysis.'
+  speaker_notes: 感谢聆听。本示例演示如何先限定统计口径、在图表中分离历史统计与预测值，并保持客观克制的产业分析风格。

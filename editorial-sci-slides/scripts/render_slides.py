@@ -95,12 +95,19 @@ def render_via_keynote(pptx_path: Path, out_dir: Path) -> list[Path]:
     return pngs
 
 
+_FONT_FALLBACK_LOG: list[str] = []
+
+
 def _pick_font(font_name: str | None, bold: bool, size_px: int, italic: bool = False):
     candidates = []
     fn = (font_name or "").lower()
     if fn in ("simhei", "simsun"):
         file = "SimHei.ttf" if fn == "simhei" else "Simsun.ttc"
         candidates += [f"C:/Windows/Fonts/{file}", f"/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts/{file}"]
+        if fn == "simsun":
+            candidates.append("/System/Library/Fonts/Supplemental/Songti.ttc")
+        else:
+            candidates.append("/System/Library/Fonts/STHeiti Medium.ttc" if bold else "/System/Library/Fonts/Hiragino Sans GB.ttc")
     elif "times" in fn:
         if bold and italic:
             candidates.append("/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf")
@@ -113,14 +120,20 @@ def _pick_font(font_name: str | None, bold: bool, size_px: int, italic: bool = F
     elif "songti" in fn or "宋体" in fn:
         candidates += [
             "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+        ]
+    elif "heiti" in fn or "黑体" in fn or "pingfang" in fn:
+        candidates += [
             "/System/Library/Fonts/STHeiti Medium.ttc" if bold else "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc" if bold else "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         ]
     elif "georgia" in fn or "serif" in fn:
         candidates += [
             "/System/Library/Fonts/Supplemental/Georgia Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Georgia.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
         ]
-    candidates += [
+    fallback_candidates = [
         "/System/Library/Fonts/STHeiti Medium.ttc" if bold else "/System/Library/Fonts/Hiragino Sans GB.ttc",
         "/System/Library/Fonts/Hiragino Sans GB.ttc",
         "/System/Library/Fonts/Supplemental/Songti.ttc",
@@ -129,7 +142,6 @@ def _pick_font(font_name: str | None, bold: bool, size_px: int, italic: bool = F
     for p in candidates:
         if Path(p).exists():
             try:
-                # Songti.ttc index 1 is Bold (SC Bold), index 0 is SC Regular on macOS
                 idx = 1 if ("Songti.ttc" in p and bold) else 0
                 return ImageFont.truetype(p, max(10, size_px), index=idx)
             except Exception:
@@ -137,6 +149,16 @@ def _pick_font(font_name: str | None, bold: bool, size_px: int, italic: bool = F
                     return ImageFont.truetype(p, max(10, size_px))
                 except Exception:
                     continue
+    for p in fallback_candidates:
+        if Path(p).exists():
+            if font_name:
+                msg = f"Requested font `{font_name}` unavailable on host; fell back to `{Path(p).name}`"
+                if msg not in _FONT_FALLBACK_LOG:
+                    _FONT_FALLBACK_LOG.append(msg)
+            try:
+                return ImageFont.truetype(p, max(10, size_px))
+            except Exception:
+                continue
     return ImageFont.load_default()
 
 
@@ -194,8 +216,8 @@ def _draw_paragraph_runs(draw: ImageDraw.ImageDraw, p, x: int, ty: int, w: int, 
         scale = 0.68 if baseline != 0 else 1.0
         dy = int(f_pt * px_per_pt * (0.34 if baseline < 0 else (-0.12 if baseline > 0 else 0.0)))
         for ch in r.text:
-            # Use Georgia serif for mathematical symbols like ∂/μ so they never tofu in CJK fonts (keep →← in CJK font)
-            fname = "Georgia" if ch in "∂μΔ±×÷" else r.font.name
+            # Use Georgia serif for mathematical symbols & en-dash so they never blank/tofu in CJK Songti fonts
+            fname = "Georgia" if ch in "∂μΔ±×÷–—" else r.font.name
             fnt = _pick_font(fname, bold, int(f_pt * px_per_pt * scale), italic=bool(r.font.italic))
             cw = draw.textbbox((0, 0), ch, font=fnt)[2]
             styled_chars.append((ch, fnt, col, dy, cw))
@@ -357,6 +379,7 @@ def main() -> int:
     parser.add_argument("--pptx", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--backend", choices=["auto", "libreoffice", "keynote", "pillow_preview"], default="auto")
+    parser.add_argument("--preview-width", type=int, default=0, help="Optional width (e.g. 1600) to resize rendered PNGs.")
     args = parser.parse_args()
 
     if not args.pptx.exists():
@@ -367,6 +390,7 @@ def main() -> int:
     backends = ["libreoffice", "keynote", "pillow_preview"] if args.backend == "auto" else [args.backend]
 
     pngs: list[Path] = []
+    used_backend = ""
     last_err = None
     for b in backends:
         try:
@@ -377,6 +401,7 @@ def main() -> int:
             elif b == "pillow_preview":
                 pngs = render_via_pillow_preview(args.pptx, args.out)
             if pngs:
+                used_backend = b
                 print(f"[OK] Rendered {len(pngs)} slides via `{b}` -> {args.out}")
                 break
         except Exception as exc:
@@ -385,6 +410,27 @@ def main() -> int:
     if not pngs:
         print(f"[ERROR] Could not render slides ({last_err}).", file=sys.stderr)
         return 2
+
+    if args.preview_width > 0:
+        for p in pngs:
+            with Image.open(p) as im:
+                nw = args.preview_width
+                nh = int(round(nw * (im.height / max(1, im.width))))
+                im.resize((nw, nh), Image.Resampling.LANCZOS).save(p, optimize=True)
+
+    notice_lines = [f"Render Backend: {used_backend}"]
+    if used_backend == "pillow_preview":
+        warn = (
+            "[LIMITATION] Rendered via simplified `pillow_preview` fallback (LibreOffice/Keynote unavailable). "
+            "Do NOT treat simplified preview as equivalent to actual PowerPoint playback verification."
+        )
+        print(warn)
+        notice_lines.append(warn)
+    if _FONT_FALLBACK_LOG:
+        for fm in _FONT_FALLBACK_LOG:
+            print(f"[FONT FALLBACK] {fm}")
+            notice_lines.append(f"Font fallback: {fm}")
+    (args.out / "render_notice.txt").write_text("\n".join(notice_lines) + "\n", encoding="utf-8")
 
     make_contact_sheet(pngs, args.out / "contact_sheet.png")
     return 0

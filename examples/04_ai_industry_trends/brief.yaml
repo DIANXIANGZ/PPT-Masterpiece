@@ -1,0 +1,57 @@
+mode: preset
+meta:
+  project_id: ex04_ai_industry_trends
+  title: 人工智能产业发展趋势（2021–2026）
+  subtitle: 限定口径下的算力投入、行业渗透与回报约束
+  context_label: 产业研究专题汇报 · 示例演示
+  deck_type: tech_briefing
+  language: zh
+  target_slides:
+    min: 10
+    max: 12
+  duration_min: 10
+  audience: 技术管理者、产研分析团队与高校师生
+  presenter: 示例讲者
+  date: 2026 年
+narrative:
+  central_hook: 大模型算力投入连年飙升，企业级落地价值究竟卡在哪些真实瓶颈？
+  take_home_message: 先锁定统计口径并区分实测与预测，从试点走向生产的关键在成本与工作流重构
+  tone: rigorous_falsifiable
+  story_beats:
+  - beat: 1
+    purpose: 先行限定 2021–2026 时间窗口与统计口径
+  - beat: 2
+    purpose: 拆解企业渗透趋势（区分历史调研与 2026 预测）
+  - beat: 3
+    purpose: 对比重点行业应用场景、算力电力投入与合规约束
+ground_truth_ledger:
+- id: E1
+  epistemic_tag: CONCEPTUAL_MODEL
+  claim: 2021–2025 受访大中型企业 AI 引入比例呈阶梯上升（图示为公开年度调研综合趋势示意，2026E* 明确标为预测值）
+  source: 公开产业年度调研综合口径示意（Stanford AI Index / 行业调查参考）
+- id: E2
+  epistemic_tag: LITERATURE_CITED
+  claim: 推理侧单位 Token 成本显著下行，而数据中心资本开支与电力约束同步抬升
+  source: 公开云厂商财报趋势与 Stanford AI Index 公开报告
+- id: E3
+  epistemic_tag: HYPOTHESIS_UNVERIFIED
+  claim: 2026 年企业级智能体规模化 ROI 兑现节奏仍取决于数据治理与权限合规，尚待财报验证
+  source: 产业前瞻假设（待验证）
+visual_constraints:
+  theme_preset: editorial_sci_warm_cool
+  slide2_photo_bridge: false
+acceptance_criteria:
+- id: AC1
+  rule: 总页数为 10 页
+  check_type: auto
+  check: slide_count
+  expected: 10
+- id: AC2
+  rule: 正文明确区分实测与预测
+  check_type: auto
+  check: verbatim
+  expected:
+  - 区分历史统计与预测
+red_lines:
+- 首正文页必须先限定时间范围与统计口径
+- 严禁把 2026 预测值混作已发生实测数据

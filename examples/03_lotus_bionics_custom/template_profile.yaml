@@ -1,0 +1,631 @@
+template_pptx: template/bionics_lab_template.pptx
+existing_sample_slides: 0
+canvas:
+  width_in: 13.333
+  height_in: 7.5
+  aspect_ratio: '16:9'
+theme_colors:
+  dk1: '#000000'
+  lt1: '#FFFFFF'
+  dk2: '#1F497D'
+  lt2: '#EEECE1'
+  accent1: '#4F81BD'
+  accent2: '#C0504D'
+  accent3: '#9BBB59'
+  accent4: '#8064A2'
+  accent5: '#4BACC6'
+  accent6: '#F79646'
+  hlink: '#0000FF'
+  folHlink: '#800080'
+theme_fonts:
+  major_latin: Calibri
+  minor_latin: Calibri
+master_protected_zones:
+- source: master_0
+  name: Master_Top_Emerald_Bar
+  shape_type: AUTO_SHAPE (1)
+  x1: 0.0
+  y1: 0.0
+  x2: 13.333
+  y2: 0.08
+  w: 13.333
+  h: 0.08
+- source: master_0
+  name: Master_Bottom_Lab_Strip
+  shape_type: AUTO_SHAPE (1)
+  x1: 0.0
+  y1: 7.14
+  x2: 13.333
+  y2: 7.5
+  w: 13.333
+  h: 0.36
+- source: master_0
+  name: Institute_Emblem_Logo
+  shape_type: PICTURE (13)
+  x1: 11.15
+  y1: 0.22
+  x2: 12.77
+  y2: 0.721
+  w: 1.62
+  h: 0.501
+slide_layouts:
+- index: 0
+  name: Title Slide
+  placeholders:
+  - idx: 0
+    type: CENTER_TITLE (3)
+    name: Title 1
+    x1: 0.75
+    y1: 2.33
+    x2: 9.25
+    y2: 3.938
+    w: 8.5
+    h: 1.608
+  - idx: 1
+    type: SUBTITLE (4)
+    name: Subtitle 2
+    x1: 1.5
+    y1: 4.25
+    x2: 8.5
+    y2: 6.167
+    w: 7.0
+    h: 1.917
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 3
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 4
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 5
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 1
+  name: Title and Content
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.3
+    x2: 9.5
+    y2: 1.55
+    w: 9.0
+    h: 1.25
+  - idx: 1
+    type: OBJECT (7)
+    name: Content Placeholder 2
+    x1: 0.5
+    y1: 1.75
+    x2: 9.5
+    y2: 6.7
+    w: 9.0
+    h: 4.95
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 3
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 4
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 5
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 2
+  name: Section Header
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.79
+    y1: 4.819
+    x2: 9.29
+    y2: 6.309
+    w: 8.5
+    h: 1.49
+  - idx: 1
+    type: BODY (2)
+    name: Text Placeholder 2
+    x1: 0.79
+    y1: 3.179
+    x2: 9.29
+    y2: 4.82
+    w: 8.5
+    h: 1.641
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 3
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 4
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 5
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 3
+  name: Two Content
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.3
+    x2: 9.5
+    y2: 1.55
+    w: 9.0
+    h: 1.25
+  - idx: 1
+    type: OBJECT (7)
+    name: Content Placeholder 2
+    x1: 0.5
+    y1: 1.75
+    x2: 4.917
+    y2: 6.7
+    w: 4.417
+    h: 4.95
+  - idx: 2
+    type: OBJECT (7)
+    name: Content Placeholder 3
+    x1: 5.083
+    y1: 1.75
+    x2: 9.5
+    y2: 6.7
+    w: 4.417
+    h: 4.95
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 4
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 5
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 6
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 4
+  name: Comparison
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.3
+    x2: 9.5
+    y2: 1.55
+    w: 9.0
+    h: 1.25
+  - idx: 1
+    type: BODY (2)
+    name: Text Placeholder 2
+    x1: 0.5
+    y1: 1.679
+    x2: 4.918
+    y2: 2.379
+    w: 4.418
+    h: 0.7
+  - idx: 2
+    type: OBJECT (7)
+    name: Content Placeholder 3
+    x1: 0.5
+    y1: 2.378
+    x2: 4.918
+    y2: 6.699
+    w: 4.418
+    h: 4.321
+  - idx: 3
+    type: BODY (2)
+    name: Text Placeholder 4
+    x1: 5.08
+    y1: 1.679
+    x2: 9.5
+    y2: 2.379
+    w: 4.42
+    h: 0.7
+  - idx: 4
+    type: OBJECT (7)
+    name: Content Placeholder 5
+    x1: 5.08
+    y1: 2.378
+    x2: 9.5
+    y2: 6.699
+    w: 4.42
+    h: 4.321
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 6
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 7
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 8
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 5
+  name: Title Only
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.3
+    x2: 9.5
+    y2: 1.55
+    w: 9.0
+    h: 1.25
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 2
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 3
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 4
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 6
+  name: Blank
+  placeholders:
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 1
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 2
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 3
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 7
+  name: Content with Caption
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.299
+    x2: 3.79
+    y2: 1.57
+    w: 3.29
+    h: 1.271
+  - idx: 1
+    type: OBJECT (7)
+    name: Content Placeholder 2
+    x1: 3.91
+    y1: 0.299
+    x2: 9.5
+    y2: 6.7
+    w: 5.59
+    h: 6.401
+  - idx: 2
+    type: BODY (2)
+    name: Text Placeholder 3
+    x1: 0.5
+    y1: 1.569
+    x2: 3.79
+    y2: 6.699
+    w: 3.29
+    h: 5.13
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 4
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 5
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 6
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 8
+  name: Picture with Caption
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 1.96
+    y1: 5.25
+    x2: 7.96
+    y2: 5.87
+    w: 6.0
+    h: 0.62
+  - idx: 1
+    type: PICTURE (18)
+    name: Picture Placeholder 2
+    x1: 1.96
+    y1: 0.67
+    x2: 7.96
+    y2: 5.17
+    w: 6.0
+    h: 4.5
+  - idx: 2
+    type: BODY (2)
+    name: Text Placeholder 3
+    x1: 1.96
+    y1: 5.87
+    x2: 7.96
+    y2: 6.75
+    w: 6.0
+    h: 0.88
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 4
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 5
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 6
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 9
+  name: Title and Vertical Text
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Title 1
+    x1: 0.5
+    y1: 0.3
+    x2: 9.5
+    y2: 1.55
+    w: 9.0
+    h: 1.25
+  - idx: 1
+    type: BODY (2)
+    name: Vertical Text Placeholder 2
+    x1: 0.5
+    y1: 1.75
+    x2: 9.5
+    y2: 6.7
+    w: 9.0
+    h: 4.95
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 3
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 4
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 5
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+- index: 10
+  name: Vertical Title and Text
+  placeholders:
+  - idx: 0
+    type: TITLE (1)
+    name: Vertical Title 1
+    x1: 7.25
+    y1: 0.3
+    x2: 9.5
+    y2: 6.699
+    w: 2.25
+    h: 6.399
+  - idx: 1
+    type: BODY (2)
+    name: Vertical Text Placeholder 2
+    x1: 0.5
+    y1: 0.3
+    x2: 7.083
+    y2: 6.699
+    w: 6.583
+    h: 6.399
+  - idx: 10
+    type: DATE (16)
+    name: Date Placeholder 3
+    x1: 0.5
+    y1: 6.951
+    x2: 2.833
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  - idx: 11
+    type: FOOTER (15)
+    name: Footer Placeholder 4
+    x1: 3.417
+    y1: 6.951
+    x2: 6.584
+    y2: 7.35
+    w: 3.167
+    h: 0.399
+  - idx: 12
+    type: SLIDE_NUMBER (13)
+    name: Slide Number Placeholder 5
+    x1: 7.167
+    y1: 6.951
+    x2: 9.5
+    y2: 7.35
+    w: 2.333
+    h: 0.399
+  protected_zones: []
+inheritance_policy: strict_master
+declared_protected_elements:
+- Institute_Emblem_Logo
+- Master_Bottom_Lab_Strip
+user_assets_audit:
+- asset_id: A1
+  path: assets/figures/lotus_droplet_micro.png
+  kind: figure
+  usage_rule: mandatory
+  crop_policy: preserve_full
+  exists: true
+  width_px: 900
+  height_px: 600
+  aspect_ratio: 1.5

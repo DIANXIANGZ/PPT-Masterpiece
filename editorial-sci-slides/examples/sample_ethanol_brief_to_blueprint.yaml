@@ -1,6 +1,6 @@
 # ==============================================================================
-# End-to-End Sample: Brief + Compiled Blueprint (Ethanol-Water Azeotrope, 6-Slide Mini Demo)
-# Demonstrates exact mapping from Stage 1 Brief -> Stage 2 Blueprint -> Stage 3 PPTX -> Stage 4 QA
+# End-to-End Sample: Brief + Compiled Blueprint (Ethanol-Water Azeotrope, 7-Slide Demo)
+# Public release copy — scrubbed of personal names and local machine paths (v1.1.0).
 # ==============================================================================
 
 brief:
@@ -14,10 +14,10 @@ brief:
     target_slides:
       min: 6
       max: 10
-    duration_min: 6
+    duration_min: 7
     audience: "化工专业本科生与任课教师，重点考察相图读法与共沸概念清晰度"
-    presenter: "谢君涛"
-    team: "谢君涛 王浩名 余钊 许珂鑫"
+    presenter: "示例讲者"
+    team: "课程小组"
     date: "2026 年 12 月"
   narrative:
     central_hook: "为什么把乙醇水溶液反复加热蒸馏，浓度却停在 95.6% 再也提不上去？"
@@ -25,11 +25,11 @@ brief:
     tone: "pedagogical_clear"
     story_beats:
       - beat: 1
-        purpose: "用一次蒸馏建立液相 x 与汽相 y 的对照定义"
-      - beat: 2
         purpose: "用十点阵直观感受一轮汽液富集"
+      - beat: 2
+        purpose: "展示常压共沸点 0.894 精确数据与质量分数 95.6% 换算"
       - beat: 3
-        purpose: "展示常压共沸点 0.894 精确数据与等组成不变性"
+        purpose: "验证共沸点同压再蒸组成不变"
       - beat: 4
         purpose: "用压力实验数据证明共沸点可移动，并总结脱水方法切换时机"
   ground_truth_ledger:
@@ -57,7 +57,7 @@ brief:
     theme_preset: "editorial_sci_warm_cool"
     slide2_photo_bridge: true
     cover_photo:
-      source: "铜蒸馏釜工业实拍图（若本地未提供则自动生成深海蓝工程质感底图）"
+      source: "工程质感深海蓝抽象底图（可替换为自有实拍图）"
       attribution: "教材 §8.2.2，第 252 页 · 图示意"
     mandatory_visuals:
       - "十点阵富集示意"
@@ -74,13 +74,14 @@ brief:
 
 blueprint:
   deck_meta:
+    mode: "preset"
     project_id: "ethanol_azeotrope_demo"
     title: "为什么反复蒸馏\n也得不到无水乙醇？"
     subtitle: "从乙醇和水的汽液平衡说起"
     context_label: "《化工热力学》结课汇报"
     language: "zh"
-    presenter: "谢君涛"
-    team: "谢君涛 王浩名 余钊 许珂鑫"
+    presenter: "示例讲者"
+    team: "课程小组"
     date: "2026 年 12 月"
     theme_preset: "editorial_sci_warm_cool"
 
@@ -101,8 +102,8 @@ blueprint:
         subtitle: "从乙醇和水的汽液平衡说起"
         context_label: "《化工热力学》结课汇报"
         meta_lines:
-          - "小组成员：谢君涛 王浩名 余钊 许珂鑫"
-          - "演讲人：谢君涛"
+          - "团队：课程小组"
+          - "演讲人：示例讲者"
       speaker_notes: "开场抛出日常反直觉问题：酒精沸点比水低，为什么反复蒸馏却始终停在约 95.6%？今天从汽液平衡相图给出清晰答案。"
 
     - slide_number: 2

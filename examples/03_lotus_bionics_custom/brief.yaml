@@ -1,0 +1,140 @@
+mode: custom
+meta:
+  project_id: ex03_lotus_bionics_custom
+  title: 仿生超疏水材料与荷叶效应
+  subtitle: 从微纳双级结构到工程涂层耐久性挑战
+  context_label: 仿生界面材料实验室 · 自定义模板示例
+  deck_type: course_report
+  language: zh
+  target_slides:
+    min: 8
+    max: 10
+  duration_min: 8
+  audience: 材料科学与化学工程专业听众
+  presenter: 示例讲者
+  date: 2026 年
+template_spec:
+  template_pptx: template/bionics_lab_template.pptx
+  inheritance_policy: strict_master
+  protected_elements:
+  - Institute_Emblem_Logo
+  - Master_Bottom_Lab_Strip
+user_assets:
+- asset_id: A1
+  path: assets/figures/lotus_droplet_micro.png
+  kind: figure
+  usage_rule: mandatory
+  crop_policy: preserve_full
+  target_slide_hint: 第 4 页微纳结构机理图
+  caption: 图 1  荷叶表面微米乳突 + 纳米蜡毛与水滴接触示意
+  attribution: 原创程序化结构示意图
+format_requirements:
+  aspect_ratio: inherit_template
+  palette_override:
+    navy: '#0F5C43'
+    terracotta: '#C2842A'
+    steel: '#4A7C7E'
+    ink: '#1F2D2B'
+    muted: '#5E6E6B'
+  typography_override:
+    title_font: STHeiti
+    body_font: Songti SC
+    min_title_pt: 24
+    min_body_pt: 14
+  density_override:
+    max_body_chars_zh_warn: 90
+    max_body_chars_zh_fail: 120
+  chrome_requirements:
+    show_header_rule: true
+    show_footer_rule: true
+    show_takeaway: true
+    show_page_num: true
+    page_num_format: padded
+content_requirements:
+  mandatory_outline:
+  - section: 目录与问题
+    keywords:
+    - 目录
+    - 水滴
+  - section: 微纳结构机理
+    keywords:
+    - 微纳
+    - 乳突
+    - 接触角
+  - section: 仿生应用与耐久
+    keywords:
+    - 应用
+    - 耐久
+    - 磨损
+  - section: 结论与致谢
+    keywords:
+    - 结论
+    - 感谢
+  verbatim_phrases:
+  - 仿生界面材料实验室
+  - Cassie-Baxter
+acceptance_criteria:
+- id: AC1
+  rule: 总页数恰好为 8 页
+  check_type: auto
+  check: slide_count
+  expected: 8
+- id: AC2
+  rule: 必选微纳结构原图 A1 完整落位且未裁切拉伸
+  check_type: auto
+  check: required_assets
+  expected:
+  - A1
+- id: AC3
+  rule: 按目录、机理、应用与结论顺序编排
+  check_type: auto
+  check: outline_order
+  expected:
+  - section: 目录与问题
+    keywords:
+    - 目录
+    - 水滴
+  - section: 微纳结构机理
+    keywords:
+    - 微纳
+    - 乳突
+    - 接触角
+  - section: 仿生应用与耐久
+    keywords:
+    - 应用
+    - 耐久
+    - 磨损
+  - section: 结论与致谢
+    keywords:
+    - 结论
+    - 感谢
+- id: AC4
+  rule: 保留实验室名称与 Cassie-Baxter 术语
+  check_type: auto
+  check: verbatim
+  expected:
+  - 仿生界面材料实验室
+  - Cassie-Baxter
+narrative:
+  central_hook: 水滴为何在荷叶表面滚落带走灰尘，而光滑蜡面却留有水痕？
+  take_home_message: 超疏水依赖低表面能与微纳双级粗糙协同，工程落地核心瓶颈在机械耐久
+  tone: pedagogical_clear
+  story_beats:
+  - beat: 1
+    purpose: 从水滴滚动现象切入
+  - beat: 2
+    purpose: 解释微米乳突+纳米蜡毛与 Cassie-Baxter 状态
+  - beat: 3
+    purpose: 梳理仿生自清洁应用与机械磨损瓶颈
+ground_truth_ledger:
+- id: E1
+  epistemic_tag: LITERATURE_CITED
+  claim: 超疏水表面通常定义为静态水接触角 θ > 150° 且滚动角 < 10°；荷叶表面含 5–15 μm 乳突与百纳米级蜡质晶体
+  source: Barthlott & Neinhuis, Planta 1997; 界面化学教材
+- id: E2
+  epistemic_tag: CONCEPTUAL_MODEL
+  claim: 微纳双级结构截留空气垫形成 Cassie-Baxter 气-液-固复合界面示意
+  source: 界面润湿模型定性示意
+red_lines:
+- 严禁遮挡右上角实验室徽标与底部横条
+- 严禁裁切拉伸必选结构图 A1

@@ -1,0 +1,63 @@
+mode: preset
+meta:
+  project_id: ex01_battery_materials
+  title: 高比能锂离子电池正负极材料研究进展
+  subtitle: 从容量瓶颈到界面稳定性的横向比较
+  context_label: 新能源材料专题综述 · 示例演示
+  deck_type: paper_talk
+  language: zh
+  target_slides:
+    min: 12
+    max: 15
+  duration_min: 12
+  audience: 能源材料研究生与工程研发人员
+  presenter: 示例讲者
+  date: 2026 年
+narrative:
+  central_hook: 提升单电极比容量为何难以直接等价于电芯长寿命与高安全？
+  take_home_message: 材料评价必须标明测试倍率与电压窗口，避开跨条件直接排名
+  tone: rigorous_falsifiable
+  story_beats:
+  - beat: 1
+    purpose: 明确高比能需求与核心材料矛盾
+  - beat: 2
+    purpose: 在统一口径下横向比较主流正极与负极路线
+  - beat: 3
+    purpose: 剖析失效机制与界面调控策略
+  - beat: 4
+    purpose: 列出尚待工程验证的开放问题
+ground_truth_ledger:
+- id: E1
+  epistemic_tag: LITERATURE_CITED
+  claim: LFP 实际比容量约 155–165 mAh/g (3.4 V)，NCM811 约 200–210 mAh/g (3.8 V, 0.1C)
+  source: 公开综述文献典型值（不同倍率存在差异）
+- id: E2
+  epistemic_tag: LITERATURE_CITED
+  claim: 硅基负极理论比容量达 3579 mAh/g (Li15Si4)，伴随约 300% 体积膨胀
+  source: 锂电负极材料综述经典物理值
+- id: E3
+  epistemic_tag: CONCEPTUAL_MODEL
+  claim: 正极比容量-工作电压散点分布与失效机制示意
+  source: 文献区间综合定性示意
+- id: E4
+  epistemic_tag: HYPOTHESIS_UNVERIFIED
+  claim: 全固态界面接触阻抗与宽温域循环寿命仍待中试级验证
+  source: 开放研究问题（待验证）
+visual_constraints:
+  theme_preset: editorial_sci_warm_cool
+  slide2_photo_bridge: false
+acceptance_criteria:
+- id: AC1
+  rule: 总页数为 12 页
+  check_type: auto
+  check: slide_count
+  expected: 12
+- id: AC2
+  rule: 正文保留关键口径提示
+  check_type: auto
+  check: verbatim
+  expected:
+  - 禁止跨条件直接排名
+red_lines:
+- 所有性能数据须标明单位与测试口径
+- 禁止跨倍率跨温度直接排名
