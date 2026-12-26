@@ -6,50 +6,32 @@
 
 [下载 v1.1.0 安装包](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/PPT-Masterpiece-v1.1.0.zip) · [查看安装方式](#安装方式)
 
-## 四套完整示例预览（先看成品，再选模式）
-
-以下四套演示文稿均由 `editorial-sci-slides` 流水线完整生成（含封面、目录、核心内容、图表、结论与来源，标题与正文均为原生可编辑文本框；图件注明来源与示意口径）：
+## 示例 PPT 预览
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./examples/previews/01_battery_preview.png" alt="新能源电池材料研究进展预览" width="100%" />
-      <br />
-      <strong>1. 新能源电池材料研究进展</strong>（预设模式 · 12 页）<br />
-      文件：<code>Battery_Materials_Research_12p.pptx</code> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx">下载 PPTX</a> · <a href="./examples/01_battery_materials/qa_report.md">质检报告</a><br />
-      <sub>亮点：横向材料对比表标明单位、0.1C 口径与出处，拒绝跨条件排名，专设待验证开放问题页。</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./examples/previews/02_glacier_preview.png" alt="冰川消融与全球气候变化预览" width="100%" />
-      <br />
-      <strong>2. 冰川消融与全球气候变化</strong>（预设模式 · 8 页）<br />
-      文件：<code>Glacier_Melt_Climate_8p.pptx</code> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx">下载 PPTX</a> · <a href="./examples/02_glacier_climate/qa_report.md">质检报告</a><br />
-      <sub>亮点：全幅极地冰川概念封面 + 遥感边界/误差带曲线，严格区分示意图与真实评估数值。</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./examples/previews/03_lotus_preview.png" alt="仿生材料与荷叶效应自定义模板预览" width="100%" />
-      <br />
-      <strong>3. 仿生超疏水材料与荷叶效应</strong>（自定义模板模式 · 8 页）<br />
-      文件：<code>Lotus_Bionics_Custom_8p.pptx</code> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx">下载 PPTX</a> · <a href="./examples/03_lotus_bionics_custom/qa_report.md">质检报告</a><br />
-      <sub>亮点：真实继承实验室自定义母版，保护右上角徽标与底部横条无遮挡，原图零裁切零畸变。</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./examples/previews/04_ai_trends_preview.png" alt="人工智能产业发展趋势预览" width="100%" />
-      <br />
-      <strong>4. 人工智能产业发展趋势（2021–2026）</strong>（预设模式 · 10 页）<br />
-      文件：<code>AI_Industry_Trends_10p.pptx</code> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx">下载 PPTX</a> · <a href="./examples/04_ai_industry_trends/qa_report.md">质检报告</a><br />
-      <sub>亮点：先限定统计窗口与口径，趋势图清晰切分历史统计区间与 2026E* 预测区间。</sub>
-    </td>
-  </tr>
+<tr>
+<td width="50%" align="center"><img src="docs/example-1.png" width="100%" alt="冰川的边界"/><br/><strong>冰川的边界</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Glacier.pptx">下载 PPTX</a> · 2 页</td>
+<td width="50%" align="center"><img src="docs/example-2.png" width="100%" alt="荷叶效应"/><br/><strong>荷叶效应</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Lotus.pptx">下载 PPTX</a> · 2 页</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/slide-3.png" width="100%" alt="乙醇蒸馏"/><br/><strong>乙醇蒸馏</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Ethanol.pptx">下载 PPTX</a> · 6 页</td>
+<td width="50%" align="center"><img src="docs/saturn.png" width="100%" alt="土星环的秘密"/><br/><strong>土星环的秘密</strong> · <a href="https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.0.0/Saturn.pptx">下载 PPTX</a> · 2 页</td>
+</tr>
 </table>
 
-<details>
-<summary><strong>更多示例与历史参考入口</strong></summary>
+冰川、荷叶与土星背景由 AI 生成。点击图片可查看大图。
 
-- Skill 内置最小端到端示例（已脱敏）：[`editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml`](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
-- [乙醇蒸馏与土星环示例](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/tag/v1.0.0)
+<details>
+<summary><strong>查看 v1.1.0 完整案例与质检报告（4 套，共 38 页）</strong></summary>
+
+| 主题 | 页数 | 预览 | 下载 | 质检 |
+| --- | :---: | :---: | :---: | :---: |
+| 新能源电池材料研究进展 | 12 | [预览](./examples/previews/01_battery_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Battery_Materials_Research_12p.pptx) | [报告](./examples/01_battery_materials/qa_report.md) |
+| 冰川消融与全球气候变化 | 8 | [预览](./examples/previews/02_glacier_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Glacier_Melt_Climate_8p.pptx) | [报告](./examples/02_glacier_climate/qa_report.md) |
+| 仿生材料与荷叶效应 | 8 | [预览](./examples/previews/03_lotus_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/Lotus_Bionics_Custom_8p.pptx) | [报告](./examples/03_lotus_bionics_custom/qa_report.md) |
+| 人工智能产业发展趋势 | 10 | [预览](./examples/previews/04_ai_trends_preview.png) | [PPTX](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/AI_Industry_Trends_10p.pptx) | [报告](./examples/04_ai_industry_trends/qa_report.md) |
+
+[查看乙醇蒸馏示例的任务书与大纲](./editorial-sci-slides/examples/sample_ethanol_brief_to_blueprint.yaml)
 
 </details>
 
