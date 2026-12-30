@@ -1,0 +1,72 @@
+dataset: east_china_q4_orders_and_return_rate
+data_nature: 模拟经营复盘数据（按原始发货单数与签收后 15 日退货单数精确加权核对，供流程验证）
+period: 2025-10 to 2025-12
+denominator_formula: 退货率 = 签收后 15 日内完成退货的订单数 ÷ 同期已发货订单数（剔除发货前取消单）
+observation_window_rule: 截至次年 1 月 15 日已完成全部 2025 Q4 已发货订单的 15 日观察期；未满观察期的在途/新签收订单不提前纳入分母。
+rounding_disclosure: 月度明细加权为 11.24855%，按披露品类占比加权为 11.248%，二者按两位小数展示精度一致（均显示 11.25%）。
+monthly:
+- month: 10 月
+  orders_wan: 13.8
+  returns_wan: 1.2696
+  return_rate_pct: 9.2
+  promo_bundle_share_pct: 14.0
+- month: 11 月
+  orders_wan: 18.6
+  returns_wan: 2.2878
+  return_rate_pct: 12.3
+  promo_bundle_share_pct: 31.5
+- month: 12 月
+  orders_wan: 15.8
+  returns_wan: 1.8644
+  return_rate_pct: 11.8
+  promo_bundle_share_pct: 22.0
+total_orders_wan: 48.2
+total_returns_wan: 5.4218
+weighted_return_rate_pct: 11.25
+q3_baseline:
+  weighted_return_rate_pct: 10.2025
+  categories:
+  - name: 服饰鞋包
+    share_pct: 35.5
+    return_rate_pct: 17.5
+  - name: 数码配件
+    share_pct: 26.1
+    return_rate_pct: 5.6
+  - name: 家居日用
+    share_pct: 22.8
+    return_rate_pct: 6.3
+  - name: 美妆个护
+    share_pct: 15.6
+    return_rate_pct: 7.0
+categories:
+- name: 服饰鞋包
+  orders_wan: 20.24
+  order_share_pct: 42.0
+  qoq_share_pp: +6.5 pp
+  return_rate_pct: 18.1
+- name: 数码配件
+  orders_wan: 11.57
+  order_share_pct: 24.0
+  qoq_share_pp: -2.1 pp
+  return_rate_pct: 5.8
+- name: 家居日用
+  orders_wan: 10.12
+  order_share_pct: 21.0
+  qoq_share_pp: -1.8 pp
+  return_rate_pct: 6.4
+- name: 美妆个护
+  orders_wan: 6.27
+  order_share_pct: 13.0
+  qoq_share_pp: -2.6 pp
+  return_rate_pct: 7.0
+attribution_formula:
+  method: Laspeyres 固定权重结构拆解（以 Q3 品类占比为基期，按未舍入明细计算）
+  q3_rate_unrounded_pct: 10.2025
+  q4_rate_unrounded_pct: 11.248
+  total_delta_unrounded_pp: 1.0455
+  fixed_q3_weight_q4_rate_unrounded_pct: 10.4905
+  within_category_delta_unrounded_pp: 0.288
+  mix_shift_delta_unrounded_pp: 0.7575
+  mix_shift_contribution_unrounded_pct: 72.45
+  mix_shift_contribution_rounded_076_div_105_pct: 72.38
+  note: 未舍入明细计算为 0.7575 / 1.0455 = 72.45%（按两位小数舍入 0.76 / 1.05 为 72.4%）。

@@ -1,0 +1,72 @@
+brief:
+  mode: custom
+  meta:
+    project_id: upgrade_02_ops_order_returns
+    title: 华东区 Q4 订单增长与退货率异动复盘
+    context_label: 区域电商月度经营复盘（纯结构化模拟数据）
+    deck_type: tech_briefing
+    language: zh
+    audience: 区域运营负责人与商品品类团队
+    duration_min: 5
+    target_slides:
+      min: 4
+      max: 4
+  narrative:
+    central_hook: 11 月华东区订单量环比大涨 34.8%，但退货率同期跳升 3.1 个百分点——是商品质量下滑还是促销结构迁移？
+    take_home_message: 按精确加权口径核算，Q4 综合退货率 11.25%（较 Q3 基期 10.20% 上升 1.05 pp），其中品类权重迁移贡献
+      0.76 pp（72.4%），非服饰品质保持稳定。
+    story_beats:
+    - 封面确立 Q4 经营总量（48.2 万单、11.25%）与已发货签收 15 日统计口径
+    - 月度柱图并置订单峰值与退货率跃升，逐月绑定数值、柱高与口径
+    - 四大品类结构表按 Q3 固定权重拆解 1.05 pp 增幅（结构迁移占 72.4%）
+    - 三栏治理清单明确 Q1 双口径监控与复核边界
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: 模拟数据：华东区 2025 年 10–12 月已发货订单 13.8/18.6/15.8 万单（合计 48.2 万单），精确加权退货率 11.25%（Q3
+      基期 10.20%）。
+    source: raw_data.yaml (模拟经营数据, 按原始订单加权)
+  - id: E2
+    epistemic_tag: VERIFIED_DATA
+    claim: 模拟数据：10/11/12 月签收后 15 日退货率分别为 9.2%、12.3%、11.8%；11 月满减凑单占比由 14.0% 升至 31.5%。
+    source: raw_data.yaml (monthly)
+  - id: E3
+    epistemic_tag: VERIFIED_DATA
+    claim: 模拟数据：服饰鞋包占 42.0%（退货率 18.1%），数码 24.0%（5.8%），家居 21.0%（6.4%），美妆 13.0%（7.0%）；加权
+      11.25%，固定 Q3 权重后为 10.49%（结构迁移贡献 0.76 pp / 72.4%）。
+    source: raw_data.yaml (categories & attribution_formula)
+  - id: E4
+    epistemic_tag: HYPOTHESIS_UNVERIFIED
+    claim: 下季度拟按凑单退货与质量退货双口径设预警线，实际压降效果待 Q1 复核。
+    source: Q1 运营治理提案（待验证）
+  user_assets: []
+  content_requirements:
+    required_outline:
+    - 华东区
+    - 11 月
+    - 服饰鞋包
+    - 分口径
+    verbatim_phrases:
+    - 11 月退货率较 10 月跳升幅度
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 4 页
+    check_type: auto
+    check: slide_count
+    expected: 4
+  - id: AC2
+    rule: 章节顺序准确覆盖封面、月度走势、品类拆解与治理清单
+    check_type: auto
+    check: outline_order
+    expected:
+    - 华东区
+    - 11 月
+    - 服饰鞋包
+    - 分口径
+  - id: AC3
+    rule: 关键口径原句完整保留
+    check_type: auto
+    check: verbatim
+  red_lines:
+  - 纯数据复盘不得捏造或硬插无关场景照片
+  - 月度加权与品类加权必须严格自洽（均等于 11.25%），并显式标注模拟数据口径与 Q3 基期公式

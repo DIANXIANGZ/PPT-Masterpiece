@@ -1,0 +1,439 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 18650 圆柱电芯装配结构与温升循环评估
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 6
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  style_table:
+    眉:
+      pt: 13
+      bold: false
+      color: '#5E6E78'
+    标:
+      pt: 28
+      bold: true
+      color: '#1E3040'
+    文:
+      pt: 15.5
+      bold: false
+      color: '#26333D'
+    注:
+      pt: 12.5
+      bold: false
+      color: '#5E6E78'
+    暗注:
+      pt: 13
+      bold: false
+      color: '#C8D2D8'
+  slides:
+  - slide_number: 1
+    layout_id: L01
+    background_tier: dark_neutral
+    slide_task: contextualize_scene
+    reading_order:
+    - 封口前电芯实物全貌
+    - 主标题与评测范围
+    - 副标题条件边界
+    title: '18650 圆柱电芯
+
+      装配结构与温升评估'
+    title_zone_cm:
+    - 1.8
+    - 3.2
+    - 13.8
+    - 5.4
+    title_on_dark: true
+    footer_left: 实物影像来源：Wikimedia Commons（CC BY-SA 3.0） | 模拟循环评测口径：1C / 2.75–4.20
+      V
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: CELL_OPEN
+      object_id: cover_cell_whole
+      rect_cm:
+      - 16.2
+      - 1.3
+      - 16.0
+      - 14.8
+      crop_policy: preserve_full
+      caption: 封口前卷芯、钢壳与安全阀端盖实物（左上硬币作尺寸参照）
+      caption_rect_cm:
+      - 16.2
+      - 16.3
+      - 16.0
+      - 0.9
+    content:
+      subtitle: 从封口前关键构件拆解，到 25 °C 与 45 °C 恒流循环测试数据核查
+    speaker_notes: 开场展示封口前 18650 圆柱电芯的完整实物构件：绿色卷芯、镀镍钢壳、安全阀端盖与参照硬币。
+  - slide_number: 2
+    layout_id: L02
+    background_tier: paper_neutral
+    slide_task: contextualize_scene
+    reading_order:
+    - 主标题
+    - 左：封口前各部件相对位置
+    - 中：7 mm 网格实尺对照
+    - 右：不同个体关系说明
+    kicker: 01 / 结构全貌与实尺对照
+    title: 封口前总成全貌与 7 mm 网格实尺对照
+    takeaway: 拆解件标明内部构件，网格照标定 18 × 65 mm 外部尺度。
+    footer_left: 注：左为未封口拆解件（RudolfSimon），中为成品对照（Lead holder），属不同个体与拍摄环境。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    - E2
+    visuals:
+    - asset_id: CELL_OPEN
+      object_id: overview_assembly
+      rect_cm:
+      - 1.8
+      - 3.5
+      - 13.4
+      - 10.2
+      crop_policy: preserve_full
+      caption: 未封口总成：卷芯、极耳、钢壳与端盖
+      caption_rect_cm:
+      - 1.8
+      - 13.95
+      - 13.4
+      - 0.75
+    - asset_id: CELL_GRID
+      object_id: scale_reference
+      rect_cm:
+      - 16.2
+      - 3.5
+      - 7.6
+      - 10.2
+      crop_policy: preserve_full
+      caption: 成品 18650 与 AA（7 mm 方格）
+      caption_rect_cm:
+      - 15.8
+      - 13.95
+      - 8.4
+      - 0.75
+      relation_note: 不同个体与拍摄环境：左为未封口拆解件，中为成品尺寸参照
+    text_rows:
+    - id: obs_box
+      style: 文
+      rect_cm:
+      - 24.8
+      - 3.7
+      - 7.4
+      - 10.4
+      text: '结构定位要点
+
+
+        • 卷芯与钢壳同轴装配，端面隔膜绝缘。
+
+
+        • 18650 约 18×65 mm，明显大于 AA。
+
+
+        • 两图属不同个体与场景。'
+    speaker_notes: 第 2 页把未封口总成与成品尺寸参照并置，并在图注和正文明确区分二者来自不同个体与不同拍摄环境。
+  - slide_number: 3
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: inspect_object
+    reading_order:
+    - 主标题
+    - 左特写：卷芯极耳与绝缘胶带贴合区
+    - 右特写：端盖泄压孔与密封圈边缘
+    - 底部：光学外观检视边界
+    kicker: 02 / 关键界面局部检视
+    title: 关键密封界面局部检视：极耳引出端与安全阀端盖
+    takeaway: 光学外观可核查极耳包覆与端盖密封圈完整性，但不替代高倍微观检测。
+    footer_left: 检视边界：两处局部均取自第 1 页同一封口前实物照；微米级界面副产物需借助循环后拆解 SEM 确认。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    - E5
+    visuals:
+    - asset_id: CELL_OPEN
+      object_id: tab_detail
+      derived_from_asset_id: CELL_OPEN
+      source_rect:
+      - 0.04
+      - 0.3
+      - 0.32
+      - 0.26
+      min_detail_px: 220
+      rect_cm:
+      - 1.8
+      - 3.5
+      - 14.4
+      - 10.1
+      crop_policy: allow_detail_crop
+      caption: 极耳引出端：铝片弯折处由聚酰亚胺绝缘胶带隔离卷芯端面
+      caption_rect_cm:
+      - 1.8
+      - 13.85
+      - 14.4
+      - 0.85
+    - asset_id: CELL_OPEN
+      object_id: cap_detail
+      derived_from_asset_id: CELL_OPEN
+      source_rect:
+      - 0.64
+      - 0.71
+      - 0.3
+      - 0.28
+      min_detail_px: 220
+      rect_cm:
+      - 17.6
+      - 3.5
+      - 14.4
+      - 10.1
+      crop_policy: allow_detail_crop
+      caption: 端盖内部：金属泄压阀槽口与白色环形绝缘密封圈完整无破损
+      caption_rect_cm:
+      - 17.6
+      - 13.85
+      - 14.4
+      - 0.85
+    speaker_notes: 第 3 页与第 2 页使用同一张原始照片 CELL_OPEN.jpg，但本页阅读任务切换为组件界面检视，通过 PowerPoint
+      非破坏性取景放大极耳引出端与安全阀端盖。
+  - slide_number: 4
+    layout_id: L05
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 主标题
+    - 左：25 °C 1C 放电比容量柱状图（0–200 mAh/g）
+    - 右：核心保持率与测试边界
+    comparison_group:
+      id: temp_cycle_capacity
+      indicator: 放电比容量
+      unit: mAh/g
+      axis_range:
+      - 0
+      - 200
+      frame_rect_cm:
+      - 1.8
+      - 3.6
+      - 17.5
+      - 11.2
+    kicker: 03 / 常温循环基准（25 °C）
+    title: 25 °C 常温 1C 循环：300 周容量保持率达 92.4%
+    takeaway: 25 °C 下容量衰减斜率平缓，第 300 周仍保持 149.7 mAh/g。
+    footer_left: 模拟评测口径：25 °C 恒温箱 | 1C / 1C 恒流充放电 | 电压 2.75–4.20 V | 样本 n = 3 均值
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E3
+    data_check:
+    - label: 25 °C 首周容量
+      category: 第 1 周
+      value: '162.0'
+      numeric_value: 162.0
+      unit: mAh/g
+      condition: 25 °C, 1C
+      target_type: bar_chart
+    - label: 25 °C 300 周容量
+      category: 第 300 周
+      value: '149.7'
+      numeric_value: 149.7
+      unit: mAh/g
+      condition: 25 °C, 1C
+      target_type: bar_chart
+    - label: 25 °C 保持率
+      value: 92.4%
+      unit: '%'
+      condition: 300 周
+      target_type: kpi
+    data_reconciliation:
+      simulated: true
+    primary_visual:
+      type: bar_chart
+      spec:
+        top_label: 25 °C 恒温循环放电比容量（单位：mAh/g，纵轴锁定 0–200）
+        unit: mAh/g
+        y_min: 0
+        y_max: 200
+        categories:
+        - 第 1 周
+        - 第 50 周
+        - 第 100 周
+        - 第 200 周
+        - 第 300 周
+        values:
+        - 162.0
+        - 159.4
+        - 157.1
+        - 153.2
+        - 149.7
+        highlight_index: 4
+        bar_color: steel
+        highlight_color: navy
+        x_label: 循环周次（1C / 1C, 2.75–4.20 V）
+    content:
+      kpi_value: 92.4%
+      kpi_label: 300 周容量保持率（25 °C）
+      lines:
+      - • 首周 162.0 mAh/g，300 周 149.7 mAh/g。
+      - • 平均每百周衰减 4.1 mAh/g，曲线平缓。
+      - • 300 周直流内阻较初始上升 11.2%。
+    speaker_notes: 第 4 页建立 25 °C 常温模拟循环基准，纵轴固定 0–200 mAh/g。
+  - slide_number: 5
+    layout_id: L05
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 主标题
+    - 左：45 °C 1C 放电比容量柱状图（同尺 0–200 mAh/g）
+    - 右：高温保持率落差与条件差异
+    comparison_group:
+      id: temp_cycle_capacity
+      indicator: 放电比容量
+      unit: mAh/g
+      axis_range:
+      - 0
+      - 200
+      frame_rect_cm:
+      - 1.8
+      - 3.6
+      - 17.5
+      - 11.2
+    continuity_exception:
+      group_id: temp_cycle_capacity
+      kind: comparison
+      reason: 第 4–5 页为 25 °C 与 45 °C 同一放电比容量指标的连续对照，锁定相同版面、图框与 0–200 mAh/g 纵轴。
+    kicker: 04 / 高温循环对照（45 °C）
+    title: 45 °C 高温 1C 循环：300 周容量降至 131.8 mAh/g
+    takeaway: 同倍率与电压窗口下，升高 20 °C 使 300 周容量保持率下降 12.3 个百分点。
+    footer_left: 模拟评测口径变化：温度由 25 °C 升至 45 °C | 其余倍率 1C / 1C、电压 2.75–4.20 V 及批次不变
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E4
+    data_check:
+    - label: 45 °C 首周容量
+      category: 第 1 周
+      value: '164.5'
+      numeric_value: 164.5
+      unit: mAh/g
+      condition: 45 °C, 1C
+      target_type: bar_chart
+    - label: 45 °C 300 周容量
+      category: 第 300 周
+      value: '131.8'
+      numeric_value: 131.8
+      unit: mAh/g
+      condition: 45 °C, 1C
+      target_type: bar_chart
+    - label: 45 °C 保持率
+      value: 80.1%
+      unit: '%'
+      condition: 300 周
+      target_type: kpi
+    data_reconciliation:
+      simulated: true
+    primary_visual:
+      type: bar_chart
+      spec:
+        top_label: 45 °C 恒温循环放电比容量（单位：mAh/g，纵轴锁定 0–200）
+        unit: mAh/g
+        y_min: 0
+        y_max: 200
+        categories:
+        - 第 1 周
+        - 第 50 周
+        - 第 100 周
+        - 第 200 周
+        - 第 300 周
+        values:
+        - 164.5
+        - 156.8
+        - 149.6
+        - 139.9
+        - 131.8
+        highlight_index: 4
+        bar_color: steel
+        highlight_color: terracotta
+        x_label: 循环周次（仅温度改为 45 °C，其余条件不变）
+    content:
+      kpi_value: 80.1%
+      kpi_label: 300 周保持率（较 25 °C 低 12.3 pp）
+      lines:
+      - • 首周 164.5 mAh/g，后续衰减加快。
+      - • 第 300 周降至 131.8 mAh/g。
+      - • 内阻增幅 28.6%（常温仅 11.2%）。
+    speaker_notes: 第 5 页延续完全一致的版面和 0–200 mAh/g 纵轴，页脚标出唯一变动条件为环境温度 45 °C。
+  - slide_number: 6
+    layout_id: L07
+    background_tier: paper_neutral
+    slide_task: data_only_evidence
+    reading_order:
+    - 主标题
+    - 左：25 °C 与 45 °C 核心指标对照表
+    - 右：证据边界与下一步复测动作
+    kicker: 05 / 归因边界与复测建议
+    title: 温升衰减归因边界与后续拆解复测建议
+    takeaway: 现有电性能数据确认高温内阻激增，但微观失效主因须待补拍循环后高倍 SEM 后定论。
+    footer_left: 证据边界：本页仅汇总模拟电性能对照记录，不含未实拍的界面微观图。
+    epistemic_tags:
+    - VERIFIED_DATA
+    - HYPOTHESIS_UNVERIFIED
+    evidence_ids:
+    - E3
+    - E4
+    - E5
+    data_check:
+    - label: 25 °C 内阻增幅
+      category: 直流内阻增幅
+      series: 25 °C 基准
+      value: +11.2%
+      unit: '%'
+      target_type: table
+    - label: 45 °C 内阻增幅
+      category: 直流内阻增幅
+      series: 45 °C 对照
+      value: +28.6%
+      unit: '%'
+      target_type: table
+    data_reconciliation:
+      simulated: true
+    content:
+      headers:
+      - 评估指标
+      - 25 °C 基准
+      - 45 °C 对照
+      - 温升变化
+      rows:
+      - - 首周放电比容量
+        - 162.0 mAh/g
+        - 164.5 mAh/g
+        - +2.5 mAh/g
+      - - 300 周放电比容量
+        - 149.7 mAh/g
+        - 131.8 mAh/g
+        - -17.9 mAh/g
+      - - 300 周容量保持率
+        - 92.4%
+        - 80.1%
+        - -12.3 pp
+      - - 直流内阻增幅
+        - +11.2%
+        - +28.6%
+        - +17.4 pp
+      - - 界面微观影像证据
+        - 待补拍
+        - 待补拍
+        - 暂不作微观定性
+      highlight_last_col: true
+      side_heading: 后续复测动作（拟验证）
+      side_items:
+      - 拆解 300 周后 45 °C 电芯，补拍正极/隔膜高倍 SEM 特写。
+      - 补充 EIS 阻抗谱，拆分欧姆阻抗与界面膜阻抗贡献。
+      - 排查端盖卷边气密性，排除高温电解液挥发干扰。
+    speaker_notes: 第 6 页在缺乏循环后微观实拍照片的情况下采用纯数据对照表与复测动作栏，不编造示意图或替代照片。

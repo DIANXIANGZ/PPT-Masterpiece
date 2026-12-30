@@ -2,9 +2,9 @@
 
 把论文、笔记或一个主题做成可编辑的 PowerPoint。你可以使用内置版式，也可以上传自己的模板、指定图表和章节顺序。
 
-[简体中文](./README.md) | [English](./README_EN.md) | [隐私与授权说明](./docs/PRIVACY_AND_LICENSE_NOTES.md) | [v1.1.0 发布说明](./releases/v1.1.0/RELEASE_NOTES_v1.1.0.md)
+[简体中文](./README.md) | [English](./README_EN.md) | [隐私与授权说明](./docs/PRIVACY_AND_LICENSE_NOTES.md) | [v1.2.0 发布说明](./releases/v1.2.0/RELEASE_NOTES_v1.2.0.md)
 
-[下载 v1.1.0 安装包](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/PPT-Masterpiece-v1.1.0.zip) · [查看安装方式](#安装方式)
+[下载 v1.2.0 安装包](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.2.0/PPT-Masterpiece-v1.2.0.zip) · [查看安装方式](#安装方式)
 
 ## 示例 PPT 预览
 

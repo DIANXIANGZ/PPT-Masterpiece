@@ -1,0 +1,2 @@
+Render Backend: pillow_preview
+[LIMITATION] Rendered via simplified `pillow_preview` fallback (LibreOffice/Keynote unavailable). Do NOT treat simplified preview as equivalent to actual PowerPoint playback verification.

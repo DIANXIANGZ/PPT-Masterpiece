@@ -1,0 +1,168 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 便携随身听复刻立项：形态交互核查与市场渗透口径评估
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 4
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  slides:
+  - slide_number: 1
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: contextualize_scene
+    reading_order:
+    - 轮廓
+    - 表面材质与高光
+    - 整机结构判断
+    continuity_exception:
+      group_id: walkman_task_pair
+      kind: progression
+      reason: 同产品由整机外形切入控制区操作定位。
+    kicker: 01 / 复刻机型整机外观
+    title: 随身听外观：深灰机身与银色中控区自然分出主次
+    takeaway: 整机先交代材质、顶部按键位与底缘投影，不虚构使用场景或未测尺寸。
+    footer_left: 实物照片：Evan-Amos (Wikimedia Commons, CC0) | 本图无实物标尺，不作尺寸估算。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: WALKMAN
+      crop_policy: preserve_full
+      caption: 正面整机轮廓与表面质感（保持原始纵横比）
+    content:
+      heading: 外观与形体观察
+      bullets:
+      - • 深灰哑光机身与银色拉丝中控板自然分层。
+      - • 顶部机械键标明盲操位置，右侧可见耳机口。
+      - • 仅凭正面照不推导整机厚度与毫米级尺寸。
+    speaker_notes: 第 1 页聚焦同一便携随身听产品的整机外形认识（contextualize_scene），不虚构场景与标尺。
+  - slide_number: 2
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: inspect_object
+    reading_order:
+    - 整机
+    - 控制区
+    - 操作说明
+    continuity_exception:
+      group_id: walkman_task_pair
+      kind: progression
+      reason: 同产品由整机外形切入控制区操作定位，自动切换为整机锚点+控制区放大。
+    kicker: 02 / 控制区交互定位
+    title: 控制区交互：先由整机找位置，再核对银色面板按键
+    takeaway: 由整机红框指向放大控制区，观众无需仿绘按钮即可读清按键排布。
+    footer_left: 实物来源同第 1 页（Evan-Amos, CC0）；局部取自同一原片并保持回看整机定位。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: WALKMAN
+      crop_policy: preserve_full
+      caption: 银色控制区：液晶窗、调频键与 1–5 预置键
+    content:
+      heading: 操作路径要点
+      bullets:
+      - • 液晶窗居中，两侧对称布置功能键。
+      - • 下排 1–5 预置键等距横向排布。
+      - • 放大区直取原片，可回溯整机位置。
+    speaker_notes: 第 2 页使用同一 WALKMAN 资产切换为 inspect_object 任务，自动生成整机定位红框与控制区非破坏性放大。
+  - slide_number: 3
+    layout_id: L07
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 主标题
+    - 左表：销量占比与存量占比双分母对照
+    - 右栏：口径边界底线
+    separate_denominator_panels: true
+    kicker: 03 / 复刻市场渗透双分母口径
+    title: 同为百分比但分母不同：销量占比与存量占比须分列解读
+    takeaway: 销量占比（28.0%）与存量占比（14.5%）分母不同，禁止以同单位直接相加减。
+    footer_left: 模拟立项数据：分母分别为「年度便携音频新品销量」与「在用便携播放机存量」，统计周期 2027 年预测。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E2
+    data_check:
+    - label: 新品销量占比
+      category: 新品销量占比
+      series: 模拟值
+      value: 28.0%
+      numeric_value: 28.0
+      unit: '%'
+      denominator: 年度便携音频新品销量
+      target_type: table
+    - label: 在用存量占比
+      category: 在用存量占比
+      series: 模拟值
+      value: 14.5%
+      numeric_value: 14.5
+      unit: '%'
+      denominator: 在用便携播放机存量
+      target_type: table
+    data_reconciliation:
+      simulated: true
+    content:
+      headers:
+      - 指标
+      - 模拟值
+      - 统计分母
+      rows:
+      - - 新品销量占比
+        - 28.0%
+        - 年度便携音频新品销量
+      - - 在用存量占比
+        - 14.5%
+        - 在用便携播放机存量
+      highlight_last_col: true
+      side_heading: 口径底线
+      side_items:
+      - 销量为流量，存量为保有量。
+      - 同用 % 但分母完全不同。
+      - 严禁直接相加减或作差。
+    speaker_notes: 第 3 页围绕同一便携随身听复刻立项测算，演示同单位（%）但不同分母的严格隔离。
+  - slide_number: 4
+    layout_id: L08
+    background_tier: paper_neutral
+    slide_task: evaluate_claim
+    reading_order:
+    - 主标题
+    - 左栏：已核实正面依据
+    - 中栏：待补拍多角度清单
+    - 右栏：立项放行前提
+    kicker: 04 / 立项资料边界与待补拍清单
+    title: 模具评审前待补拍清单：明确缺少侧面接口与标尺照片
+    takeaway: 现有正面照仅支持外观与按键布局核查，接口兼容性与厚度须待补拍实照确认。
+    footer_left: 资料边界：以下补拍项为拟定立项前核查动作，未补齐实照前不凭推测定稿尺寸。
+    epistemic_tags:
+    - HYPOTHESIS_UNVERIFIED
+    evidence_ids:
+    - E1
+    - E3
+    content:
+      columns:
+      - heading: 01  已核实内容
+        accent: navy
+        items:
+        - 正面外壳材质分层与顶部机械键布局已清晰可见。
+        - 银色面板液晶窗与 1–5 预置键排布可直接用于交互评审。
+      - heading: 02  待补拍角度
+        accent: terracotta
+        items:
+        - 补拍右侧面直视近照，核对 3.5 mm 耳机口与外接供电口。
+        - 补拍背面与卡带仓开盖照，确认电池仓厚度与卡扣。
+      - heading: 03  尺度实测前提
+        accent: navy
+        items:
+        - 须与标准毫米标尺同框拍摄，方可在图纸标注外廓尺寸。
+        - 拟于下周样机评审前补齐上述照片后再定型结构。
+    speaker_notes: 第 4 页总结单一产品提案的证据边界，主动指出缺少侧面接口与标尺照片，严格遵循缺图说明需补拍角度而不凭推测补齐的原则。

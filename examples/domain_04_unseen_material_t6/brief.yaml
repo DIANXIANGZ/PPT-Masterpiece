@@ -1,0 +1,67 @@
+brief:
+  mode: custom
+  meta:
+    project_id: domain_04_portrait_regression
+    title: 掌机交互布局常规回归首次直出样稿
+    context_label: 竖版产品常规回归基准（保留常规入口直出成件；独立新题材 T6 待评审者另行提供）
+    deck_type: tech_briefing
+    language: zh
+    audience: 交互设计师
+    duration_min: 3
+    target_slides:
+      min: 3
+      max: 3
+  narrative:
+    central_hook: 面对竖版掌机原图，常规入口首次直出能否自动保持整机上下比例并完成按键区定位？
+    take_home_message: 本样例作为图录既有素材的常规回归基线；真正的独立陌生题材 T6 将在评审者提供新材料后通过标准入口另行运行记录。
+    story_beats:
+    - 整机竖幅形态与双手握持分区
+    - 下半区十字键与功能键局部检视
+    - 回归记录与尺度边界
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: Nintendo Game Boy (DMG-01) 正面实物照片（Evan-Amos, Wikimedia Commons, Public
+      Domain）。
+    source: https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg
+  user_assets:
+  - asset_id: GAMEBOY
+    kind: photo
+    path: assets/B18_gameboy_original.jpg
+    usage_rule: mandatory
+    purpose: detail_source
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: b6af51df4717a6b6f22f7de9b5a7e9cb7fad7637f1c837b050eaecb894596a2c
+    source: https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg
+    license: Evan-Amos (Public Domain / CC0)
+    focus_regions:
+    - label: dpad_and_ab
+      rect:
+      - 0.06
+      - 0.56
+      - 0.88
+      - 0.36
+      caption: 下半握持区：左十字键、右 A/B 键与中下选择/开始键
+      min_detail_px: 140
+    caption: 初代掌机正面实物（竖版原图，Evan-Amos, CC0）
+  content_requirements:
+    required_outline:
+    - 整机
+    - 按键区
+    - 小结
+    verbatim_phrases: []
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 3 页
+    check_type: auto
+    check: slide_count
+    expected: 3
+  - id: AC2
+    rule: 竖版原图完整保留无裁切变形
+    check_type: auto
+    check: required_assets
+    expected:
+    - GAMEBOY
+  red_lines:
+  - 不新增样例专属代码，诚实标注为常规回归基准而非独立未知题材

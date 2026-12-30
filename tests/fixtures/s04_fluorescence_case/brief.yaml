@@ -1,0 +1,61 @@
+brief:
+  mode: custom
+  meta:
+    project_id: s04_fluorescence_fixture
+    title: 显微荧光分通道与合成局部测试件
+    context_label: 单页显微功能测试件（专供 研测 2 对抗验证）
+    deck_type: paper_talk
+    language: zh
+    audience: 自动化验证
+    duration_min: 2
+    target_slides:
+      min: 3
+      max: 3
+  narrative:
+    central_hook: 检验荧光整板与单通道/合成局部在互换裁切、换错源图、隐藏与离画布时的防线。
+    take_home_message: 保留面板字母、通道标识与比例尺。
+    story_beats:
+    - 封面
+    - 全板与双局部对照
+    - 结束
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: Robinett et al., PLOS Biology 2010 (CC BY 4.0) 多通道荧光面板。
+    source: https://doi.org/10.1371/journal.pbio.1000365.g002
+  user_assets:
+  - asset_id: FLUO_S04
+    kind: figure
+    path: assets/S04_dsx_fluorescence.jpg
+    usage_rule: mandatory
+    purpose: detail_source
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: 4ff7b9a57fc3a7132d7d400614f8e5d4e7dbd01b7dbbe73a64a45ca26c2f5b74
+    source: https://doi.org/10.1371/journal.pbio.1000365.g002
+    license: Robinett et al., PLOS Biology 2010 (CC BY 4.0)
+    protected_regions:
+    - label: eiv_scale_bar
+      rect:
+      - 0.82
+      - 0.92
+      - 0.16
+      - 0.06
+    caption: 果蝇 dsx 免疫荧光多通道面板（CC BY 4.0）
+  content_requirements:
+    required_outline: []
+    verbatim_phrases: []
+  acceptance_criteria:
+  - id: AC1
+    rule: 共 3 页
+    check_type: auto
+    check: slide_count
+    expected: 3
+  - id: AC2
+    rule: 荧光整图无变形嵌入
+    check_type: auto
+    check: required_assets
+    expected:
+    - FLUO_S04
+  red_lines:
+  - 保留比例尺与面板编号

@@ -1,0 +1,57 @@
+assets:
+  GLACIER_1986:
+    status: OK
+    sha256: b575fa8ca17094deaa9ad6fa053b41326d46a56de1058376ab7d035d289e29db
+    width_px: 720
+    height_px: 480
+    aspect_ratio: 1.5
+    orientation: landscape
+    overall_edge_energy: 29.85
+    resolution_tier: medium
+    protected_regions:
+    - label: north_arrow_and_5km_scale
+      rect:
+      - 0.0
+      - 0.88
+      - 0.22
+      - 0.12
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks: []
+    path: assets/S01_columbia_glacier_1986.jpg
+    purpose: detail_source
+    usage_rule: mandatory
+  GLACIER_2019:
+    status: OK
+    sha256: 1d15c12ea484f893c15f0c4fb168d9171eb7a5295332e1f0a95a11bbf3fc4da3
+    width_px: 720
+    height_px: 480
+    aspect_ratio: 1.5
+    orientation: landscape
+    overall_edge_energy: 30.85
+    resolution_tier: medium
+    protected_regions:
+    - label: north_arrow_and_5km_scale
+      rect:
+      - 0.0
+      - 0.88
+      - 0.22
+      - 0.12
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks: []
+    path: assets/S02_columbia_glacier_2019.jpg
+    purpose: evidence
+    usage_rule: mandatory

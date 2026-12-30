@@ -1,72 +1,74 @@
-# Stage 2: Agent 任务书理解与蓝图编排协议（Intake & Blueprinting）
+# Stage 2: 任务书理解、素材分析与蓝图编排协议（Intake & Blueprinting）
 
-Agent 收到任务书（或用户的原始资料 + 需求）后，**严禁直接开始写代码或画图**。必须先完成“4 步语义理解与结构化编译”，将人类语言的任务书转化为机器可校验、逐页可执行的《开发蓝图》（`deck_blueprint.yaml`）。
+Agent 收到任务书或原始材料后，**严禁直接开始生成 PPT**。必须先完成“事实边界审计 → 听众任务与素材分析（F01–F04）→ 蓝图编排 → Gate 2 校验”，将需求编译为可校验、可复现的 `deck_blueprint.yaml`。
 
----
-
-## 第 1 步：完备性与认知边界审计（Completeness & Epistemic Audit）
-
-Agent 逐项扫描任务书，回答 4 个门禁问题：
-
-1. **硬字段是否齐备？**
-   - 是否缺少 `language`、`target_slides`、`audience`、`central_hook`、`take_home_message`？
-   - 若用户只给了论文/开题报告原文而没填 YAML，Agent 应先**反向抽取**出一份草案 `brief.yaml`，再运行 `validate_brief.py`。
-2. **是否存在“无源数据”或“越界结论”？**
-   - 扫描所有数字、百分比、温度/压力、公式：每一项能否映射回 `ground_truth_ledger` 中的某个 `id`？
-   - 若任务书声称某结论但证据标签是 `HYPOTHESIS_UNVERIFIED`，Agent 必须自动降调语言（把“显著提升”改写为“拟检验是否提升/待验证”）。
-3. **素材与版权是否闭环？**
-   - 封面实拍图有没有路径/来源及署名？若没有，明确标为“待生成/待检索写实概念图并在页脚标注来源”。
-4. **是否有阻塞性缺口？**
-   - **仅当缺失关键事实（如核心实验数据、署名、是否已有实验结果）时**，向用户提出 ≤ 3 个聚焦问题澄清；非阻塞项（如具体页数微调、版式分配）由 Agent 按规范自主决策并写入蓝图供确认。
+> **成品页面洁净原则**：本阶段产生的内部任务分类、质检编号、模式名称或工作流术语仅保存在工作文件与备注中，**绝不出现在成品幻灯片画布上**。
 
 ---
 
-## 第 2 步：叙事压缩与“一页三锚点”拆解（Story Compression）
+## 第 1 步：事实边界与缺项审计（Completeness & Epistemic Audit）
 
-将 `story_beats` 拆解到具体每一页，强制遵循 **Assertion-Evidence（主张-证据）三锚点法则**：
-
-1. **标题锚点 (`title`)**：必须是**具体问题**或**完整核心主张**，严禁使用空洞名词标题（禁止“研究背景”、“实验方法”、“总结”）。
-   - 好标题：`为什么反复蒸馏也得不到无水乙醇？` / `改变压力，共沸组成会移动吗？` / `Dry Air Is Not Empty Air` / `Surprise: Half the Material, More Water`
-   - 长度上限：中文 ≤ 18 字（双行强调标题 ≤ 22 字），英文 ≤ 10 词。
-2. **核心视觉锚点 (`primary_visual`)**：每页必须有且只有 **1 个主视觉焦点**（概念示意图 / 矢量数据图 / 3线学术表 / 巨型 KPI 数字 / 流程图 / 矩阵图），绝不允许纯文字满屏堆砌，也不允许一页塞 2 个互相打架的复杂图表。
-3. **底栏结论锚点 (`takeaway`)**：核心内容页底部的**陶土橙加粗总结句**（中文 ≤ 22 字 / 英文 ≤ 12 词），用一句话把这一页的因果/判断钉死（如 `分离靠汽液组成的差别`、`先识别问题，再筛选组合，最后验证改善来自哪里`）。
-4. **演讲者备注分流 (`speaker_notes`)**：
-   - 把画布正文砍到“扫码一眼读完”（中文 ≤ 75 字，英文 ≤ 55 词）。
-   - 将完整口播逻辑、公式推导细节、过渡衔接句、完整文献列表全部写入 `speaker_notes`，确保每页口播时长与 `duration_min / slide_count` 匹配。
+1. **硬约束优先**：先确认受众、目标页数、模板保护区、必留原文与必选素材；所有数字、单位、时间与实验条件必须能追溯至 `ground_truth_ledger`。
+2. **缺少必选素材时的处理（F04）**：若用户标记为 `mandatory` 的原图缺失，明确列出缺项名称与关联页码，保持草稿状态，绝不静默跳过或用合成图冒充实拍记录。
+3. **无图输入与纯数据输入（F04）**：只有数据时直接由数据图表与表格承担视觉重点；只有观点时用清晰的文字层级与结构关系表达；概念示意必须与实测结果明确区分。
 
 ---
 
-## 第 3 步：13 种版式节奏编排（Layout Choreography）
+## 第 2 步：识别页面任务与素材内容分析（F01 & F02）
 
-从 `03_design_system_and_layouts.md` 定义的 13 种标准版式（`L01`–`L13`）中为每页分配 `layout_id`，并强制满足 **5 条编排律**：
+### 2.1 从提纲提取听众动作（F01）
+每页在蓝图中明确 `slide_task` 与阅读次序，而非机械套用同一三段式模板：
+- `contextualize_scene`：建立场地、设备与人的尺度关系（保留整图环境与背景参照）。
+- `inspect_object`：辨认部件位置、表面质地或安装差异（允许同页多对象并置，或整图 + 可追溯原生裁切局部）。
+- `compare_conditions`：比较同一指标在不同条件/时间下的变化（锁定单位、坐标范围、对象位置与画框）。
+- `trace_process`：追踪同一对象在不同阶段的变化，明确时间或状态对应关系。
+- `evaluate_claim` / `data_only_evidence`：通过原始数据、明细对照与边界条件支撑判断，剔除“为了凑齐三条而硬拆正文”的填充句。
 
-| 节奏规则 | 具体约束 | 校验方式 |
-| :--- | :--- | :--- |
-| **首尾锁定** | Slide 1 必为 `L01`（深色渐隐实拍封面）；末页必为 `L13`（极简致谢 + 可选核心文献） | 自动校验 |
-| **首正过渡** | Slide 2 优先为 `L02`（淡化漂白实拍底图 + 左概念图/右定义或公式），建立空间连续性 | 建议/校验 |
-| **相邻不重样** | 任意相邻两页不得使用相同的 `layout_id`（例如禁止连续两页 `L05` 或连续两页 `L08`） | 自动拦截 |
-| **重心交替** | 连续“左图右文”不超过 2 页，第 3 页起切换为“左文右图 (`L06`)”、“横轴流程 (`L10`)”、“三栏综合 (`L08`)”或“全宽表格 (`L07`)” | 自动检查 |
-| **收束必合成** | 倒数第 2 页（紧邻致谢页）优先使用 `L08`（三栏顶线总结）或 `L12`（分阶段计划/行动收束），形成结构闭环 | 人工/脚本提示 |
+> **同图异用示例**：同一张工业设备照片用于“现场介绍”时聚焦整机与环境尺度；用于“故障/接口说明”时聚焦具体部位并可追溯回原图。若 `analyze_assets.py` 检测到目标局部像素不足或模糊（如短边 `< 220 px`），必须明确提示补充近照，严禁凭空补画裂纹或纹理。
+
+### 2.2 读取素材真实属性（F02）
+运行 `scripts/analyze_assets.py` 读取每张原图的真实尺寸、EXIF 方向、横竖比、清晰度与潜在留白区域：
+- **用户标注优先**（`protected_regions`、`focus_regions`、`crop_policy`、`source_rect`）。
+- 自动判断不可靠时，默认 `preserve_full` 完整保留原图，优先调整文字区位置而非贸然裁图。
+- 不同样本、不同时间或不同机位的照片必须写明关系，不得将独立缩放的照片当作实物大小对照。
 
 ---
 
-## 第 4 步：输出 `deck_blueprint.yaml` 并过 Gate 2
+## 第 3 步：硬规则与合理内容例外（F03）
 
-Agent 必须将理解结果固化为一份结构化的 `deck_blueprint.yaml`（字段契约见 `resources/blueprint_schema.yaml`），包含：
-- `deck_meta`（与任务书一一映射）
-- `visual_plan`（背景序列规划、主视觉资产清单及生成方式）
-- `slides[]`（逐页记录：`slide_number`, `layout_id`, `background_tier`, `title`, `kicker`, `primary_visual`, `content_blocks`, `takeaway`, `footer_left`, `epistemic_tags`, `evidence_ids`, `speaker_notes`）
+将“视觉节奏建议”与“结构硬约束”分离，支持明确标注的内容例外：
 
-### Gate 2 自动化门禁校验
+| 规则类别 | 默认做法 | 允许的明确例外 | 校验方式 |
+| :--- | :--- | :--- | :--- |
+| **开场与收尾** | 默认首张 `L01`、末张 `L13` | 允许按内容需要设置 `deck_meta.allow_custom_opening: true` 或 `allow_custom_closing: true`（例如直接以实拍场景开场、以结论/行动页收尾） | `validate_blueprint.py` 校验 |
+| **同页多对象** | 简单页可用单主视觉 `primary_visual` | 需要多个对象共同回答同一问题时使用 `visuals: [...]`（与 `primary_visual` 互斥），每个对象配独立 `object_id` 与贴近对象的图注 | 自动校验编号、边界与同源性 |
+| **连续同构页面** | 常规叙事页避免无意义重复版式 | 连续比较同一指标或递进拆解同一对象时，声明 `comparison_group`（锁定 `unit`、`axis_range`、`frame_rect_cm`）或 `continuity_exception` 放行；**若单位改变必须告警并禁止未经说明直接比较** | 自动核对单位与画框一致性 |
+| **动态变化与冲突** | 正常比例按蓝图排布 | 当横图换竖图、标题加长一倍或素材减少时，`build_deck.py` 自动重排确保主体、标尺与必留文字完整；若与页数/最小字号硬冲突，直接报冲突请求取舍，绝不静默删字 | 编译期 + Gate A 校验 |
+
+---
+
+## 第 4 步：数据传递与 Gate 2 门禁
+
+当页面涉及同一实验/业务口径的多次测量对比时，在对应页写入 `data_check`（记录 `label`、`value`、`unit`、`condition`），由 `qa_audit.py` 核对页面实际呈现的数值与单位；若两次测试条件不同，须在页面显式说明限制。
+
 ```bash
-python3 scripts/validate_blueprint.py path/to/deck_blueprint.yaml --brief path/to/brief.yaml
+python3 scripts/validate_blueprint.py path/to/deck_blueprint.yaml \
+  --brief path/to/brief.yaml \
+  --tokens path/to/effective_tokens.yaml \
+  [--template-profile path/to/template_profile.yaml]
 ```
-脚本自动核验：
-1. 每页必填字段完整性、页码连续性、总页数是否落在任务书 `target_slides` 区间；
-2. 相邻页面是否重复 `layout_id`；
-3. 单页画布字数是否超标（中文 > 85 字警告 / > 110 字拦截；英文 > 65 词警告 / > 85 词拦截）；
-4. 所有 `evidence_ids` 是否真实存在于任务书的 `ground_truth_ledger`（杜绝编造引用）；
-5. 凡含 `CONCEPTUAL_MODEL` 或 `HYPOTHESIS_UNVERIFIED` 标签的页面，其 `footer_left` 或正文是否包含明确免责/限定词；
-6. 全套标点语言一致性（英文页禁止全角标点）。
+只有 Gate 2 返回 `PASS` 后，才允许进入 Stage 3 生成。
 
-**只有 Gate 2 返回 `PASS` 后，才允许进入 Stage 3 开发制作。**
+
+---
+
+## Three-Domain Visual & Evidence Standards (Business / Research / Art)
+
+| Domain | Primary Audience Check | Common Pitfall Blocked by Gates |
+| :--- | :--- | :--- |
+| **Business & Product** | What changed, what drove it, and exact denominator/window; product silhouette + control/port location. | Unstated denominators/periods, swapped category labels vs bar heights, un-reconciled weighted totals, or claiming physical size without a shared scale reference. |
+| **Scientific Evidence** | Distinguish observation, processing, inference, and unknowns; locate fixed landmark before reading change. | Comparing two different locations as before/after (`location_id` mismatch), omitting imaging dates, cropping scale bars/panel letters, or dropping outliers during multi-series simplification. |
+| **Art & Curatorial** | Preserved relation between artwork, title, sightline, and space. | Treating low-variance sky/vapor/wave-gap (`uncertain_regions`) as disposable blank space and covering semantic landmarks (e.g. distant mountain or contact shadow), or splitting proper nouns across lines. |
+
+### Counterfactual Negative-Space Rule
+Before placing any text over a low-texture region of an image, ask: *"If this area is covered, does the viewer lose distance cues, sightline entry, vapor/context, or physical grounding?"* If yes (or uncertain), mark it in `protected_regions` and keep titles outside the image boundary.

@@ -1,0 +1,42 @@
+dataset: 18650_1C_temperature_cycle_evaluation
+data_nature: 模拟电化学循环评测记录（用于验证连续对照与逐项数据核查，非真实实测台账）
+conditions:
+  25C:
+    temp_c: 25
+    rate: 1C / 1C
+    voltage_window: 2.75-4.20 V
+    unit: mAh/g
+    cycles:
+    - 1
+    - 50
+    - 100
+    - 200
+    - 300
+    capacity_mah_g:
+    - 162.0
+    - 159.4
+    - 157.1
+    - 153.2
+    - 149.7
+    retention_300_pct: 92.4
+    dcir_growth_pct: 11.2
+  45C:
+    temp_c: 45
+    rate: 1C / 1C
+    voltage_window: 2.75-4.20 V
+    unit: mAh/g
+    cycles:
+    - 1
+    - 50
+    - 100
+    - 200
+    - 300
+    capacity_mah_g:
+    - 164.5
+    - 156.8
+    - 149.6
+    - 139.9
+    - 131.8
+    retention_300_pct: 80.1
+    dcir_growth_pct: 28.6
+data_boundary: 循环曲线为模拟对照评测数据（n=3 均值口径）；仅凭外观拆解照片无法判定 45 °C 界面微观副产物，需补拍高倍 SEM/XPS。

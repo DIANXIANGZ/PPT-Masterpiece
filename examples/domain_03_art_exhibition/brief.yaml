@@ -1,0 +1,123 @@
+brief:
+  mode: custom
+  meta:
+    project_id: domain_03_art_exhibition
+    title: 富岳三十六景·神奈川冲浪里：入口海报、全貌与局部细读特展
+    context_label: 美术馆策展海报与作品细读体系（无汇报式横线与橙色结论条）
+    deck_type: tech_briefing
+    language: zh
+    audience: 展览观众与策展视觉评审
+    duration_min: 5
+    target_slides:
+      min: 4
+      max: 4
+  narrative:
+    central_hook: 当展名与艺术品共同构成主画面时，如何抛弃汇报式标题横线，既让缩略图一眼可读展名与主体，又在放大细读时可返回原作位置？
+    take_home_message: 以普鲁士蓝画廊海报开场，经全貌展签与双局部回溯细读，再以长展名窄屏海报检验语义断行与画幅边界保护。
+    story_beats:
+    - 入口海报：普鲁士蓝展墙上巨幅展名与《神奈川冲浪里》构成统一视觉场
+    - 全貌赏析：无干扰纯画廊纸面展示整幅作品与浪腹远山关系
+    - 局部细读：小全貌定位 + 浪爪笔触与远山双局部回溯原作位置
+    - 长展名海报变体：深色展墙竖幅海报检验长中文展名语义折行与 4:3 窄屏
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: 葛饰北斋《富岳三十六景·神奈川冲浪里》（大都会艺术博物馆 Open Access, CC0），浪腹空隙框出远方富士山。
+    source: https://www.metmuseum.org/art/collection/search/45434
+  - id: E2
+    epistemic_tag: VERIFIED_DATA
+    claim: David Klein《New York / Fly TWA》现代旅行海报（美国国会图书馆，无已知版权限制），街道透视收束向远端亮点。
+    source: https://www.loc.gov/resource/ds.06845/
+  user_assets:
+  - asset_id: GREAT_WAVE
+    kind: photo
+    path: assets/A14_great_wave_kanagawa.jpg
+    usage_rule: mandatory
+    purpose: artwork
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: 34c07f455089f2aed52b2ceb0ea91aadbcf056a475bb682d6038c0656de67138
+    source: https://www.metmuseum.org/art/collection/search/45434
+    license: Katsushika Hokusai, Met Museum Open Access (CC0)
+    protected_regions:
+    - label: distant_fuji_and_wave_gap
+      rect:
+      - 0.42
+      - 0.24
+      - 0.36
+      - 0.52
+    - label: title_cartouche
+      rect:
+      - 0.01
+      - 0.05
+      - 0.1
+      - 0.28
+    focus_regions:
+    - label: wave_claw_crest
+      rect:
+      - 0.16
+      - 0.12
+      - 0.44
+      - 0.42
+    - label: distant_fuji_focus
+      rect:
+      - 0.46
+      - 0.44
+      - 0.36
+      - 0.38
+    caption: 葛饰北斋《富岳三十六景·神奈川冲浪里》（CC0）
+  - asset_id: NY_POSTER
+    kind: photo
+    path: assets/A02_new_york_twa.jpg
+    usage_rule: mandatory
+    purpose: artwork
+    crop_policy: preserve_full
+    allow_detail_crop: false
+    sha256: a3b1215cff68264fe4c573d13bf11e7ca9892c29b00db744d946c3d48951507a
+    source: https://www.loc.gov/resource/ds.06845/
+    license: David Klein / Library of Congress (Public Domain)
+    protected_regions:
+    - label: street_vanishing_glow
+      rect:
+      - 0.32
+      - 0.42
+      - 0.36
+      - 0.45
+    caption: David Klein《New York》旅行海报原幅（竖幅完整留边）
+  content_requirements:
+    required_outline:
+    - 神奈川冲浪里
+    - 浪腹空隙
+    - 浪爪
+    - 城市夜间海报
+    verbatim_phrases:
+    - 浪腹空隙中的远山完整可辨
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 4 页
+    check_type: auto
+    check: slide_count
+    expected: 4
+  - id: AC2
+    rule: 参展藏品原幅完整嵌入无变形
+    check_type: auto
+    check: required_assets
+    expected:
+    - GREAT_WAVE
+    - NY_POSTER
+  - id: AC3
+    rule: 依次覆盖入口海报、全貌赏析、局部细读与长展名海报变体
+    check_type: auto
+    check: outline_order
+    expected:
+    - 神奈川冲浪里
+    - 浪腹空隙
+    - 浪爪
+    - 城市夜间海报
+  - id: AC4
+    rule: 远山保护观察语完整保留
+    check_type: auto
+    check: verbatim
+  red_lines:
+  - 展名与作品共同构成画廊主画面，不使用汇报式灰横线与橙色结论条
+  - 绝不遮挡浪腹远山与左题签

@@ -1,0 +1,92 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 18650 圆柱电芯外观拆解与尺寸核查
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 4
+  slides:
+  - slide_number: 1
+    layout_id: L01
+    background_tier: gradient_warm_left
+    kicker: 同题对照评测样例
+    title: '18650 圆柱电芯
+
+      外观拆解与尺寸核查'
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    content:
+      subtitle: 包含竖版实尺照片与超长标题的同输入客观对比
+      context_label: 4 页完整结构：封面 + 竖图长标题 + 总成核查 + 收尾
+      meta_lines:
+      - 实拍素材来源：Wikimedia Commons（CC BY-SA 3.0）
+    speaker_notes: 同题对照封面页。
+  - slide_number: 2
+    layout_id: L05
+    background_tier: gradient_cool_left
+    kicker: 01 / 竖图实尺与长标题适应性
+    title: CGR18650AF 圆柱电芯与 AA 干电池在 7 mm 实物方格背景下的高度直径及封装尺寸对照核查记录
+    takeaway: 竖版实尺照片与长标题同页呈现时，应兼顾标尺完整、标题不压线与右栏阅读空间。
+    footer_left: 实物照片：Lead holder, CC BY-SA 3.0（原始竖图 716×1150 px，背景 7 mm 方格）
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E2
+    primary_visual:
+      type: user_asset
+      asset_id: CELL_GRID
+      crop_policy: preserve_full
+      caption: AA LR6 与 CGR18650AF 电芯 7 mm 方格实尺对照
+    content:
+      kpi_value: 18 × 65
+      kpi_label: 18650 标准外观尺度（mm）
+      lines:
+      - • 直径约 18 mm，显著宽于 AA 干电池（14 mm）。
+      - • 高度约 65 mm，在 7 mm 网格上跨度超过 9 格。
+      - • 完整保留两端极帽与底部批次钢印，不做裁切。
+    speaker_notes: 第 2 页采用竖图 CELL_GRID.jpg 与倍增长度标题。
+  - slide_number: 3
+    layout_id: L04
+    background_tier: gradient_warm_left
+    kicker: 02 / 封口前装配结构
+    title: 封口前卷芯、钢壳与安全阀端盖关键装配关系
+    takeaway: 拆解实物完整呈现极耳胶带隔离、钢壳开口与端盖泄压槽结构。
+    footer_left: 实物照片：RudolfSimon, CC BY-SA 3.0（原始 2737×2532 px）
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: CELL_OPEN
+      crop_policy: preserve_full
+      caption: 封口前 18650 圆柱电芯拆解件（硬币作比例参照）
+    content:
+      heading: 装配核查要点
+      bullets:
+      - • 卷芯端面以聚酰亚胺绝缘胶带固定铝极耳。
+      - • 镀镍钢壳内壁光滑，配合端盖白环实现绝缘封口。
+      - • 结合 25 °C / 45 °C 模拟循环数据定位后续拆解方向。
+    speaker_notes: 第 3 页展示封口前 18650 装配实物与核心核查要点。
+  - slide_number: 4
+    layout_id: L13
+    background_tier: gradient_cool_left
+    title: 核查小结与复测安排
+    footer_left: 18650 外观拆解与尺寸核查（4 页对照稿）
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E3
+    content:
+      meta_lines:
+      - 外观核查完成：已标定 18 × 65 mm 实物尺度与封口前组件关系
+      - 温升对照边界：25 °C 保持率 92.4%，45 °C 保持率 80.1%（模拟记录）
+      - 下一步：补充循环后界面高倍 SEM 显微实拍再定性失效机制
+      references:
+      - '[1] RudolfSimon, Lithium-Ion_Cell_cylindric.JPG, Wikimedia Commons (CC BY-SA
+        3.0).'
+      - '[2] Lead holder, Liion-18650-AA-battery.jpg, Wikimedia Commons (CC BY-SA
+        3.0).'
+    speaker_notes: 第 4 页总结核查结论与下一步复测边界。

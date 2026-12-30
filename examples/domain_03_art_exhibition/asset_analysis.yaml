@@ -1,0 +1,88 @@
+assets:
+  GREAT_WAVE:
+    status: OK
+    sha256: 34c07f455089f2aed52b2ceb0ea91aadbcf056a475bb682d6038c0656de67138
+    width_px: 740
+    height_px: 497
+    aspect_ratio: 1.489
+    orientation: landscape
+    overall_edge_energy: 27.86
+    resolution_tier: medium
+    protected_regions:
+    - label: distant_fuji_and_wave_gap
+      rect:
+      - 0.42
+      - 0.24
+      - 0.36
+      - 0.52
+      source: user_annotated
+    - label: title_cartouche
+      rect:
+      - 0.01
+      - 0.05
+      - 0.1
+      - 0.28
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks:
+    - label: wave_claw_crest
+      rect:
+      - 0.16
+      - 0.12
+      - 0.44
+      - 0.42
+      crop_px:
+      - 326
+      - 209
+      edge_energy: 35.96
+      status: INSUFFICIENT_DETAIL
+      recommendation: 原图局部仅 326x209 px（低于阈值 220 px），细节不可辨，请补充该部位近照，严禁凭空补画纹理或裂纹
+    - label: distant_fuji_focus
+      rect:
+      - 0.46
+      - 0.44
+      - 0.36
+      - 0.38
+      crop_px:
+      - 266
+      - 189
+      edge_energy: 20.15
+      status: INSUFFICIENT_DETAIL
+      recommendation: 原图局部仅 266x189 px（低于阈值 220 px），细节不可辨，请补充该部位近照，严禁凭空补画纹理或裂纹
+    path: assets/A14_great_wave_kanagawa.jpg
+    purpose: artwork
+    usage_rule: mandatory
+  NY_POSTER:
+    status: OK
+    sha256: a3b1215cff68264fe4c573d13bf11e7ca9892c29b00db744d946c3d48951507a
+    width_px: 357
+    height_px: 540
+    aspect_ratio: 0.661
+    orientation: portrait
+    overall_edge_energy: 19.97
+    resolution_tier: low
+    protected_regions:
+    - label: street_vanishing_glow
+      rect:
+      - 0.32
+      - 0.42
+      - 0.36
+      - 0.45
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: split_column_preserve_full
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks: []
+    path: assets/A02_new_york_twa.jpg
+    purpose: artwork
+    usage_rule: mandatory

@@ -1,0 +1,139 @@
+brief:
+  mode: custom
+  meta:
+    project_id: upgrade_01_industrial_cell
+    title: 18650 圆柱电芯装配结构与温升循环评估
+    context_label: 工业产品结构拆解与双温区循环评测
+    deck_type: tech_briefing
+    language: zh
+    audience: 电芯结构工程师与测试复核团队
+    duration_min: 8
+    target_slides:
+      min: 6
+      max: 6
+  narrative:
+    central_hook: 同一批次 18650 电芯环境温度升高 20 °C 后，300 周容量保持率为何由 92.4% 降至 80.1%？
+    take_home_message: 先锁定封口前构件与物理尺寸基准，再以同口径 25 °C / 45 °C 循环数据确认高温衰减幅度，并对尚缺显微证据的界面机制给出补拍复测清单。
+    story_beats:
+    - 暗底实物全貌引入封口前关键装配件
+    - 双图对照区分未封口总成与 7 mm 网格实尺参照
+    - 同一总成照聚焦极耳引出端与安全阀端盖局部检视
+    - 25 °C 常温 1C 循环基准（锁定 0–200 mAh/g）
+    - 45 °C 高温 1C 连续同尺对照（显式标注温升条件变化）
+    - 无图纯数据对照表汇总归因边界与后续拆解补拍建议
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: 封口前 18650 圆柱电芯包含绿色卷芯、铝极耳与聚酰亚胺绝缘胶带、镀镍钢壳及带泄压孔端盖。
+    source: Wikimedia Commons, RudolfSimon, Lithium-Ion_Cell_cylindric.JPG (CC BY-SA
+      3.0)
+  - id: E2
+    epistemic_tag: VERIFIED_DATA
+    claim: CGR18650AF 电芯与 LR6 AA 干电池在 7 mm 方格纸上的实物尺寸对照（约 18 × 65 mm vs 14 × 50 mm）。
+    source: Wikimedia Commons, Lead holder, Liion-18650-AA-battery.jpg (CC BY-SA 3.0)
+  - id: E3
+    epistemic_tag: VERIFIED_DATA
+    claim: 25 °C 常温 1C 模拟循环 300 周后放电比容量由 162.0 mAh/g 降至 149.7 mAh/g，容量保持率 92.4%，直流内阻增幅
+      11.2%。
+    source: raw_data.yaml (25C 模拟对照记录, 1C/1C, 2.75-4.20 V)
+  - id: E4
+    epistemic_tag: VERIFIED_DATA
+    claim: 45 °C 高温 1C 模拟循环 300 周后放电比容量由 164.5 mAh/g 降至 131.8 mAh/g，容量保持率 80.1%，直流内阻增幅
+      28.6%。
+    source: raw_data.yaml (45C 模拟对照记录, 1C/1C, 2.75-4.20 V)
+  - id: E5
+    epistemic_tag: HYPOTHESIS_UNVERIFIED
+    claim: 45 °C 加速衰减的界面微观形貌尚无实拍显微图，拟拆解循环后电芯补拍高倍 SEM 后定性。
+    source: raw_data.yaml (data_boundary)
+  user_assets:
+  - asset_id: CELL_OPEN
+    kind: photo
+    path: assets/CELL_OPEN.jpg
+    usage_rule: mandatory
+    purpose: detail_source
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: 87524e946a8c1cfd1029eaa8eeb4d7409d9041c64021709063f5e3bfd3ba6192
+    source: https://commons.wikimedia.org/wiki/File:Lithium-Ion_Cell_cylindric.JPG
+    license: CC BY-SA 3.0 (RudolfSimon)
+    protected_regions:
+    - label: scale_coin
+      rect:
+      - 0.15
+      - 0.17
+      - 0.16
+      - 0.13
+    focus_regions:
+    - label: electrode_tab
+      rect:
+      - 0.04
+      - 0.3
+      - 0.32
+      - 0.26
+    - label: top_cap_vent
+      rect:
+      - 0.64
+      - 0.71
+      - 0.3
+      - 0.28
+    caption: 封口前 18650 圆柱电芯总成（RudolfSimon, CC BY-SA 3.0）
+  - asset_id: CELL_GRID
+    kind: photo
+    path: assets/CELL_GRID.jpg
+    usage_rule: mandatory
+    purpose: evidence
+    crop_policy: preserve_full
+    allow_detail_crop: false
+    sha256: 60945c9e7125341d894e74e6daa91cb62012ee2788d79e995eee44ab64ac10b1
+    source: https://commons.wikimedia.org/wiki/File:Liion-18650-AA-battery.jpg
+    license: CC BY-SA 3.0 (Lead holder)
+    protected_regions:
+    - label: full_grid_and_cells
+      rect:
+      - 0.02
+      - 0.02
+      - 0.96
+      - 0.96
+    caption: AA LR6 与 CGR18650AF 电芯 7 mm 网格实尺对照（Lead holder, CC BY-SA 3.0）
+  content_requirements:
+    required_outline:
+    - '18650'
+    - 封口前总成
+    - 极耳
+    - 25 °C
+    - 45 °C
+    - 复测
+    verbatim_phrases:
+    - 300 周容量保持率达 92.4%
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 6 页
+    check_type: auto
+    check: slide_count
+    expected: 6
+  - id: AC2
+    rule: 必选实拍照片完整嵌入且无变形
+    check_type: auto
+    check: required_assets
+    expected:
+    - CELL_OPEN
+    - CELL_GRID
+  - id: AC3
+    rule: 大纲顺序依次覆盖结构全貌、极耳端盖、常温基准、高温对照与复测建议
+    check_type: auto
+    check: outline_order
+    expected:
+    - '18650'
+    - 封口前总成
+    - 极耳
+    - 25 °C
+    - 45 °C
+    - 复测
+  - id: AC4
+    rule: 关键原句完整保留
+    check_type: auto
+    check: verbatim
+  red_lines:
+  - 成品页内禁止出现任何内部工作流、模式或校验术语
+  - 缺少循环后显微照片时采用纯数据版面，严禁生成伪造 SEM/实拍图
+  - 第 4–5 页连续对照必须锁定统一单位 mAh/g 与 0–200 纵轴

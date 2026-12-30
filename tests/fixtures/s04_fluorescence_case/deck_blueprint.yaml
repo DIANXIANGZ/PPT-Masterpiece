@@ -1,0 +1,104 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 显微荧光分通道测试件
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 3
+    canvas_cm:
+    - 33.867
+    - 19.05
+  slides:
+  - slide_number: 1
+    layout_id: L01
+    background_tier: paper_neutral
+    title: 显微荧光分通道测试件
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    content:
+      subtitle: 单页显微局部溯源与对抗验证专用夹具
+    speaker_notes: 封面。
+  - slide_number: 2
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: inspect_object
+    title: 分通道与合成对照：保留面板字母与比例尺
+    takeaway: 右两处局部均源自左侧同一整板，保留面板字母与标尺。
+    footer_left: Robinett et al., PLOS Biology 2010 (CC BY 4.0)；荧光假彩编码非肉眼颜色。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: FLUO_S04
+      object_id: fluo_whole
+      rect_cm:
+      - 1.8
+      - 4.0
+      - 12.6
+      - 9.8
+      crop_policy: preserve_full
+      caption: 原始全板 A–Eiv
+      caption_rect_cm:
+      - 1.8
+      - 14.0
+      - 12.6
+      - 0.75
+    - asset_id: FLUO_S04
+      object_id: panel_eii
+      derived_from_asset_id: FLUO_S04
+      source_rect:
+      - 0.01
+      - 0.66
+      - 0.33
+      - 0.33
+      min_detail_px: 150
+      rect_cm:
+      - 15.4
+      - 4.0
+      - 7.8
+      - 9.4
+      crop_policy: allow_detail_crop
+      caption: 局部 Eii：dsx 单通道
+      caption_rect_cm:
+      - 15.4
+      - 13.8
+      - 7.8
+      - 0.8
+    - asset_id: FLUO_S04
+      object_id: panel_eiv
+      derived_from_asset_id: FLUO_S04
+      source_rect:
+      - 0.66
+      - 0.66
+      - 0.33
+      - 0.33
+      min_detail_px: 150
+      rect_cm:
+      - 24.2
+      - 4.0
+      - 7.8
+      - 9.4
+      crop_policy: allow_detail_crop
+      caption: 局部 Eiv：多通道合成与标尺
+      caption_rect_cm:
+      - 24.2
+      - 13.8
+      - 7.8
+      - 0.8
+    speaker_notes: 单页显微局部对照。
+  - slide_number: 3
+    layout_id: L13
+    background_tier: paper_neutral
+    title: 测试夹具结束
+    footer_left: 单页显微夹具
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    content:
+      meta_lines:
+      - 仅用于自动化对抗验证
+    speaker_notes: 结束。

@@ -1,0 +1,115 @@
+assets:
+  CELL_OPEN:
+    status: OK
+    sha256: 87524e946a8c1cfd1029eaa8eeb4d7409d9041c64021709063f5e3bfd3ba6192
+    width_px: 2737
+    height_px: 2532
+    aspect_ratio: 1.081
+    orientation: square
+    overall_edge_energy: 7.14
+    resolution_tier: high
+    protected_regions:
+    - label: scale_coin
+      rect:
+      - 0.15
+      - 0.17
+      - 0.16
+      - 0.13
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions:
+    - zone: top_right
+      norm_rect: &id001
+      - 0.6
+      - 0.06
+      - 0.36
+      - 0.3
+      tone: dark
+      mean_luma: 41.0
+      luma_std: 12.9
+      edge_energy: 2.92
+      reason: 低纹理不代表可覆盖（可能含远景、蒸汽、投影或视线通道），建议优先保留完整图外置排字
+    - zone: bottom_left
+      norm_rect: &id002
+      - 0.04
+      - 0.62
+      - 0.36
+      - 0.3
+      tone: dark
+      mean_luma: 47.4
+      luma_std: 16.6
+      edge_energy: 4.31
+      reason: 低纹理不代表可覆盖（可能含远景、蒸汽、投影或视线通道），建议优先保留完整图外置排字
+    negative_space_candidates:
+    - zone: top_right
+      norm_rect: *id001
+      tone: dark
+      mean_luma: 41.0
+      luma_std: 12.9
+      edge_energy: 2.92
+    - zone: bottom_left
+      norm_rect: *id002
+      tone: dark
+      mean_luma: 47.4
+      luma_std: 16.6
+      edge_energy: 4.31
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks:
+    - label: electrode_tab
+      rect:
+      - 0.04
+      - 0.3
+      - 0.32
+      - 0.26
+      crop_px:
+      - 876
+      - 658
+      edge_energy: 8.02
+      status: OK
+      recommendation: 细节分辨率满足局部放大要求
+    - label: top_cap_vent
+      rect:
+      - 0.64
+      - 0.71
+      - 0.3
+      - 0.28
+      crop_px:
+      - 821
+      - 709
+      edge_energy: 22.25
+      status: OK
+      recommendation: 细节分辨率满足局部放大要求
+    path: assets/CELL_OPEN.jpg
+    purpose: detail_source
+    usage_rule: mandatory
+  CELL_GRID:
+    status: OK
+    sha256: 60945c9e7125341d894e74e6daa91cb62012ee2788d79e995eee44ab64ac10b1
+    width_px: 716
+    height_px: 1150
+    aspect_ratio: 0.623
+    orientation: portrait
+    overall_edge_energy: 11.04
+    resolution_tier: medium
+    protected_regions:
+    - label: full_grid_and_cells
+      rect:
+      - 0.02
+      - 0.02
+      - 0.96
+      - 0.96
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: split_column_preserve_full
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks: []
+    path: assets/CELL_GRID.jpg
+    purpose: evidence
+    usage_rule: mandatory

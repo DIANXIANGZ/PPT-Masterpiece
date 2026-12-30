@@ -1,0 +1,95 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 掌机交互布局常规回归首次直出样稿
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 3
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  slides:
+  - slide_number: 1
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: contextualize_scene
+    reading_order:
+    - 竖版整机轮廓
+    - 上屏下键分区
+    - 右栏交互要点
+    continuity_exception:
+      group_id: gb_reg_pair
+      kind: progression
+      reason: 由整机布局切入按键区细看。
+    kicker: 01 / 整机比例与握持分区
+    title: 初代掌机整机布局：上屏下键自然划分视觉与操作区
+    takeaway: 竖版机身保留整机比例，避免仅裁按钮而丢失双手位置。
+    footer_left: 实物照片：Evan-Amos (Wikimedia Commons, CC0) | 常规入口首次直出成件（回归基准）。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: GAMEBOY
+      crop_policy: preserve_full
+      caption: 整机正面竖图（保留完整机身比例与右下扬声器开槽）
+    content:
+      heading: 整机分区观察
+      bullets:
+      - • 上半部深灰边框界定显示窗与指示灯。
+      - • 下半部左十字键与右 A/B 键对称排布。
+      - • 无实物尺，仅说明分区不估算尺寸。
+    speaker_notes: 第 1 页使用常规入口自动适配竖版原图（AR=0.62 -> 左栏自动缩至 40%）。
+  - slide_number: 2
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: inspect_object
+    reading_order:
+    - 整机定位
+    - 下半按键区局部
+    - 操作说明
+    continuity_exception:
+      group_id: gb_reg_pair
+      kind: progression
+      reason: 由整机布局切入按键区细看。
+    kicker: 02 / 按键区局部检视
+    title: 按键区交互细节：整机定位同步放大双手操作热区
+    takeaway: 左侧整机红框锁定下半区，右侧自动放大十字键与 A/B 键间距。
+    footer_left: 局部取自第 1 页同一原图（Evan-Amos, CC0）；常规入口首次自动成件。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: GAMEBOY
+      crop_policy: preserve_full
+      caption: 下半握持区：十字键、A/B 键与斜置功能键
+    content:
+      heading: 键位间距要点
+      bullets:
+      - • 黑十字键与紫红 A/B 键靠色差区分。
+      - • SELECT/START 斜置居中，减少误触。
+      - • 右下斜向格栅为扬声器发声区。
+    speaker_notes: 第 2 页仅切换 slide_task 为 inspect_object，检验通用任务驱动构图对竖版原图的自动表现。
+  - slide_number: 3
+    layout_id: L13
+    background_tier: paper_neutral
+    slide_task: evaluate_claim
+    title: 常规回归小结
+    footer_left: 竖版产品首次直出回归记录（独立未知题材待评审者另行提供）
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    content:
+      meta_lines:
+      - 本文件保留常规入口未经特调的首次直出结果，作为竖版产品常规回归样本
+      - 整机竖版自适应与整机→按键区任务切换均由通用规则驱动
+      - 独立新题材验证待评审者提供开发未见素材后另行运行记录
+      references:
+      - '[1] Evan-Amos, Game-Boy-Original.jpg, Wikimedia Commons (CC0 / Public Domain).'
+    speaker_notes: 第 3 页作为竖版产品常规回归收尾。

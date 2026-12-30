@@ -2,13 +2,13 @@
 
 **v1.1.0** · Dual-Mode Editable PPTX Pipeline Skill for Academic, Course & Technical Presentations (Evidence-Based QA + Safe Atomic Installer)
 
-[简体中文](./README.md) | [English](./README_EN.md) | [Privacy & License Notes](./docs/PRIVACY_AND_LICENSE_NOTES.md) | [v1.1.0 Release Notes](./releases/v1.1.0/RELEASE_NOTES_v1.1.0.md)
+[简体中文](./README.md) | [English](./README_EN.md) | [Privacy & License Notes](./docs/PRIVACY_AND_LICENSE_NOTES.md) | [v1.2.0 Release Notes](./releases/v1.2.0/RELEASE_NOTES_v1.2.0.md)
 
 > **About**: A 4-stage PPTX production skill (`Brief -> Intake & Blueprint -> Deterministic Build -> Evidence-Based QA`) supporting both one-click preset styling and custom user templates/assets, outputting native editable slides and speaker notes.
 
 ---
 
-[Download v1.1.0](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.1.0/PPT-Masterpiece-v1.1.0.zip)
+[Download v1.2.0](https://github.com/DIANXIANGZ/PPT-Masterpiece/releases/download/v1.2.0/PPT-Masterpiece-v1.2.0.zip)
 
 ## Slide gallery
 

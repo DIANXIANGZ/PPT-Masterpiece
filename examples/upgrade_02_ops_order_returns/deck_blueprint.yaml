@@ -1,0 +1,256 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 华东区 Q4 订单增长与退货率异动复盘
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 4
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  slides:
+  - slide_number: 1
+    layout_id: L01
+    background_tier: paper_neutral
+    slide_task: evaluate_claim
+    reading_order:
+    - 顶栏期次
+    - 主标题
+    - 副标题核心口径
+    - 退货率分子分母公式与观察期规则
+    kicker: 区域经营月度复盘 | 2025 Q4（模拟数据）
+    title: '华东区 Q4 订单增长与
+
+      退货率异动复盘'
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    data_reconciliation:
+      simulated: true
+    denominator_spec:
+      expected_denominator: 同期已发货订单数
+      forbidden_patterns:
+      - 分母口径：已发货且签收后 15 日内闭环退货订单
+      - 分母：退货订单
+      - 以退货订单为分母
+    content:
+      subtitle: 按同期已发货订单数作分母，拆解总量增长与品类结构迁移
+      context_label: Q4 总发货 48.2 万单  |  加权退货率 11.25%（Q3 基期 10.20%）
+      meta_lines:
+      - 计算口径：退货率 = 签收后 15 日内完成退货的订单数 ÷ 同期已发货订单数（剔除发货前取消单）
+      - 观察期与精度：截至次年 1 月 15 日全部完成 15 日观察（未满期订单不入分母）；月度与品类加权按展示精度一致（11.25%）
+    speaker_notes: 本份 4 页经营复盘采用模拟数据。开场即明确分子与分母：退货率 = 签收后 15 日内完成退货的订单数 ÷ 同期已发货订单数（剔除发货前取消单）；截至次年
+      1 月 15 日所有 Q4 订单均已走完 15 日观察期，未满观察期订单不提前纳入分母。月度明细加权约 11.24855%，披露品类占比加权为 11.248%，按两位小数展示精度一致（均显示
+      11.25%）。
+  - slide_number: 2
+    layout_id: L05
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 主标题
+    - 左：10–12 月退货率走势柱图
+    - 右：峰值落差与凑单口径提示
+    kicker: 01 / 月度走势对照
+    title: 订单量在 11 月达峰，同期退货率跃升 3.1 个百分点
+    takeaway: 11 月退货率升至 12.3% 且凑单占比翻倍，单月峰值不宜直接等同于全盘质量恶化。
+    footer_left: 模拟数据口径：分母为已发货订单（10/11/12 月 13.8/18.6/15.8 万单）；加权退货率 11.25%，签收后 15
+      日闭环。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    - E2
+    data_check:
+    - label: 10 月退货率
+      category: 10 月
+      value: 9.2%
+      numeric_value: 9.2
+      unit: '%'
+      denominator: 已发货订单
+      target_type: bar_chart
+    - label: 11 月退货率
+      category: 11 月
+      value: 12.3%
+      numeric_value: 12.3
+      unit: '%'
+      denominator: 已发货订单
+      target_type: bar_chart
+    - label: 12 月退货率
+      category: 12 月
+      value: 11.8%
+      numeric_value: 11.8
+      unit: '%'
+      denominator: 已发货订单
+      target_type: bar_chart
+    data_reconciliation:
+      simulated: true
+      weighted_checks:
+      - label: Q4 月度加权退货率
+        expected_pct: 11.25
+        weights:
+        - 13.8
+        - 18.6
+        - 15.8
+        rates:
+        - 9.2
+        - 12.3
+        - 11.8
+    primary_visual:
+      type: bar_chart
+      spec:
+        top_label: 2025 Q4 月度退货率（分母：已发货订单，纵轴 0–16%）
+        unit: '%'
+        y_min: 0
+        y_max: 16
+        y_fmt: '{:.0f}%'
+        value_fmt: '{:.1f}%'
+        categories:
+        - 10 月 (13.8 万单)
+        - 11 月 (18.6 万单)
+        - 12 月 (15.8 万单)
+        values:
+        - 9.2
+        - 12.3
+        - 11.8
+        highlight_index: 1
+        bar_color: steel
+        highlight_color: terracotta
+        x_label: 月份与对应月度已发货订单量
+    content:
+      kpi_value: +3.1 pp
+      kpi_label: 11 月退货率较 10 月跳升幅度
+      lines:
+      - • 11 月订单增 34.8%（18.6 万）。
+      - • 凑单占比由 14.0% 升至 31.5%。
+      - • 12 月回落至 11.8%，季均 11.25%。
+    speaker_notes: 第 2 页把月度发货规模、15 日闭环退货率与满减凑单占比并置解读，并由逐项数据检查锁定每个月份的标签与柱高。
+  - slide_number: 3
+    layout_id: L07
+    background_tier: paper_neutral
+    slide_task: data_only_evidence
+    reading_order:
+    - 主标题
+    - 左：四大品类订单占比与退货率对照表
+    - 右：固定 Q3 权重拆解结论
+    kicker: 02 / 品类结构拆解
+    title: 服饰鞋包权重上升贡献 72.5% 退货率增幅，其余品类稳定
+    takeaway: 按 Q3 固定权重核算，品类迁移推升 0.76 pp，品类内波动仅 0.29 pp。
+    footer_left: 模拟数据（未舍入明细）：Q3=10.2025%→Q4=11.2480%（+1.0455 pp）；固定 Q3 权重=10.4905%，迁移贡献
+      0.7575/1.0455=72.5%（按两位舍入 0.76/1.05 为 72.4%）。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E3
+    data_check:
+    - label: 服饰鞋包退货率
+      category: 服饰鞋包
+      series: 退货率
+      value: 18.1%
+      numeric_value: 18.1
+      unit: '%'
+      target_type: table
+    - label: 数码配件退货率
+      category: 数码配件
+      series: 退货率
+      value: 5.8%
+      numeric_value: 5.8
+      unit: '%'
+      target_type: table
+    - label: 家居日用退货率
+      category: 家居日用
+      series: 退货率
+      value: 6.4%
+      numeric_value: 6.4
+      unit: '%'
+      target_type: table
+    - label: 美妆个护退货率
+      category: 美妆个护
+      series: 退货率
+      value: 7.0%
+      numeric_value: 7.0
+      unit: '%'
+      target_type: table
+    data_reconciliation:
+      simulated: true
+      weighted_checks:
+      - label: Q4 品类加权退货率
+        expected_pct: 11.25
+        weights:
+        - 42.0
+        - 24.0
+        - 21.0
+        - 13.0
+        rates:
+        - 18.1
+        - 5.8
+        - 6.4
+        - 7.0
+    content:
+      headers:
+      - 品类
+      - 占比
+      - 环比
+      - 退货率
+      rows:
+      - - 服饰鞋包
+        - 42.0%
+        - +6.5 pp
+        - 18.1%
+      - - 数码配件
+        - 24.0%
+        - -2.1 pp
+        - 5.8%
+      - - 家居日用
+        - 21.0%
+        - -1.8 pp
+        - 6.4%
+      - - 美妆个护
+        - 13.0%
+        - -2.6 pp
+        - 7.0%
+      highlight_last_col: true
+      side_heading: Q3 基期拆解
+      side_items:
+      - 固定 Q3 权重仅升 0.29 pp。
+      - 服饰占比抬升贡献 0.76 pp。
+      - 非服饰退货率均 ≤ 7.0%。
+    speaker_notes: 第 3 页采用学术三线式结构表展示四大品类精确占比与退货率，按 Q3 基期 Laspeyres 固定权重法拆解 +1.05 pp
+      增幅，月度与品类加权严格同为 11.25%。
+  - slide_number: 4
+    layout_id: L08
+    background_tier: paper_neutral
+    slide_task: evaluate_claim
+    reading_order:
+    - 主标题
+    - 左栏：报表口径拆分
+    - 中栏：尺码与凑单优化
+    - 右栏：Q1 阈值复核
+    kicker: 03 / 下季度治理动作
+    title: 区分凑单退货与质量退货，分口径设立 Q1 预警阈值
+    takeaway: 先拆口径再控过程：质量退货盯供应链，凑单退货改满减门槛与尺码推荐。
+    footer_left: 行动边界：以下三项为 2026 Q1 拟推行措施（基于模拟数据推演），实际压降效果待次季复核。
+    epistemic_tags:
+    - HYPOTHESIS_UNVERIFIED
+    evidence_ids:
+    - E4
+    content:
+      columns:
+      - heading: 01  拆分双口径看板
+        accent: navy
+        items:
+        - 将「满减凑单/尺码不合」与「破损/次品」退货分列统计。
+        - 月度复盘同时披露固定权重退货率，消除大促结构干扰。
+      - heading: 02  优化服饰凑单规则
+        accent: terracotta
+        items:
+        - 大促满减优先改为单品直降，降低跨尺码凑单比例。
+        - 在退货率超 20% 的 SKU 详情页补充实测尺码对照表。
+      - heading: 03  分品类预警阈值
+        accent: navy
+        items:
+        - 非服饰质量退货红线设 2.0%，触线即抽检。
+        - 服饰凑单按档期单独设基线，Q1 末复核。
+    speaker_notes: 第 4 页作为决策收尾页，给出三栏可落地治理措施并明确标注拟推行边界。
