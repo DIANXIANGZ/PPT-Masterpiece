@@ -1,0 +1,34 @@
+assets:
+  GAMEBOY:
+    status: OK
+    sha256: b6af51df4717a6b6f22f7de9b5a7e9cb7fad7637f1c837b050eaecb894596a2c
+    width_px: 337
+    height_px: 540
+    aspect_ratio: 0.624
+    orientation: portrait
+    overall_edge_energy: 11.5
+    resolution_tier: low
+    protected_regions: []
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: split_column_preserve_full
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks:
+    - label: dpad_and_ab
+      rect:
+      - 0.06
+      - 0.56
+      - 0.88
+      - 0.36
+      crop_px:
+      - 297
+      - 194
+      edge_energy: 9.41
+      status: INSUFFICIENT_DETAIL
+      recommendation: 原图局部仅 297x194 px（低于阈值 220 px），细节不可辨，请补充该部位近照，严禁凭空补画纹理或裂纹
+    path: assets/B18_gameboy_original.jpg
+    purpose: detail_source
+    usage_rule: mandatory

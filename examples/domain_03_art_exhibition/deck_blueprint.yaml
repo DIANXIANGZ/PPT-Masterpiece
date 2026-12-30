@@ -1,0 +1,296 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 富岳三十六景·神奈川冲浪里：入口海报、全貌与局部细读特展
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 4
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  style_table:
+    画展标:
+      pt: 32
+      bold: true
+      color: '#1E3040'
+    深展标:
+      pt: 30
+      bold: true
+      color: '#F5F1E8'
+    展金:
+      pt: 14
+      bold: true
+      color: '#C9A86A'
+    深文:
+      pt: 15.5
+      bold: false
+      color: '#DCE4EA'
+    展文:
+      pt: 15.0
+      bold: false
+      color: '#26333D'
+  slides:
+  - slide_number: 1
+    layout_id: L01
+    background_tier: dark_neutral
+    background_hex: '#101A24'
+    hide_footer_rule: true
+    slide_task: contextualize_scene
+    reading_order:
+    - 巨幅象牙白展名
+    - 整幅《神奈川冲浪里》主体
+    - 策展场馆与藏品信息
+    title: '富岳三十六景
+
+      神奈川冲浪里'
+    title_zone_cm:
+    - 1.8
+    - 2.5
+    - 11.4
+    - 5.2
+    title_on_dark: true
+    footer_left: 葛饰北斋（约 1830–32） | 大都会艺术博物馆开放藏品特展（CC0）
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: GREAT_WAVE
+      object_id: poster_wave_hero
+      rect_cm:
+      - 13.8
+      - 1.8
+      - 18.4
+      - 14.8
+      crop_policy: preserve_full
+      caption: 原幅完整入墙，浪腹远山与左题签无任何遮挡
+      caption_rect_cm:
+      - 13.8
+      - 16.7
+      - 18.4
+      - 0.7
+    text_rows:
+    - id: poster_placard
+      style: 深文
+      rect_cm:
+      - 1.8
+      - 9.2
+      - 11.2
+      - 5.8
+      text: '木版浮世绘空间结构特展
+
+
+        深靛普鲁士蓝取自原作波涛色阶，展名与浪峰同处一个画廊视场。
+
+
+        展期：2026 秋季
+
+        展厅：东翼二层版画厅'
+    speaker_notes: 第 1 页为展览入口海报，采用取自原作普鲁士蓝的深色展墙，完全摒弃汇报式灰横线与橙色结论条，使巨幅展名与《神奈川冲浪里》共同构成主画面。
+  - slide_number: 2
+    layout_id: L04
+    background_tier: paper_neutral
+    hide_footer_rule: true
+    slide_task: contextualize_scene
+    reading_order:
+    - 大画幅作品原貌
+    - 浪腹空隙中的远山
+    - 右侧美术馆展签
+    title: '画幅全貌：
+
+      浪腹空隙中的远山'
+    title_zone_cm:
+    - 24.2
+    - 2.4
+    - 8.2
+    - 3.2
+    title_pt: 26
+    footer_left: 作品全貌：葛饰北斋《富岳三十六景·神奈川冲浪里》 | 纸本木版多色套印 | 大都会艺术博物馆 CC0
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: GREAT_WAVE
+      object_id: gallery_full_wave
+      rect_cm:
+      - 1.6
+      - 1.6
+      - 21.8
+      - 15.0
+      crop_policy: preserve_full
+      caption: 整幅原比例呈展（保护左侧落款题签与浪腹远山空隙）
+      caption_rect_cm:
+      - 1.6
+      - 16.8
+      - 21.8
+      - 0.7
+    text_rows:
+    - id: wall_label
+      style: 展文
+      rect_cm:
+      - 24.2
+      - 6.2
+      - 8.2
+      - 9.6
+      text: '展签导览
+
+
+        • 从左上浪爪沿弧线向下，浪腹空隙中的远山完整可辨。
+
+
+        • 看似低纹理的天空正是远近尺度与视线入口，绝不可借留白压字。
+
+
+        • 标题与解说退至右侧展墙，保持原作完整边界。'
+    speaker_notes: 第 2 页以大画幅展示全貌，右侧克制展签说明浪腹远山留白为何属于语义保护区。
+  - slide_number: 3
+    layout_id: L02
+    background_tier: paper_neutral
+    hide_footer_rule: true
+    slide_task: inspect_object
+    reading_order:
+    - 左小图：全貌出处定位
+    - 中大图：浪爪飞沫笔触
+    - 右大图：远山与木舟尺度
+    title: 局部细读：浪爪飞沫与浪腹远山（均返回左图原作位置）
+    title_zone_cm:
+    - 1.8
+    - 1.2
+    - 30.2
+    - 1.6
+    footer_left: 细读出处：中、右两幅局部均源自左侧同一《神奈川冲浪里》原版（大都会艺术博物馆 CC0）。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: GREAT_WAVE
+      object_id: wave_locator
+      rect_cm:
+      - 1.8
+      - 3.4
+      - 9.0
+      - 6.4
+      crop_policy: preserve_full
+      caption: 原作全貌定位图
+      caption_rect_cm:
+      - 1.8
+      - 10.0
+      - 9.0
+      - 0.9
+    - asset_id: GREAT_WAVE
+      object_id: wave_claw_detail
+      derived_from_asset_id: GREAT_WAVE
+      source_rect:
+      - 0.16
+      - 0.12
+      - 0.44
+      - 0.42
+      min_detail_px: 180
+      rect_cm:
+      - 11.6
+      - 4.4
+      - 10.0
+      - 7.6
+      crop_policy: allow_detail_crop
+      caption: 局部一：左上方浪爪飞沫与普鲁士蓝层次
+      caption_rect_cm:
+      - 11.6
+      - 12.3
+      - 10.0
+      - 0.9
+    - asset_id: GREAT_WAVE
+      object_id: fuji_boats_detail
+      derived_from_asset_id: GREAT_WAVE
+      source_rect:
+      - 0.46
+      - 0.44
+      - 0.36
+      - 0.38
+      min_detail_px: 150
+      rect_cm:
+      - 22.4
+      - 4.4
+      - 9.8
+      - 7.6
+      crop_policy: allow_detail_crop
+      caption: 局部二：中右方远山剪影与穿浪木舟
+      caption_rect_cm:
+      - 22.4
+      - 12.3
+      - 9.8
+      - 0.9
+    text_rows:
+    - id: close_read_note
+      style: 展文
+      rect_cm:
+      - 1.8
+      - 11.4
+      - 9.0
+      - 5.2
+      text: '细读路径
+
+
+        先由左图锁定位置，再对比近景浪爪张力与远景富士山的沉静三角。'
+    speaker_notes: 第 3 页在左侧保留全貌缩图，右侧并置浪爪与远山双局部，确保细读时随时可返回原作位置。
+  - slide_number: 4
+    layout_id: L04
+    background_tier: dark_neutral
+    background_hex: '#11161B'
+    hide_footer_rule: true
+    slide_task: evaluate_claim
+    reading_order:
+    - 左：竖幅城市夜景海报原边
+    - 右：长中文展名语义折行
+    - 展期地点铭牌
+    title: '二十世纪现代都市视觉史特展：
+
+      城市夜间海报中的纵深透视与灯光秩序'
+    title_zone_cm:
+    - 14.0
+    - 3.0
+    - 18.2
+    - 4.2
+    title_pt: 24
+    title_on_dark: true
+    footer_left: 延伸单元海报：David Klein《New York》（美国国会图书馆） | 16:9 与 4:3 双屏比例均保持整幅留边。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E2
+    visuals:
+    - asset_id: NY_POSTER
+      object_id: ny_gallery_poster
+      rect_cm:
+      - 2.2
+      - 1.4
+      - 10.6
+      - 14.6
+      crop_policy: preserve_full
+      caption: 竖幅原幅完整留边（街道尽头亮点零遮挡）
+      caption_rect_cm:
+      - 2.2
+      - 16.2
+      - 10.6
+      - 0.7
+    text_rows:
+    - id: ny_placard
+      style: 深文
+      rect_cm:
+      - 14.0
+      - 8.2
+      - 18.0
+      - 7.6
+      text: '延伸单元 · 都市平面设计
+
+
+        • 两侧色块招牌向远端亮光收拢，底部车辆标定尺度。
+
+        • 长中文展名于冒号处语义折行，兼顾宽屏与 4:3 投影。
+
+
+        展期：2026 年秋季  |  北区二层特展厅'
+    speaker_notes: 第 4 页同样采用无汇报横线的深色画廊海报语言，验证竖幅艺术海报与长中文展名在 16:9 和 4:3 下的语义折行与边界保护。

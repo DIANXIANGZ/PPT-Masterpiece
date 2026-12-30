@@ -1,0 +1,92 @@
+brief:
+  mode: custom
+  meta:
+    project_id: domain_01_business_product
+    title: 便携随身听复刻立项：形态交互核查与市场渗透口径评估
+    context_label: 单一产品连贯商务提案（4 页）
+    deck_type: tech_briefing
+    language: zh
+    audience: 产品立项委员会与工业设计团队
+    duration_min: 6
+    target_slides:
+      min: 4
+      max: 4
+  narrative:
+    central_hook: 围绕经典便携随身听复刻方案，如何在一份连贯提案中先后交代整机外形、控制区交互、市场渗透双分母口径与待补拍角度？
+    take_home_message: 先以整机原图确立外形材质与自动定位控制区按键，再用分母隔离表核算复刻细分市场边界，最后诚实列出待补拍侧面接口与标尺清单。
+    story_beats:
+    - 随身听整机外观轮廓与材质主次（不虚构场景与未测尺寸）
+    - 同一实物切换为控制区交互检视（自动生成整机锚点 + 控制区局部放大）
+    - 便携音频复刻市场渗透双分母评估（严格隔离年度新品销量分母与在用存量分母）
+    - 工业设计立项边界与待补拍多角度清单（缺侧面接口与实物尺照片时明确指出需补拍）
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: Sony WM-FX421 随身听正面整机与银色控制区照片（Evan-Amos, Wikimedia Commons, Public Domain
+      / CC0）。
+    source: https://commons.wikimedia.org/wiki/File:Sony-wm-fx421-walkman.jpg
+  - id: E2
+    epistemic_tag: VERIFIED_DATA
+    claim: 模拟市场立项口径：便携音频复刻款预计占年度新品销量 28.0%（分母：年度便携音频新品销量），占在用存量设备 14.5%（分母：在用便携播放机存量），分母不同禁止直接相加减。
+    source: 模拟立项测算表（双分母口径边界演示）
+  - id: E3
+    epistemic_tag: HYPOTHESIS_UNVERIFIED
+    claim: 当前仅掌握正面实物图，尚缺侧面 3.5 mm 耳机口、电池仓厚度及带标尺实拍，拟在模具评审前补拍确认。
+    source: 工业设计资料缺口清单（待补拍）
+  user_assets:
+  - asset_id: WALKMAN
+    kind: photo
+    path: assets/B17_sony_walkman.jpg
+    usage_rule: mandatory
+    purpose: detail_source
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: 2df484164b5264fe36135db6106e56aba37bfc2f3ab3cc319494352cf5392f84
+    source: https://commons.wikimedia.org/wiki/File:Sony-wm-fx421-walkman.jpg
+    license: Evan-Amos (Public Domain / CC0)
+    focus_regions:
+    - label: control_panel
+      rect:
+      - 0.22
+      - 0.34
+      - 0.5
+      - 0.4
+      caption: 银色控制区：液晶窗、调频键与 1–5 预置按键
+      min_detail_px: 160
+    caption: Sony WM-FX421 便携随身听正面实物（Evan-Amos, CC0）
+  content_requirements:
+    required_outline:
+    - 随身听外观
+    - 控制区交互
+    - 分母
+    - 待补拍
+    verbatim_phrases:
+    - 禁止以同单位直接相加减
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 4 页
+    check_type: auto
+    check: slide_count
+    expected: 4
+  - id: AC2
+    rule: 产品原图完整嵌入无变形
+    check_type: auto
+    check: required_assets
+    expected:
+    - WALKMAN
+  - id: AC3
+    rule: 贯穿同一产品依次覆盖外观、控制区、双分母口径与补拍清单
+    check_type: auto
+    check: outline_order
+    expected:
+    - 随身听外观
+    - 控制区交互
+    - 分母
+    - 待补拍
+  - id: AC4
+    rule: 双分母底线原句完整保留
+    check_type: auto
+    check: verbatim
+  red_lines:
+  - 整份提案贯穿同一随身听产品与立项问题
+  - 缺少侧面接口与标尺照片时明确指出待补拍角度，严禁猜测尺寸

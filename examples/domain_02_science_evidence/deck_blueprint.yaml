@@ -1,0 +1,345 @@
+blueprint:
+  deck_meta:
+    mode: custom
+    title: 阿拉斯加哥伦比亚冰川 1986–2019 跨期退缩与断面动态评估
+    language: zh
+    theme_id: editorial_sci_v1
+    total_slides: 5
+    canvas_cm:
+    - 33.867
+    - 19.05
+    allow_custom_opening: true
+    allow_custom_closing: true
+  slides:
+  - slide_number: 1
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: contextualize_scene
+    reading_order:
+    - 固定岩体地标 Great Nunatak
+    - 冰舌末端 Terminus
+    - 左下指北针与 5 km 标尺
+    kicker: 01 / 冰川观测起点（1986）
+    title: 先认出固定岩体地标：1986 年哥伦比亚冰川遥感基准
+    takeaway: 以左侧山脊与中部 Great Nunatak 为不移动参照，左下指北针与 5 km 标尺完整保留。
+    footer_left: 来源：NASA Earth Observatory / USGS Landsat（1986-07-28，假彩色遥感编码，Public
+      Domain）。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    primary_visual:
+      type: user_asset
+      asset_id: GLACIER_1986
+      crop_policy: preserve_full
+      caption: 1986-07-28 观测起点（保留指北针、5 km 标尺与原始地名）
+    content:
+      heading: 读图锚点与边界
+      bullets:
+      - • 先沿左侧绿褐色山脊锁定中部 Great Nunatak 岩体。
+      - • 再向下找到 1986 年冰舌末端（Terminus）位置。
+      - • 假彩色用于区分冰雪（浅蓝）与植被（绿），非肉眼真彩。
+    speaker_notes: 第 1 页建立 1986 年哥伦比亚冰川基准与固定岩体参照。
+  - slide_number: 2
+    layout_id: L02
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 固定岩体位置对齐
+    - 左：1986-07-28 冰舌
+    - 右：2019-08-04 深色水面退缩
+    - 底部测量边界
+    comparison_group:
+      id: columbia_glacier_pair
+      kind: same_location_over_time
+      indicator: 冰缘位置变化
+      unit: km
+    kicker: 02 / 同地跨期对照（1986 vs 2019）
+    title: 同地跨期对照：2019 年深色水面已退入原冰舌主干区
+    takeaway: 沿相同岩体可见冰舌退缩，但不凭图上像素直接报告定量位移，定量仍需原始数据。
+    footer_left: 地点：Columbia Glacier, Alaska | 左 1986-07-28、右 2019-08-04（NASA / USGS
+      Landsat，方向与 5 km 标尺均保留）。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    - E2
+    visuals:
+    - asset_id: GLACIER_1986
+      object_id: glacier_1986
+      location_id: columbia_glacier_alaska
+      observation_date: '1986-07-28'
+      rect_cm:
+      - 1.8
+      - 3.6
+      - 14.5
+      - 9.8
+      crop_policy: preserve_full
+      caption: 1986-07-28：冰舌末端延伸至下方峡湾入口
+      caption_rect_cm:
+      - 1.8
+      - 13.6
+      - 14.5
+      - 0.8
+    - asset_id: GLACIER_2019
+      object_id: glacier_2019
+      location_id: columbia_glacier_alaska
+      observation_date: '2019-08-04'
+      rect_cm:
+      - 17.5
+      - 3.6
+      - 14.5
+      - 9.8
+      crop_policy: preserve_full
+      caption: 2019-08-04：深色海水进入原冰舌主干与西支交汇处
+      caption_rect_cm:
+      - 17.5
+      - 13.6
+      - 14.5
+      - 0.8
+      relation_note: 同一地点不同成像年份（1986-07-28 vs 2019-08-04）
+    speaker_notes: 第 2 页同地跨期并列 1986 与 2019 影像，保留各自指北针与 5 km 标尺。
+  - slide_number: 3
+    layout_id: L04
+    background_tier: paper_neutral
+    slide_task: inspect_object
+    reading_order:
+    - 左：1986 全幅定位
+    - 中：中碛交汇带
+    - 右：冰舌末端崩解前缘
+    kicker: 03 / 1986 关键地貌局部细读
+    title: 地貌局部定位：中碛交汇带与 1986 年冰舌崩解前缘
+    takeaway: 两处地貌局部均取自左侧 1986 年同一遥感原图，确保局部观察可随时回溯全景标尺。
+    footer_left: 来源同第 1 页（NASA / USGS Landsat, 1986-07-28）；中、右局部直接源自左侧原幅。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E1
+    visuals:
+    - asset_id: GLACIER_1986
+      object_id: glacier_ref
+      rect_cm:
+      - 1.8
+      - 4.0
+      - 11.4
+      - 9.6
+      crop_policy: preserve_full
+      caption: 1986 全景定位（含左下 5 km 标尺）
+      caption_rect_cm:
+      - 1.8
+      - 13.8
+      - 11.4
+      - 0.8
+    - asset_id: GLACIER_1986
+      object_id: moraine_detail
+      derived_from_asset_id: GLACIER_1986
+      source_rect:
+      - 0.32
+      - 0.22
+      - 0.38
+      - 0.38
+      min_detail_px: 150
+      rect_cm:
+      - 14.2
+      - 4.0
+      - 8.6
+      - 9.4
+      crop_policy: allow_detail_crop
+      caption: 局部 A：主支与西支中碛交汇带
+      caption_rect_cm:
+      - 14.2
+      - 13.7
+      - 8.6
+      - 0.85
+    - asset_id: GLACIER_1986
+      object_id: terminus_detail
+      derived_from_asset_id: GLACIER_1986
+      source_rect:
+      - 0.36
+      - 0.62
+      - 0.38
+      - 0.36
+      min_detail_px: 150
+      rect_cm:
+      - 23.6
+      - 4.0
+      - 8.6
+      - 9.4
+      crop_policy: allow_detail_crop
+      caption: 局部 B：1986 年冰舌入海崩解前缘
+      caption_rect_cm:
+      - 23.6
+      - 13.7
+      - 8.6
+      - 0.85
+    speaker_notes: 第 3 页保持在同一哥伦比亚冰川专题内，结合 1986 全景定位放大中碛交汇带与冰舌崩解前缘。
+  - slide_number: 4
+    layout_id: L05
+    background_tier: paper_neutral
+    slide_task: evaluate_claim
+    reading_order:
+    - 主标题
+    - 左：5 断面流速同轴叠合曲线（0–100 m/d）
+    - 右：主支峰值与读法边界
+    comparison_group:
+      id: multi_series_pair
+      kind: multi_series
+      indicator: 断面流速
+      unit: m/d
+      axis_range:
+      - 0
+      - 100
+    kicker: 04 / 断面流速叠合（检验同步波动）
+    title: 叠合视图：5 条冰川断面同轴对照，识别 2005 年 88.5 m/d 峰值
+    takeaway: 叠合图便于快速判断各断面是否同步加速，但交叉区不易单独追踪某一条断面轨迹。
+    footer_left: 模拟断面流速数据（单位：m/d，纵轴锁定 0–100）；保留全部原始点与异常峰，未做平滑截断。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E3
+    data_check:
+    - label: 主支 B 异常峰值
+      series: 主支中段 B
+      value: '88.5'
+      numeric_value: 88.5
+      unit: m/d
+      target_type: multi_series
+    - label: 东支 C 参照值
+      series: 东支断面 C
+      value: '47.5'
+      unit: m/d
+      target_type: text
+    data_reconciliation:
+      simulated: true
+    primary_visual:
+      type: multi_series_overlay
+      spec:
+        top_label: 哥伦比亚冰川 5 断面模拟流速叠合（单位：m/d，纵轴锁定 0–100）
+        y_min: 0
+        y_max: 100
+        x_labels: &id001
+        - '1990'
+        - '1995'
+        - '2000'
+        - '2005'
+        - '2010'
+        - '2015'
+        - '2019'
+        series: &id002
+        - name: 西支断面 A
+          values:
+          - 24.0
+          - 26.5
+          - 29.0
+          - 31.2
+          - 30.8
+          - 32.1
+          - 33.0
+          highlight: false
+        - name: 主支中段 B
+          values:
+          - 28.0
+          - 31.0
+          - 35.5
+          - 88.5
+          - 42.0
+          - 39.2
+          - 38.0
+          highlight: true
+          outlier_index: 3
+        - name: 东支断面 C
+          values:
+          - 45.0
+          - 44.2
+          - 46.1
+          - 47.5
+          - 46.8
+          - 45.9
+          - 46.4
+          highlight: false
+        - name: 上游冰源 D
+          values:
+          - 58.0
+          - 56.5
+          - 55.2
+          - 54.0
+          - 53.6
+          - 52.8
+          - 52.0
+          highlight: false
+        - name: 岩体侧翼 E
+          values:
+          - 18.5
+          - 19.2
+          - 20.4
+          - 21.8
+          - 22.1
+          - 23.0
+          - 23.5
+          highlight: false
+    content:
+      kpi_value: 88.5 m/d
+      kpi_label: 主支中段 B 在 2005 年模拟峰值
+      lines:
+      - • 其余断面未同步跳升（东支 C 为 47.5 m/d）。
+      - • 曲线末端直标断面名称，免去反复查图例。
+      - • 逐条追踪各断面趋势见下一页分面视图。
+    speaker_notes: 第 4 页围绕同一哥伦比亚冰川退缩机制，以叠合图呈现 5 条模拟断面流速并保留 88.5 m/d 峰值。
+  - slide_number: 5
+    layout_id: L05
+    background_tier: paper_neutral
+    slide_task: compare_conditions
+    reading_order:
+    - 主标题
+    - 左：5 断面同轴分面高亮（保留灰线参照）
+    - 右：单断面追踪结论
+    comparison_group:
+      id: multi_series_pair
+      kind: multi_series
+      indicator: 断面流速
+      unit: m/d
+      axis_range:
+      - 0
+      - 100
+    continuity_exception:
+      group_id: multi_series_pair
+      kind: comparison
+      reason: 同一批 5 断面原数据切换为分面降噪视图，保持完全一致的 0–100 m/d 纵轴与异常点。
+    kicker: 05 / 断面流速分面降噪（单线追踪）
+    title: 分面视图：逐行突出单断面并保留背景参照，原值与轴范围不变
+    takeaway: 同一批原数据拆成同尺分面后，可无干扰追踪任一断面，同时保留它与其余 4 断面的相对位置。
+    footer_left: 同第 4 页模拟断面数据（单位：m/d，每行纵轴锁定 0–100）；浅灰底线为其余 4 条断面，峰值 88.5 m/d 完整保留。
+    epistemic_tags:
+    - VERIFIED_DATA
+    evidence_ids:
+    - E3
+    data_check:
+    - label: 主支 B 异常峰值
+      series: 主支中段 B
+      value: '88.5'
+      numeric_value: 88.5
+      unit: m/d
+      target_type: multi_series
+    - label: 上游 D 末端值
+      series: 上游冰源 D
+      value: '52.0'
+      unit: m/d
+      target_type: text
+    data_reconciliation:
+      simulated: true
+    primary_visual:
+      type: small_multiples
+      spec:
+        top_label: 同数据分面高亮（每行纵轴锁定 0–100 m/d，灰线为其余 4 断面）
+        y_min: 0
+        y_max: 100
+        x_labels: *id001
+        series: *id002
+    content:
+      kpi_value: 5×
+      kpi_label: 同轴分面：单线可读且不丢相对位置
+      lines:
+      - • 主支 B（橙线）2005 年冲高至 88.5 m/d 后回落。
+      - • 上游冰源 D 由 58.0 平缓回落至 52.0 m/d。
+      - • 保持原始断面身份、单位与 0–100 m/d 量程。
+    speaker_notes: 第 5 页延续同一哥伦比亚冰川数据切换为分面降噪视图，结束整套 5 页连贯科研汇报。

@@ -1,0 +1,116 @@
+brief:
+  mode: custom
+  meta:
+    project_id: domain_02_science_evidence
+    title: 阿拉斯加哥伦比亚冰川 1986–2019 跨期退缩与断面动态评估
+    context_label: 连续科研汇报样稿（5 页同一冰川专题）
+    deck_type: paper_talk
+    language: zh
+    audience: 地学与遥感评审专家
+    duration_min: 8
+    target_slides:
+      min: 5
+      max: 5
+  narrative:
+    central_hook: 1986 至 2019 年哥伦比亚冰川沿固定岩体地标如何退缩，且同一批断面流速曲线如何既看共性波动又追踪单断面异常？
+    take_home_message: 先锁定固定岩体地标与 5 km 标尺，再完成 1986/2019 同地跨期对照与地貌局部细读，最后用同轴叠合与分面降噪呈现断面异常峰并严守测量边界。
+    story_beats:
+    - 1986 年基准影像定位固定岩体（Great Nunatak）与左下 5 km 标尺
+    - 1986 vs 2019 同地跨期对照（锁定 location_id 与双日期，不凭像素报位移）
+    - 1986 基准影像关键地貌局部细读（全貌回溯 + 中碛交汇与冰舌末端原生局部）
+    - 5 断面模拟流速原值叠合视图（检验共同波动与 2005 年 88.5 m/d 异常峰）
+    - 同一批原数据切换分面降噪视图（逐行追踪主支 B，保留灰线背景对照与锁轴）
+  ground_truth_ledger:
+  - id: E1
+    epistemic_tag: VERIFIED_DATA
+    claim: NASA Earth Observatory / USGS Landsat 1986-07-28 哥伦比亚冰川假彩色遥感影像（含 5 km 标尺与指北针）。
+    source: https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/
+  - id: E2
+    epistemic_tag: VERIFIED_DATA
+    claim: NASA Earth Observatory / USGS Landsat 2019-08-04 哥伦比亚冰川同地遥感影像（深色水面退入原冰舌主干区）。
+    source: https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/
+  - id: E3
+    epistemic_tag: VERIFIED_DATA
+    claim: 模拟哥伦比亚冰川 5 断面流速序列：主支中段 B 在 2005 年出现 88.5 m/d 加速峰值，其余 4 断面维持在 18.5–58.0
+      m/d 区间。
+    source: raw_multi_series.yaml (模拟断面流速数据, 单位 m/d, 轴范围 0–100)
+  user_assets:
+  - asset_id: GLACIER_1986
+    kind: photo
+    path: assets/S01_columbia_glacier_1986.jpg
+    usage_rule: mandatory
+    purpose: detail_source
+    crop_policy: preserve_full
+    allow_detail_crop: true
+    sha256: b575fa8ca17094deaa9ad6fa053b41326d46a56de1058376ab7d035d289e29db
+    location_id: columbia_glacier_alaska
+    observation_date: '1986-07-28'
+    source: https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/
+    license: NASA Earth Observatory / USGS Landsat (Public Domain)
+    protected_regions:
+    - label: north_arrow_and_5km_scale
+      rect:
+      - 0.0
+      - 0.88
+      - 0.22
+      - 0.12
+    caption: 1986-07-28 哥伦比亚冰川起点（含指北针与 5 km 标尺）
+  - asset_id: GLACIER_2019
+    kind: photo
+    path: assets/S02_columbia_glacier_2019.jpg
+    usage_rule: mandatory
+    purpose: evidence
+    crop_policy: preserve_full
+    allow_detail_crop: false
+    sha256: 1d15c12ea484f893c15f0c4fb168d9171eb7a5295332e1f0a95a11bbf3fc4da3
+    location_id: columbia_glacier_alaska
+    observation_date: '2019-08-04'
+    source: https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/
+    license: NASA Earth Observatory / USGS Landsat (Public Domain)
+    protected_regions:
+    - label: north_arrow_and_5km_scale
+      rect:
+      - 0.0
+      - 0.88
+      - 0.22
+      - 0.12
+    caption: 2019-08-04 同地遥感影像（深色水面进入原冰舌区）
+  content_requirements:
+    required_outline:
+    - '1986'
+    - '2019'
+    - 地貌局部
+    - 叠合
+    - 分面
+    verbatim_phrases:
+    - 不凭图上像素直接报告定量位移
+  acceptance_criteria:
+  - id: AC1
+    rule: 总页数严格为 5 页
+    check_type: auto
+    check: slide_count
+    expected: 5
+  - id: AC2
+    rule: 全部观测原图完整嵌入无裁剪变形
+    check_type: auto
+    check: required_assets
+    expected:
+    - GLACIER_1986
+    - GLACIER_2019
+  - id: AC3
+    rule: 连续围绕同一哥伦比亚冰川展开
+    check_type: auto
+    check: outline_order
+    expected:
+    - '1986'
+    - '2019'
+    - 地貌局部
+    - 叠合
+    - 分面
+  - id: AC4
+    rule: 定量测量边界声明完整保留
+    check_type: auto
+    check: verbatim
+  red_lines:
+  - 跨期对照必须锁定相同 location_id 与明确拍摄日期
+  - 多序列切换视图不得删去 88.5 m/d 异常峰或更改 0–100 纵轴

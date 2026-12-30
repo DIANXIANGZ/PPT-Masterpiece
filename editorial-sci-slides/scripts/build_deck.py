@@ -17,9 +17,13 @@ Mode B (`custom`):
 """
 
 import argparse
+import math
+import os
 import re
+import sys
+import tempfile
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 import yaml
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -29,6 +33,9 @@ from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Cm, Inches, Pt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from asset_lineage import compare_image_to_file, find_matching_registered_asset, resolve_asset_path
 
 
 def set_run_fonts(run, latin_font: str, ea_font: str | None = None):
@@ -117,7 +124,7 @@ class DeckBuilder:
         self.mode = self.meta.get("mode") or self.brief.get("mode") or "preset"
         self.lang = self.meta.get("language", "zh")
         self.pal = tokens["palette"]
-        self.c = tokens["canvas"]
+        self.c = dict(tokens["canvas"])
         self.fs = tokens["font_sizes_pt"]
         self.typo = tokens["typography"]["en" if self.lang == "en" else "zh"]
         self.chrome = tokens.get("chrome") or {
@@ -153,8 +160,21 @@ class DeckBuilder:
             self.prs = Presentation()
             canvas_cm = self.meta.get("canvas_cm")
             if isinstance(canvas_cm, list) and len(canvas_cm) == 2:
+                w_in_c = float(canvas_cm[0]) / 2.54
+                h_in_c = float(canvas_cm[1]) / 2.54
                 self.prs.slide_width = Cm(float(canvas_cm[0]))
                 self.prs.slide_height = Cm(float(canvas_cm[1]))
+                self.c["width_in"] = w_in_c
+                self.c["height_in"] = h_in_c
+                if w_in_c < 11.5:
+                    self.c["margin_left_in"] = min(float(self.c["margin_left_in"]), 0.62)
+                    self.c["margin_right_in"] = min(float(self.c["margin_right_in"]), 0.62)
+                if abs(h_in_c - 7.5) > 0.1:
+                    scale_y = h_in_c / 7.5
+                    self.c["content_bottom_in"] = round(float(self.c["content_bottom_in"]) * scale_y, 3)
+                    self.c["takeaway_y_in"] = round(float(self.c["takeaway_y_in"]) * scale_y, 3)
+                    self.c["footer_rule_y_in"] = round(float(self.c["footer_rule_y_in"]) * scale_y, 3)
+                    self.c["footer_y_in"] = round(float(self.c["footer_y_in"]) * scale_y, 3)
             else:
                 self.prs.slide_width = Inches(self.c["width_in"])
                 self.prs.slide_height = Inches(self.c["height_in"])
@@ -190,7 +210,10 @@ class DeckBuilder:
     # ------------------------------------------------------------------
     # Low-level primitives
     # ------------------------------------------------------------------
-    def add_bg(self, slide, tier: str):
+    def add_bg(self, slide, tier: str, bg_hex: str | None = None):
+        if bg_hex:
+            shp = self.add_rect(slide, 0.0, 0.0, self.c["width_in"], self.c["height_in"], bg_hex, name="__background__")
+            return shp
         if tier == "template_inherited":
             return
         bg_path = self.assets_dir / "backgrounds" / f"{tier}.png"
@@ -308,6 +331,54 @@ class DeckBuilder:
             )
         return tb
 
+    def _semantic_wrap_zh_title(self, title: str, font_pt: float, box_w_cm: float) -> str:
+        """Break overly long single-line Chinese titles at semantic boundaries, keeping number+unit intact."""
+        if not title or "\n" in title or not re.search(r"[\u4e00-\u9fff]", title):
+            return title
+        # Estimate characters per line
+        char_w_cm = font_pt * 0.036
+        max_chars = max(10, int(box_w_cm / max(0.1, char_w_cm)))
+        # Compute visual char units (CJK=1.0, ASCII=0.55)
+        units = [1.0 if re.match(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]", ch) else 0.55 for ch in title]
+        total_u = sum(units)
+        if total_u <= max_chars * 0.96:
+            return title
+        # Avoid breaking inside number+unit tokens like "18.6 万单", "25 °C", "7 mm", "1923 年"
+        protected_spans = [m.span() for m in re.finditer(r"\d+(?:\.\d+)?\s*(?:%|pp|mm|cm|m|km|°C|mAh/g|Wh/kg|万单|万|年|月|日|周|个百分点|种)", title)]
+        def in_protected(idx: int) -> bool:
+            return any(s < idx < e for s, e in protected_spans)
+
+        # Pick best split near 45%-65% of total length preferring semantic punctuation or spaces
+        target_u = total_u * 0.54
+        best_idx = None
+        best_score = 1e9
+        cum = 0.0
+        for i, (ch, u) in enumerate(zip(title, units)):
+            cum += u
+            if i < 4 or i > len(title) - 4 or in_protected(i + 1):
+                continue
+            rem = total_u - cum
+            if rem < 2.5 or cum > max_chars:
+                continue
+            dist = abs(cum - target_u)
+            bonus = 0.0
+            if ch in "：:——｜|，,、；;":
+                bonus = -6.0
+            elif ch == " ":
+                bonus = -3.0
+            elif ch in "的与及和在为向从":
+                bonus = -1.5
+            score = dist + bonus
+            if score < best_score:
+                best_score = score
+                best_idx = i + 1
+        if best_idx is not None:
+            left = title[:best_idx].rstrip()
+            right = title[best_idx:].lstrip()
+            if left and right and len(right) >= 2:
+                return f"{left}\n{right}"
+        return title
+
     def add_header(self, slide, sdata: dict, layout_idx: int | None):
         ml = self.c["margin_left_in"]
         cw = self.c["width_in"] - ml - self.c["margin_right_in"]
@@ -337,12 +408,34 @@ class DeckBuilder:
             self._append_rich_runs(p2, accent_line, self.typo["title_font"], self.fs["slide_title"], self.pal["terracotta"], True)
             rule_y = title_y + 1.12
         else:
+            title_pt = float(self.fs["slide_title"])
+            min_pt = 18.0
+            hdr_w_cm = hdr_w * 2.54
+            wrapped_title = self._semantic_wrap_zh_title(title, title_pt, hdr_w_cm)
+            est_h_in = self._estimate_text_height_cm(wrapped_title, title_pt, hdr_w_cm) / 2.54
+            if est_h_in > 0.72:
+                orig_pt = title_pt
+                while est_h_in > 1.12 and title_pt - 2.0 >= min_pt:
+                    title_pt -= 2.0
+                    wrapped_title = self._semantic_wrap_zh_title(title, title_pt, hdr_w_cm)
+                    est_h_in = self._estimate_text_height_cm(wrapped_title, title_pt, hdr_w_cm) / 2.54
+                if title_pt < orig_pt or est_h_in > 0.72:
+                    print(
+                        f"[LAYOUT ADAPT] Slide {sdata['slide_number']}: long title ({len(title)} chars) -> "
+                        f"adjusted header to {title_pt:.0f}pt, height {max(0.68, min(1.55, est_h_in + 0.14)):.2f}in."
+                    )
+                if est_h_in > 1.55:
+                    print(
+                        f"[LAYOUT CONFLICT] Slide {sdata['slide_number']}: title height ({est_h_in:.2f}in at {title_pt:.0f}pt) "
+                        "exceeds safe header band (1.55in); keeping mandatory text intact — manual split/shortening requested."
+                    )
+            box_h = max(0.68, min(1.55, est_h_in + 0.12))
             self.add_textbox(
-                slide, ml, title_y, hdr_w, 0.68, title,
-                font_pt=self.fs["slide_title"], color_hex=self.pal["navy"],
-                bold=True, font_name=self.typo["title_font"], name="title"
+                slide, ml, title_y, hdr_w, box_h, wrapped_title,
+                font_pt=title_pt, color_hex=self.pal["navy"],
+                bold=True, font_name=self.typo["title_font"], line_spacing=1.16, name="title"
             )
-            rule_y = max(self.c["header_rule_y_in"], title_y + 0.78)
+            rule_y = max(self.c["header_rule_y_in"], title_y + box_h + 0.08)
 
         if self.chrome.get("show_header_rule", True):
             self.add_rect(slide, ml, rule_y, cw, 0.012, self.pal["hairline"], name="header_rule")
@@ -362,12 +455,15 @@ class DeckBuilder:
 
         footer_left = (sdata.get("footer_left") or "").strip()
         want_pnum = show_page_num and self.chrome.get("show_page_num", True)
-        if (footer_left or want_pnum) and self.chrome.get("show_footer_rule", True):
-            self.add_rect(slide, ml, self.c["footer_rule_y_in"], cw, 0.010, self.pal["hairline"], name="footer_rule")
+        on_dark = sdata.get("background_tier") == "dark_neutral" or bool(sdata.get("title_on_dark"))
+        f_rule_col = "#36424B" if on_dark else self.pal["hairline"]
+        f_txt_col = "#9AA8B2" if on_dark else self.pal["muted"]
+        if (footer_left or want_pnum) and self.chrome.get("show_footer_rule", True) and not sdata.get("hide_footer_rule"):
+            self.add_rect(slide, ml, self.c["footer_rule_y_in"], cw, 0.010, f_rule_col, name="footer_rule")
         if footer_left:
             self.add_textbox(
                 slide, ml, self.c["footer_y_in"], cw - 1.4, 0.36, footer_left,
-                font_pt=self.fs["footer"], color_hex=self.pal["muted"],
+                font_pt=self.fs["footer"], color_hex=f_txt_col,
                 font_name=self.typo["footer_font"], name="footer_left"
             )
         if want_pnum:
@@ -378,7 +474,7 @@ class DeckBuilder:
                 pstr = f"{snum:02d} / {self.total_slides:02d}"
             self.add_textbox(
                 slide, ml + cw - 1.3, self.c["footer_y_in"], 1.3, 0.36, pstr,
-                font_pt=self.fs["page_num"], color_hex=self.pal["muted"],
+                font_pt=self.fs["page_num"], color_hex=f_txt_col,
                 font_name=self.typo["kpi_font"], align=PP_ALIGN.RIGHT, name="page_num"
             )
 
@@ -401,23 +497,30 @@ class DeckBuilder:
         box_ar = w / max(0.1, avail_h)
 
         if crop_policy == "allow_crop_fill":
-            # Center-crop temp copy to exact slot aspect ratio so PowerPoint displays zero distortion
-            with Image.open(img_path) as im:
-                im_rgb = im.convert("RGBA")
-                if ar > box_ar:
-                    new_w = int(ih * box_ar)
-                    left = (iw - new_w) // 2
-                    im_rgb = im_rgb.crop((left, 0, left + new_w, ih))
-                else:
-                    new_h = int(iw / box_ar)
-                    top = (ih - new_h) // 2
-                    im_rgb = im_rgb.crop((0, top, iw, top + new_h))
-                crop_dir = self.assets_dir / "cropped_cache"
-                crop_dir.mkdir(parents=True, exist_ok=True)
-                out_crop = crop_dir / f"{shape_name.replace(':', '_')}.png"
-                im_rgb.save(out_crop)
-            pic = slide.shapes.add_picture(str(out_crop), Inches(x), Inches(y), width=Inches(w), height=Inches(avail_h))
+            # Non-destructive PowerPoint native <a:srcRect> center-crop keeping original file bytes 100% intact
+            pic = slide.shapes.add_picture(str(img_path), Inches(x), Inches(y), width=Inches(w), height=Inches(avail_h))
             pic.name = shape_name
+            l_val = t_val = r_val = b_val = 0
+            if abs(ar - box_ar) > 1e-4:
+                if ar > box_ar:
+                    trim_each = max(0.0, (1.0 - (box_ar / ar)) / 2.0)
+                    l_val = r_val = int(round(trim_each * 100000))
+                else:
+                    trim_each = max(0.0, (1.0 - (ar / box_ar)) / 2.0)
+                    t_val = b_val = int(round(trim_each * 100000))
+            if any((l_val, t_val, r_val, b_val)):
+                blipFill = pic._element.find(qn("p:blipFill"))
+                for old_sr in blipFill.findall(qn("a:srcRect")):
+                    blipFill.remove(old_sr)
+                sr_el = parse_xml(
+                    f'<a:srcRect xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+                    f'l="{l_val}" t="{t_val}" r="{r_val}" b="{b_val}"/>'
+                )
+                blip_el = blipFill.find(qn("a:blip"))
+                if blip_el is not None:
+                    blipFill.insert(list(blipFill).index(blip_el) + 1, sr_el)
+                else:
+                    blipFill.insert(0, sr_el)
             cap_y = y + avail_h + 0.04
         else:
             # preserve_full: strict aspect ratio fit centered in slot, ZERO stretching or cropping
@@ -437,7 +540,7 @@ class DeckBuilder:
                 font_pt=11.5, color_hex=self.pal["muted"], align=PP_ALIGN.CENTER, name=f"{shape_name}_cap"
             )
 
-    def render_visual(self, slide, vis: dict, x: float, y: float, w: float, h: float, slide_num: int):
+    def render_visual(self, slide, vis: dict, x: float, y: float, w: float, h: float, slide_num: int, sdata: dict | None = None):
         if not vis or vis.get("type") in (None, "none"):
             return
         vtype = vis["type"]
@@ -456,6 +559,80 @@ class DeckBuilder:
             if p.exists():
                 crop_policy = vis.get("crop_policy") or meta_a.get("crop_policy") or "preserve_full"
                 caption = vis.get("caption") or meta_a.get("caption") or ""
+                slide_task = (sdata or {}).get("slide_task") or ""
+                reading_order = [str(r) for r in ((sdata or {}).get("reading_order") or [])]
+                focus_regions = meta_a.get("focus_regions") or []
+                forbid_details = bool((self.brief.get("template_spec") or {}).get("forbid_detail_views", False))
+                # P1 Task-Driven Composition: same asset under `inspect_object` vs `contextualize_scene`
+                # genuinely generates a whole-to-detail view with native <a:srcRect> magnification + callout!
+                if (
+                    slide_task == "inspect_object"
+                    and focus_regions
+                    and meta_a.get("allow_detail_crop", True) is not False
+                    and not forbid_details
+                ):
+                    fr0 = focus_regions[0]
+                    f_label = re.sub(r"[^A-Za-z0-9_]+", "_", str(fr0.get("label", "focus"))).strip("_") or "focus"
+                    f_rect = [float(v) for v in fr0.get("rect", [0.2, 0.2, 0.5, 0.5])]
+                    detail_first = bool(reading_order) and any(
+                        kw in reading_order[0].lower() for kw in ("局部", "控制", "接口", "特写", "detail", "control", "port")
+                    )
+                    gap = 0.22
+                    whole_w = w * 0.42
+                    det_w = w - whole_w - gap
+                    if detail_first:
+                        dx, wx = x, x + det_w + gap
+                    else:
+                        wx, dx = x, x + whole_w + gap
+
+                    # Whole orientation anchor (`user_asset::<aid>`) + subtle focus callout box
+                    cap_h = 0.34
+                    avail_h = max(0.8, h - cap_h)
+                    with Image.open(p) as im_w:
+                        norm_w = ImageOps.exif_transpose(im_w)
+                        ar_w = norm_w.width / max(1, norm_w.height)
+                    box_ar = whole_w / max(0.1, avail_h)
+                    if ar_w > box_ar:
+                        pw, ph = whole_w, whole_w / ar_w
+                    else:
+                        ph, pw = avail_h, avail_h * ar_w
+                    px = wx + (whole_w - pw) / 2.0
+                    py = y + (avail_h - ph) / 2.0
+                    pic_w = slide.shapes.add_picture(str(p), Inches(px), Inches(py), width=Inches(pw), height=Inches(ph))
+                    pic_w.name = f"user_asset::{aid}"
+                    # Highlight focus region right on the whole-object anchor
+                    self.add_rect(
+                        slide,
+                        px + f_rect[0] * pw,
+                        py + f_rect[1] * ph,
+                        max(0.18, f_rect[2] * pw),
+                        max(0.18, f_rect[3] * ph),
+                        fill_hex=None,
+                        line_hex=self.pal["terracotta"],
+                        line_pt=1.75,
+                        name=f"vis_focus_box_{aid}",
+                    )
+                    self.add_textbox(
+                        slide, wx, min(py + ph + 0.05, y + h - 0.32), whole_w, 0.32,
+                        "整机定位（红框标示局部位置）",
+                        font_pt=11.0, color_hex=self.pal["muted"], align=PP_ALIGN.CENTER, name=f"user_asset::{aid}_cap"
+                    )
+                    # Magnified native <a:srcRect> detail panel (`detail::<aid>::<f_label>`)
+                    det_cap = str(fr0.get("caption") or caption or f"局部放大：{fr0.get('label', '关键区域')}")
+                    self._place_native_cropped_detail(
+                        slide, p, dx, y, det_w, h - 0.06, f_rect,
+                        shape_name=f"detail::{aid}::{f_label}",
+                        slide_num=slide_num,
+                        object_id=f_label,
+                        caption=det_cap,
+                        min_detail_px=int(fr0.get("min_detail_px", 160)),
+                    )
+                    print(
+                        f"[TASK LAYOUT] Slide {slide_num}: slide_task=inspect_object "
+                        f"(detail_first={detail_first}) -> whole+native-detail view for {aid}.{f_label}"
+                    )
+                    return
+
                 self._place_picture_with_policy(
                     slide, p, x, y, w, h, crop_policy, shape_name=f"user_asset::{aid}", caption=caption
                 )
@@ -480,6 +657,295 @@ class DeckBuilder:
             self._draw_donut_trio(slide, spec, x, y, w, h, slide_num)
         elif vtype == "scatter_plot":
             self._draw_scatter_plot(slide, spec, x, y, w, h)
+        elif vtype == "bar_chart":
+            self._draw_bar_chart(slide, spec, x, y, w, h)
+        elif vtype == "multi_series_overlay":
+            self._draw_multi_series_chart(slide, spec, x, y, w, h, slide_num, mode="overlay")
+        elif vtype == "small_multiples":
+            self._draw_multi_series_chart(slide, spec, x, y, w, h, slide_num, mode="small_multiples")
+
+    def _primary_visual_aspect_ratio(self, vis: dict | None) -> float | None:
+        if not isinstance(vis, dict):
+            return None
+        vtype = vis.get("type")
+        if vtype not in ("user_asset", "image") and not vis.get("asset_id"):
+            return None
+        aid = vis.get("asset_id", "")
+        meta_a = self.user_assets_by_id.get(aid) or {}
+        raw_path = vis.get("asset_path") or meta_a.get("path") or ""
+        if not raw_path:
+            return None
+        p = Path(raw_path)
+        if not p.is_absolute():
+            if self.brief_dir and (self.brief_dir / p).exists():
+                p = self.brief_dir / p
+            else:
+                p = self.assets_dir / p
+        if not p.exists():
+            return None
+        try:
+            with Image.open(p) as im:
+                norm = ImageOps.exif_transpose(im)
+                return norm.width / max(1, norm.height)
+        except Exception:
+            return None
+
+    def _draw_bar_chart(self, slide, spec: dict, x: float, y: float, w: float, h: float):
+        """Native editable vertical bar chart with locked axis range and clean typography."""
+        cats = spec.get("categories") or []
+        vals = [float(v) for v in (spec.get("values") or [])]
+        if not cats or len(cats) != len(vals):
+            return
+        y_min = float(spec.get("y_min", 0.0))
+        y_max = float(spec.get("y_max", max(vals) * 1.15 if vals else 100.0))
+        if y_max <= y_min:
+            y_max = y_min + 1.0
+        unit = str(spec.get("unit") or "").strip()
+        vfmt = str(spec.get("value_fmt") or "{:.1f}")
+        y_fmt = str(spec.get("y_fmt") or "{:.0f}")
+        hl_idx = spec.get("highlight_index")
+        base_col = self.pal.get(spec.get("bar_color", "steel"), spec.get("bar_color", self.pal["steel"]))
+        hl_col = self.pal.get(spec.get("highlight_color", "terracotta"), spec.get("highlight_color", self.pal["terracotta"]))
+
+        px0, py0 = x + 0.78, y + 0.50
+        pw, ph = max(2.0, w - 1.00), max(1.8, h - 1.25)
+
+        if spec.get("top_label"):
+            self.add_textbox(
+                slide, px0, y + 0.04, pw, 0.34, spec["top_label"],
+                font_pt=13, color_hex=self.pal["muted"], bold=True, name="vis_bc_top"
+            )
+        elif unit:
+            self.add_textbox(
+                slide, x, y + 0.06, 1.4, 0.32, unit,
+                font_pt=12, color_hex=self.pal["muted"], font_name=self.typo["kpi_font"], name="vis_bc_unit"
+            )
+
+        self.add_rect(slide, px0, py0, 0.018, ph, self.pal["navy"], name="vis_bc_yaxis")
+        self.add_rect(slide, px0, py0 + ph, pw, 0.018, self.pal["navy"], name="vis_bc_xaxis")
+
+        n_ticks = 5
+        for i in range(n_ticks):
+            yv = y_min + (y_max - y_min) * i / (n_ticks - 1)
+            gy = py0 + ph - ((yv - y_min) / (y_max - y_min)) * ph
+            if i > 0:
+                self.add_rect(slide, px0 + 0.02, gy, pw - 0.02, 0.008, self.pal["hairline"], name=f"vis_bc_grid_{i}")
+            self.add_textbox(
+                slide, x, gy - 0.14, 0.70, 0.28, y_fmt.format(yv),
+                font_pt=11, color_hex=self.pal["muted"], font_name=self.typo["kpi_font"],
+                align=PP_ALIGN.RIGHT, name=f"vis_bc_yt_{i}"
+            )
+
+        n = len(vals)
+        slot_w = pw / max(1, n)
+        bar_w = min(0.88, slot_w * 0.56)
+        for idx, (cat, val) in enumerate(zip(cats, vals)):
+            ratio = max(0.0, min(1.0, (val - y_min) / (y_max - y_min)))
+            bh = max(0.04, ratio * ph)
+            bx = px0 + idx * slot_w + (slot_w - bar_w) / 2.0
+            by = py0 + ph - bh
+            is_hl = (hl_idx is not None and int(hl_idx) == idx) or (hl_idx is None and idx == n - 1)
+            col = hl_col if is_hl else base_col
+            self.add_rect(slide, bx, by, bar_w, bh, col, name=f"vis_bc_bar_{idx}")
+            self.add_textbox(
+                slide, bx - 0.22, max(y + 0.26, by - 0.34), bar_w + 0.44, 0.30, vfmt.format(val),
+                font_pt=12.5, color_hex=col if is_hl else self.pal["navy"], bold=True,
+                font_name=self.typo["kpi_font"], align=PP_ALIGN.CENTER, name=f"vis_bc_val_{idx}"
+            )
+            self.add_textbox(
+                slide, px0 + idx * slot_w, py0 + ph + 0.08, slot_w, 0.34, str(cat),
+                font_pt=12, color_hex=self.pal["ink"], align=PP_ALIGN.CENTER, name=f"vis_bc_cat_{idx}"
+            )
+
+        if spec.get("x_label"):
+            self.add_textbox(
+                slide, px0, py0 + ph + 0.42, pw, 0.30, spec["x_label"],
+                font_pt=12, color_hex=self.pal["muted"], align=PP_ALIGN.CENTER, name="vis_bc_xlabel"
+            )
+
+    def _draw_multi_series_chart(self, slide, spec: dict, x: float, y: float, w: float, h: float, slide_num: int, mode: str = "overlay"):
+        """
+        Render the same raw multi-series dataset in two distinct reading-task modes (研测 3 / S13):
+          - `overlay`: all series plotted on one shared locked Y-axis with direct end labels (co-movement)
+          - `small_multiples`: stacked strips locking the exact same Y-axis, highlighting one series per strip
+            over faint background peers (single-series tracking without dropping outliers or raw values).
+        """
+        series_list = spec.get("series") or []
+        x_labels = spec.get("x_labels") or []
+        if not series_list:
+            return
+        all_vals = [float(v) for s in series_list for v in (s.get("values") or [])]
+        if not all_vals:
+            return
+        y_min = float(spec.get("y_min", min(all_vals)))
+        y_max = float(spec.get("y_max", max(all_vals)))
+        if y_max <= y_min:
+            y_max = y_min + 1.0
+        y_fmt = str(spec.get("y_fmt") or "{:.0f}")
+        v_fmt = str(spec.get("value_fmt") or "{:.1f}")
+        palette_hex = [
+            self.pal["navy"], self.pal["terracotta"], self.pal["steel"],
+            self.pal["ink"], self.pal["muted"], self.pal["navy"],
+        ]
+
+        if spec.get("top_label"):
+            self.add_textbox(
+                slide, x + 0.72, y + 0.02, w - 0.80, 0.34, spec["top_label"],
+                font_pt=12.5, color_hex=self.pal["muted"], bold=True, name="vis_ms_top"
+            )
+
+        out_dir = self.assets_dir / "generated_charts"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        if mode == "overlay":
+            px0, py0 = x + 0.76, y + 0.48
+            pw, ph = max(2.0, w - 2.05), max(1.8, h - 1.15)
+            self.add_rect(slide, px0, py0, 0.018, ph, self.pal["navy"], name="vis_ms_yaxis")
+            self.add_rect(slide, px0, py0 + ph, pw, 0.018, self.pal["navy"], name="vis_ms_xaxis")
+            for i in range(4):
+                yv = y_min + (y_max - y_min) * i / 3.0
+                gy = py0 + ph - ((yv - y_min) / (y_max - y_min)) * ph
+                if i > 0:
+                    self.add_rect(slide, px0 + 0.02, gy, pw - 0.02, 0.008, self.pal["hairline"], name=f"vis_ms_grid_{i}")
+                self.add_textbox(
+                    slide, x, gy - 0.13, 0.68, 0.26, y_fmt.format(yv),
+                    font_pt=11, color_hex=self.pal["muted"], font_name=self.typo["kpi_font"],
+                    align=PP_ALIGN.RIGHT, name=f"vis_ms_yt_{i}"
+                )
+
+            # Anti-aliased line overlay image placed strictly inside plot box
+            dpi = 220
+            img_w, img_h = max(64, int(round(pw * dpi))), max(64, int(round(ph * dpi)))
+            im = Image.new("RGBA", (img_w, img_h), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(im)
+            pad_x = int(img_w * 0.04)
+            usable_w = max(10, img_w - 2 * pad_x)
+            n_pts = max(2, max(len(s.get("values") or []) for s in series_list))
+
+            def to_px(idx_p: int, val_p: float) -> tuple[float, float]:
+                rx = pad_x + (idx_p / max(1, n_pts - 1)) * usable_w
+                ry = img_h - 6 - max(0.0, min(1.0, (val_p - y_min) / (y_max - y_min))) * (img_h - 12)
+                return rx, ry
+
+            end_ys: list[tuple[int, float, str, str]] = []
+            for s_i, s in enumerate(series_list):
+                vals = [float(v) for v in (s.get("values") or [])]
+                col_hex = palette_hex[s_i % len(palette_hex)]
+                is_hl = bool(s.get("highlight"))
+                pts_px = [to_px(k, v) for k, v in enumerate(vals)]
+                draw.line(pts_px, fill=(*hex_to_tuple(col_hex), 240 if is_hl else 175), width=6 if is_hl else 3)
+                if pts_px:
+                    end_y_in = py0 + (pts_px[-1][1] / img_h) * ph
+                    end_ys.append((s_i, end_y_in, str(s.get("name", f"S{s_i+1}")), col_hex))
+
+            png_path = out_dir / f"slide_{slide_num:02d}_ms_overlay.png"
+            im.save(png_path)
+            pic = slide.shapes.add_picture(str(png_path), Inches(px0), Inches(py0), width=Inches(pw), height=Inches(ph))
+            pic.name = "vis_ms_overlay_canvas"
+
+            # Direct end labels with anti-collision spacing + native outlier annotations
+            end_ys.sort(key=lambda t: t[1])
+            last_y = py0 - 0.15
+            for s_i, ey, sname, col_hex in end_ys:
+                ty = max(last_y + 0.28, ey - 0.14)
+                ty = min(ty, py0 + ph - 0.26)
+                last_y = ty
+                self.add_textbox(
+                    slide, px0 + pw + 0.08, ty, 1.18, 0.28, sname,
+                    font_pt=11, color_hex=col_hex, bold=True, name=f"vis_ms_series_{s_i}"
+                )
+            for s_i, s in enumerate(series_list):
+                oi = s.get("outlier_index")
+                vals = [float(v) for v in (s.get("values") or [])]
+                if isinstance(oi, int) and 0 <= oi < len(vals):
+                    ox_in = px0 + (0.04 + 0.92 * (oi / max(1, n_pts - 1))) * pw
+                    oy_in = py0 + ph - max(0.0, min(1.0, (vals[oi] - y_min) / (y_max - y_min))) * ph
+                    self.add_oval(slide, ox_in - 0.07, oy_in - 0.07, 0.14, 0.14, self.pal["terracotta"], name=f"vis_ms_dot_{s_i}_{oi}")
+                    self.add_textbox(
+                        slide, ox_in - 0.35, max(py0 - 0.08, oy_in - 0.32), 0.85, 0.26, v_fmt.format(vals[oi]),
+                        font_pt=11, color_hex=self.pal["terracotta"], bold=True,
+                        font_name=self.typo["kpi_font"], align=PP_ALIGN.CENTER, name=f"vis_ms_pt_{s_i}_{oi}"
+                    )
+            xt_w = min(0.80, (pw * 0.90) / max(1, len(x_labels) - 1) - 0.06) if len(x_labels) > 1 else 0.80
+            for k, xlbl in enumerate(x_labels):
+                xx = px0 + (0.04 + 0.92 * (k / max(1, len(x_labels) - 1))) * pw
+                self.add_textbox(
+                    slide, xx - xt_w / 2.0, py0 + ph + 0.06, xt_w, 0.26, str(xlbl),
+                    font_pt=10.5, color_hex=self.pal["muted"], align=PP_ALIGN.CENTER, name=f"vis_ms_xt_{k}"
+                )
+        else:
+            # Small multiples: one strip per series, identical locked Y-axis, faint background peers!
+            n_s = len(series_list)
+            strip_top = y + 0.46
+            strip_avail_h = max(2.0, h - 0.95)
+            gap_y = 0.10
+            sh_in = (strip_avail_h - gap_y * (n_s - 1)) / max(1, n_s)
+            lbl_w = 1.25
+            px0 = x + lbl_w + 0.42
+            pw = max(2.0, w - lbl_w - 0.60)
+            n_pts = max(2, max(len(s.get("values") or []) for s in series_list))
+
+            dpi = 200
+            img_w, img_h = max(64, int(round(pw * dpi))), max(40, int(round(sh_in * dpi)))
+            pad_x = int(img_w * 0.04)
+            usable_w = max(10, img_w - 2 * pad_x)
+
+            def to_px_s(idx_p: int, val_p: float) -> tuple[float, float]:
+                rx = pad_x + (idx_p / max(1, n_pts - 1)) * usable_w
+                ry = img_h - 4 - max(0.0, min(1.0, (val_p - y_min) / (y_max - y_min))) * (img_h - 8)
+                return rx, ry
+
+            for s_i, s in enumerate(series_list):
+                sy = strip_top + s_i * (sh_in + gap_y)
+                is_hl = bool(s.get("highlight"))
+                fg_hex = self.pal["terracotta"] if is_hl else self.pal["navy"]
+                self.add_rect(slide, px0, sy, pw, sh_in, "#F4F6F7", line_hex=self.pal["hairline"], line_pt=0.5, name=f"vis_ms_strip_{s_i}")
+                self.add_textbox(
+                    slide, x, sy + sh_in * 0.20, lbl_w, 0.34, str(s.get("name", f"S{s_i+1}")),
+                    font_pt=11.5, color_hex=fg_hex, bold=True, align=PP_ALIGN.RIGHT, name=f"vis_ms_series_{s_i}"
+                )
+                if s_i == 0:
+                    self.add_textbox(
+                        slide, x + lbl_w + 0.04, sy - 0.04, 0.36, 0.22, y_fmt.format(y_max),
+                        font_pt=9.5, color_hex=self.pal["muted"], font_name=self.typo["kpi_font"], align=PP_ALIGN.RIGHT, name="vis_ms_yt_max"
+                    )
+                    self.add_textbox(
+                        slide, x + lbl_w + 0.04, sy + sh_in - 0.20, 0.36, 0.22, y_fmt.format(y_min),
+                        font_pt=9.5, color_hex=self.pal["muted"], font_name=self.typo["kpi_font"], align=PP_ALIGN.RIGHT, name="vis_ms_yt_min"
+                    )
+                im = Image.new("RGBA", (img_w, img_h), (0, 0, 0, 0))
+                draw = ImageDraw.Draw(im)
+                # Draw all peer series faintly first for relative context
+                for p_i, ps in enumerate(series_list):
+                    if p_i == s_i:
+                        continue
+                    pvals = [float(v) for v in (ps.get("values") or [])]
+                    draw.line([to_px_s(k, v) for k, v in enumerate(pvals)], fill=(195, 203, 210, 170), width=2)
+                # Draw foreground target series crisply on top
+                vals = [float(v) for v in (s.get("values") or [])]
+                draw.line([to_px_s(k, v) for k, v in enumerate(vals)], fill=(*hex_to_tuple(fg_hex), 255), width=5)
+                png_p = out_dir / f"slide_{slide_num:02d}_ms_strip_{s_i}.png"
+                im.save(png_p)
+                pic = slide.shapes.add_picture(str(png_p), Inches(px0), Inches(sy), width=Inches(pw), height=Inches(sh_in))
+                pic.name = f"vis_ms_strip_img_{s_i}"
+
+                oi = s.get("outlier_index")
+                if isinstance(oi, int) and 0 <= oi < len(vals):
+                    ox_in = px0 + (0.04 + 0.92 * (oi / max(1, n_pts - 1))) * pw
+                    oy_in = sy + sh_in - max(0.0, min(1.0, (vals[oi] - y_min) / (y_max - y_min))) * sh_in
+                    self.add_oval(slide, ox_in - 0.055, oy_in - 0.055, 0.11, 0.11, self.pal["terracotta"], name=f"vis_ms_dot_{s_i}_{oi}")
+                    self.add_textbox(
+                        slide, ox_in + 0.08, max(sy, oy_in - 0.14), 0.72, 0.24, v_fmt.format(vals[oi]),
+                        font_pt=10.5, color_hex=self.pal["terracotta"], bold=True,
+                        font_name=self.typo["kpi_font"], name=f"vis_ms_pt_{s_i}_{oi}"
+                    )
+            xt_w = min(0.76, (pw * 0.90) / max(1, len(x_labels) - 1) - 0.06) if len(x_labels) > 1 else 0.76
+            for k, xlbl in enumerate(x_labels):
+                xx = px0 + (0.04 + 0.92 * (k / max(1, len(x_labels) - 1))) * pw
+                self.add_textbox(
+                    slide, xx - xt_w / 2.0, strip_top + strip_avail_h + 0.06, xt_w, 0.26, str(xlbl),
+                    font_pt=10.5, color_hex=self.pal["muted"], align=PP_ALIGN.CENTER, name=f"vis_ms_xt_{k}"
+                )
 
     def _draw_dot_array(self, slide, spec: dict, x: float, y: float, w: float, h: float):
         leg_y = y + 0.25
@@ -842,8 +1308,391 @@ class DeckBuilder:
 
         self.add_notes(slide, sdata)
 
+    # ------------------------------------------------------------------
+    # Visual Upgrade (F01–F04): Multi-Image, Native <a:srcRect> Detail & Adaptive Layout Engine
+    # ------------------------------------------------------------------
+    def _resolve_asset_path(self, raw_path: str) -> Path:
+        return resolve_asset_path(raw_path, brief_dir=self.brief_dir, assets_dir=self.assets_dir)
+
+    def _resolve_and_verify_visual_source(self, aid: str, oid: str, vo: dict, slide_num: int) -> Path:
+        """Resolve source strictly from brief.user_assets[aid]; reject conflicting asset_path overrides."""
+        meta_a = self.user_assets_by_id.get(aid) or {}
+        reg_rel = str(meta_a.get("path") or "").strip()
+        ov_rel = str(vo.get("asset_path") or "").strip()
+
+        if meta_a and reg_rel:
+            reg_path = self._resolve_asset_path(reg_rel)
+            if not reg_path.exists():
+                raise FileNotFoundError(
+                    f"Slide {slide_num} object `{oid}`: missing registered asset `{aid}` at `{reg_rel}`."
+                )
+            if ov_rel:
+                ov_path = self._resolve_asset_path(ov_rel)
+                if not ov_path.exists():
+                    raise FileNotFoundError(
+                        f"Slide {slide_num} object `{oid}`: overridden asset_path `{ov_rel}` not found."
+                    )
+                if ov_path.resolve() != reg_path.resolve():
+                    verdict, detail = compare_image_to_file(ov_path, reg_path)
+                    if verdict not in ("EXACT_BYTES", "EXACT_PIXELS"):
+                        other_aid, _, other_rel = find_matching_registered_asset(
+                            ov_path, self.user_assets_by_id, self.brief_dir, exclude_aid=aid, assets_dir=self.assets_dir
+                        )
+                        extra = f" (matches registered `{other_aid}`: {other_rel})" if other_aid else ""
+                        raise ValueError(
+                            f"Slide {slide_num} object `{oid}`: asset_path `{ov_rel}` conflicts with registered `{aid}` (`{reg_rel}`){extra}; {detail}."
+                        )
+            return reg_path
+
+        img_path = self._resolve_asset_path(ov_rel)
+        if not img_path.exists():
+            raise FileNotFoundError(f"Slide {slide_num} object `{oid}`: missing asset `{aid}` at `{ov_rel}`.")
+        return img_path
+
+    def _get_exif_oriented_copy(self, img_path: Path, cache_key: str) -> tuple[Path, int, int]:
+        """Return EXIF-oriented image path without EVER modifying the read-only original file."""
+        with Image.open(img_path) as im:
+            exif = im.getexif()
+            orient = exif.get(274, 1) if exif else 1
+            if orient == 1:
+                return img_path, im.width, im.height
+            fixed = ImageOps.exif_transpose(im)
+            cache_dir = self.assets_dir / "oriented_cache"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            out_p = cache_dir / f"{cache_key}_{img_path.stem}.png"
+            fixed.save(out_p)
+            return out_p, fixed.width, fixed.height
+
+    def _place_native_cropped_detail(
+        self,
+        slide,
+        img_path: Path,
+        x_in: float,
+        y_in: float,
+        w_in: float,
+        h_in: float,
+        source_rect: list[float],
+        shape_name: str,
+        slide_num: int,
+        object_id: str,
+        caption: str = "",
+        caption_rect_cm: list[float] | None = None,
+        min_detail_px: int = 220,
+        on_dark: bool = False,
+    ):
+        sx, sy, sw, sh = [float(v) for v in source_rect]
+        if not (sw > 0 and sh > 0 and sx >= 0 and sy >= 0 and sx + sw <= 1.0001 and sy + sh <= 1.0001):
+            raise ValueError(
+                f"Slide {slide_num} object `{object_id}`: source_rect {source_rect} out of normalized [0, 1] bounds."
+            )
+
+        use_path, iw, ih = self._get_exif_oriented_copy(img_path, shape_name.replace(":", "_"))
+        crop_w_px = iw * sw
+        crop_h_px = ih * sh
+        if min(crop_w_px, crop_h_px) < min_detail_px:
+            print(
+                f"[DETAIL RESOLUTION WARN] Slide {slide_num} `{shape_name}` detail crop is only "
+                f"{crop_w_px:.0f}x{crop_h_px:.0f} px (< {min_detail_px} px); request a close-up photo instead of fabricating detail."
+            )
+
+        cap_h = 0.0 if (not caption or caption_rect_cm) else 0.34
+        avail_h = max(0.3, h_in - cap_h)
+        crop_ar = crop_w_px / max(1.0, crop_h_px)
+        box_ar = w_in / max(0.1, avail_h)
+        if crop_ar > box_ar:
+            pw, ph = w_in, w_in / crop_ar
+        else:
+            ph, pw = avail_h, avail_h * crop_ar
+        px = x_in + (w_in - pw) / 2.0
+        py = y_in + (avail_h - ph) / 2.0
+
+        pic = slide.shapes.add_picture(str(use_path), Inches(px), Inches(py), width=Inches(pw), height=Inches(ph))
+        pic.name = shape_name
+
+        blipFill = pic._element.find(qn("p:blipFill"))
+        for old_sr in blipFill.findall(qn("a:srcRect")):
+            blipFill.remove(old_sr)
+        l_val = int(round(max(0.0, sx) * 100000))
+        t_val = int(round(max(0.0, sy) * 100000))
+        r_val = int(round(max(0.0, 1.0 - sx - sw) * 100000))
+        b_val = int(round(max(0.0, 1.0 - sy - sh) * 100000))
+        sr_el = parse_xml(
+            f'<a:srcRect xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+            f'l="{l_val}" t="{t_val}" r="{r_val}" b="{b_val}"/>'
+        )
+        blip_el = blipFill.find(qn("a:blip"))
+        if blip_el is not None:
+            blipFill.insert(list(blipFill).index(blip_el) + 1, sr_el)
+        else:
+            blipFill.insert(0, sr_el)
+
+        if caption:
+            if caption_rect_cm and len(caption_rect_cm) == 4:
+                cx, cy, cw, ch = [float(v) / 2.54 for v in caption_rect_cm]
+            else:
+                cx, cy, cw, ch = x_in, py + ph + 0.05, w_in, 0.30
+            cap_col = "#9AA8B2" if on_dark else self.pal["muted"]
+            self.add_textbox(
+                slide, cx, cy, cw, ch, caption,
+                font_pt=11.5, color_hex=cap_col, align=PP_ALIGN.CENTER, name=f"caption::{object_id}"
+            )
+
+    def _render_visuals_list(self, slide, sdata: dict, visuals_list: list[dict]):
+        slide_num = sdata["slide_number"]
+        pv = sdata.get("primary_visual") or {}
+        if pv and pv.get("type") not in (None, "none"):
+            raise ValueError(f"Slide {slide_num}: cannot specify both `visuals` and `primary_visual`.")
+
+        forbid_details = bool((self.brief.get("template_spec") or {}).get("forbid_detail_views", False))
+        on_dark = sdata.get("background_tier") == "dark_neutral" or bool(sdata.get("title_on_dark"))
+        seen_oids: set[str] = set()
+        whole_counts: dict[str, int] = {}
+
+        for vo in visuals_list:
+            aid = vo.get("asset_id")
+            oid = vo.get("object_id")
+            if not aid or not oid:
+                raise ValueError(f"Slide {slide_num}: every visuals item requires `asset_id` and `object_id`.")
+            if oid in seen_oids:
+                raise ValueError(f"Slide {slide_num}: duplicate visuals object_id `{oid}`.")
+            seen_oids.add(oid)
+
+            derived = vo.get("derived_from_asset_id")
+            if derived and derived != aid:
+                raise ValueError(f"Slide {slide_num} object `{oid}`: derived_from_asset_id `{derived}` != asset_id `{aid}`.")
+
+            meta_a = self.user_assets_by_id.get(aid) or {}
+            img_path = self._resolve_and_verify_visual_source(aid, oid, vo, slide_num)
+
+            rcm = vo.get("rect_cm")
+            if not (isinstance(rcm, list) and len(rcm) == 4):
+                raise ValueError(f"Slide {slide_num} object `{oid}`: missing valid rect_cm [l, t, w, h].")
+            x_in, y_in, w_in, h_in = [float(v) / 2.54 for v in rcm]
+
+            caption = vo.get("caption") if vo.get("caption") is not None else meta_a.get("caption", "")
+            cap_rcm = vo.get("caption_rect_cm")
+            srect = vo.get("source_rect")
+
+            if srect is not None:
+                if forbid_details:
+                    print(f"[INFO] Slide {slide_num}: template forbids detail views; skipping detail `{aid}::{oid}`.")
+                    continue
+                if meta_a.get("allow_detail_crop") is False:
+                    raise ValueError(f"Slide {slide_num} object `{oid}`: asset `{aid}` forbids detail crop.")
+                self._place_native_cropped_detail(
+                    slide, img_path, x_in, y_in, w_in, h_in, srect,
+                    shape_name=f"detail::{aid}::{oid}",
+                    slide_num=slide_num,
+                    object_id=oid,
+                    caption=caption,
+                    caption_rect_cm=cap_rcm,
+                    min_detail_px=int(vo.get("min_detail_px", 220)),
+                    on_dark=on_dark,
+                )
+            else:
+                whole_counts[aid] = whole_counts.get(aid, 0) + 1
+                sname = f"user_asset::{aid}" if whole_counts[aid] == 1 else f"user_asset::{aid}::{oid}"
+                crop_pol = vo.get("crop_policy") or meta_a.get("crop_policy") or "preserve_full"
+                use_path, _, _ = self._get_exif_oriented_copy(img_path, sname.replace(":", "_"))
+                if cap_rcm and len(cap_rcm) == 4:
+                    self._place_picture_with_policy(slide, use_path, x_in, y_in, w_in, h_in, crop_pol, shape_name=sname, caption="")
+                    cx, cy, cw, ch = [float(v) / 2.54 for v in cap_rcm]
+                    if caption:
+                        cap_col = "#9AA8B2" if on_dark else self.pal["muted"]
+                        self.add_textbox(slide, cx, cy, cw, ch, caption, font_pt=11.5, color_hex=cap_col, align=PP_ALIGN.CENTER, name=f"caption::{oid}")
+                else:
+                    self._place_picture_with_policy(slide, use_path, x_in, y_in, w_in, h_in, crop_pol, shape_name=sname, caption=caption)
+
+    def _estimate_text_height_cm(self, text: str, font_pt: float, box_w_cm: float) -> float:
+        lines = 0
+        for para in str(text).split("\n"):
+            if not para.strip():
+                lines += 1
+                continue
+            w_cm = 0.0
+            for ch in para:
+                w_cm += (font_pt * 0.036) if re.match(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]", ch) else (font_pt * 0.020)
+            lines += max(1, math.ceil(w_cm / max(1.0, box_w_cm)))
+        return lines * (font_pt * 0.0353 * 1.28)
+
+    def _build_visual_first_slide(self, slide, sdata: dict, layout_idx: int | None):
+        """
+        Compile a visual-first slide (`visuals:` + optional `title_zone_cm` + `text_rows`) with
+        content-aware adaptation for portrait-vs-landscape swaps and doubled title length (F02/F03/A02).
+        """
+        self.add_bg(slide, sdata.get("background_tier", "paper_neutral"), bg_hex=sdata.get("background_hex"))
+        visuals_in = [dict(v) for v in (sdata.get("visuals") or [])]
+
+        tzone = sdata.get("title_zone_cm")
+        title_txt = str(sdata.get("title") or "").strip()
+        used_external_fallback = False
+        min_pt = float((self.tokens.get("qa_limits") or {}).get("min_title_pt", 24))
+        if sdata.get("title_pt"):
+            chosen_pt = float(sdata["title_pt"])
+            min_pt = min(min_pt, chosen_pt)
+        else:
+            chosen_pt = float(self.fs.get("cover_title" if sdata["layout_id"] == "L01" else "slide_title", 32))
+
+        slide_area_cm2 = (self.c["width_in"] * 2.54) * (self.c["height_in"] * 2.54)
+        def is_full_bleed_visual(vo: dict) -> bool:
+            rc = vo.get("rect_cm")
+            if not (isinstance(rc, list) and len(rc) == 4):
+                return False
+            return (float(rc[2]) * float(rc[3])) >= 0.85 * slide_area_cm2
+
+        def boxes_collide(b1, b2) -> bool:
+            return not (b1[0] + b1[2] <= b2[0] + 0.1 or b2[0] + b2[2] <= b1[0] + 0.1 or b1[1] + b1[3] <= b2[1] + 0.1 or b2[1] + b2[3] <= b1[1] + 0.1)
+
+        # F02/F03/A02: Detect portrait photo placed into a landscape visual slot (real pixel orientation check!)
+        portrait_mismatch = False
+        if len(visuals_in) == 1 and visuals_in[0].get("source_rect") is None and visuals_in[0].get("rect_cm"):
+            vo0 = visuals_in[0]
+            rc0 = [float(x) for x in vo0["rect_cm"]]
+            slot_ar = rc0[2] / max(0.1, rc0[3])
+            try:
+                p0 = self._resolve_and_verify_visual_source(vo0["asset_id"], vo0["object_id"], vo0, sdata["slide_number"])
+                with Image.open(p0) as im0:
+                    norm0 = ImageOps.exif_transpose(im0)
+                    img_ar = norm0.width / max(1, norm0.height)
+                if slot_ar > 1.25 and img_ar < 0.85:
+                    portrait_mismatch = True
+            except Exception:
+                pass
+
+        if tzone and len(tzone) == 4 and title_txt:
+            tx, ty, tw, th = [float(v) for v in tzone]
+            collides_visual = any(
+                boxes_collide((tx, ty, tw, th), tuple(float(v) for v in vo["rect_cm"]))
+                for vo in visuals_in
+                if vo.get("rect_cm") and vo.get("crop_policy") != "allow_crop_fill" and not is_full_bleed_visual(vo)
+            )
+            # 艺测 1: Also check whether title_zone_cm would occlude ANY user-annotated protected_regions (e.g. A14 distant mountain)!
+            collides_protected = False
+            occluded_label = ""
+            for vo in visuals_in:
+                rc = vo.get("rect_cm")
+                ua_v = self.user_assets_by_id.get(str(vo.get("asset_id") or "")) or {}
+                if not rc or not (ua_v.get("protected_regions") or []):
+                    continue
+                vx, vy, vw, vh = [float(x) for x in rc]
+                for pr in ua_v.get("protected_regions") or []:
+                    prx, pry, prw, prh = [float(x) for x in pr.get("rect", [0, 0, 0, 0])]
+                    pr_cm = (vx + prx * vw, vy + pry * vh, prw * vw, prh * vh)
+                    if boxes_collide((tx, ty, tw, th), pr_cm):
+                        collides_protected = True
+                        occluded_label = f"{vo.get('asset_id')}.{pr.get('label', 'protected')}"
+                        break
+                if collides_protected:
+                    break
+
+            est_h = self._estimate_text_height_cm(title_txt, chosen_pt, tw)
+            while est_h > th and chosen_pt - 2 >= min_pt:
+                chosen_pt -= 2
+                est_h = self._estimate_text_height_cm(title_txt, chosen_pt, tw)
+
+            if est_h > th or collides_visual or collides_protected or portrait_mismatch:
+                used_external_fallback = True
+                if collides_protected:
+                    reason = f"title_zone_cm would occlude protected region `{occluded_label}`"
+                elif portrait_mismatch:
+                    reason = "portrait image in landscape slot"
+                else:
+                    reason = "title overflow/collision in title_zone_cm"
+                print(f"[LAYOUT ADAPT] Slide {sdata['slide_number']}: {reason} -> switching to external split column.")
+                # Check if even the expanded left split column overflows at min_title_pt -> explicit conflict notice (never silently truncate!)
+                fb_pt = max(min_pt, min(chosen_pt, 28.0))
+                fb_h = self._estimate_text_height_cm(title_txt, fb_pt, 11.0)
+                if fb_h > 10.8:
+                    print(
+                        f"[LAYOUT CONFLICT] Slide {sdata['slide_number']}: title height ({fb_h:.1f} cm at {fb_pt:.0f}pt) "
+                        "exceeds available left column (10.8 cm); keeping mandatory text intact — manual split/shortening requested."
+                    )
+                if visuals_in:
+                    min_x = min(float(v["rect_cm"][0]) for v in visuals_in)
+                    max_x = max(float(v["rect_cm"][0]) + float(v["rect_cm"][2]) for v in visuals_in)
+                    min_y = min(float(v["rect_cm"][1]) for v in visuals_in)
+                    max_y = max(float(v["rect_cm"][1]) + float(v["rect_cm"][3]) for v in visuals_in)
+                    span_x = max(1.0, max_x - min_x)
+                    span_y = max(1.0, max_y - min_y)
+                    if portrait_mismatch and len(visuals_in) == 1:
+                        visuals_in[0]["rect_cm"] = [14.2, 1.5, 18.0, 14.9]
+                        visuals_in[0]["crop_policy"] = "preserve_full"
+                        visuals_in[0].pop("caption_rect_cm", None)
+                    else:
+                        scale = min(19.0 / span_x, 14.8 / span_y, 1.0)
+                        for vo in visuals_in:
+                            vx, vy, vw, vh = [float(x) for x in vo["rect_cm"]]
+                            vo["rect_cm"] = [
+                                round(13.2 + (vx - min_x) * scale, 3),
+                                round(1.8 + (vy - min_y) * scale, 3),
+                                round(vw * scale, 3),
+                                round(vh * scale, 3),
+                            ]
+                            vo.pop("caption_rect_cm", None)
+
+        # Render visuals BEFORE foreground titles/text so negative-space titles always sit cleanly on top
+        self._render_visuals_list(slide, sdata, visuals_in)
+
+        has_explicit_title_row = any(r.get("id") in ("title", "cover_title") for r in (sdata.get("text_rows") or []))
+        if tzone and len(tzone) == 4 and title_txt:
+            tx, ty, tw, th = [float(v) for v in tzone]
+            on_dark = sdata.get("background_tier") in ("cover_photo_scrim", "dark_neutral") or bool(sdata.get("title_on_dark"))
+            if used_external_fallback:
+                fb_title_col = self.pal["white"] if on_dark else self.pal["navy"]
+                fb_sub_col = "#DCE4EA" if on_dark else self.pal["muted"]
+                self.add_textbox(
+                    slide, 1.35 / 2.54, 2.00 / 2.54, 11.20 / 2.54, 10.60 / 2.54, title_txt,
+                    font_pt=max(min_pt, min(chosen_pt, 28.0)), color_hex=fb_title_col,
+                    bold=True, font_name=self.typo["title_font"], name="title"
+                )
+                sub = (sdata.get("content") or {}).get("subtitle")
+                if sub:
+                    self.add_textbox(
+                        slide, 1.35 / 2.54, 12.90 / 2.54, 11.20 / 2.54, 2.60 / 2.54, sub,
+                        font_pt=16, color_hex=fb_sub_col, name="cover_subtitle"
+                    )
+            else:
+                t_col = self.pal["white"] if on_dark else self.pal["navy"]
+                self.add_textbox(
+                    slide, tx / 2.54, ty / 2.54, tw / 2.54, th / 2.54, title_txt,
+                    font_pt=chosen_pt, color_hex=t_col, bold=True, font_name=self.typo["title_font"], name="title"
+                )
+                sub = (sdata.get("content") or {}).get("subtitle")
+                if sub:
+                    sub_col = "#DCE4EA" if on_dark else self.pal["muted"]
+                    self.add_textbox(
+                        slide, tx / 2.54, (ty + th + 0.35) / 2.54, tw / 2.54, 2.40 / 2.54, sub,
+                        font_pt=16, color_hex=sub_col, name="cover_subtitle"
+                    )
+        elif not has_explicit_title_row and title_txt and sdata["layout_id"] != "L01":
+            self.add_header(slide, sdata, layout_idx)
+
+        if sdata.get("text_rows"):
+            style_tbl = self.bp.get("style_table") or {}
+            for row in sdata["text_rows"]:
+                if used_external_fallback and row.get("id") in ("title", "cover_title"):
+                    continue
+                st = style_tbl.get(row.get("style", "文"), {"pt": 16, "bold": False, "color": self.pal["ink"]})
+                x_cm, y_cm, w_cm, h_cm = [float(v) for v in row["rect_cm"]]
+                self.add_textbox(
+                    slide, x_cm / 2.54, y_cm / 2.54, w_cm / 2.54, h_cm / 2.54, row["text"],
+                    font_pt=float(st["pt"]), color_hex=st["color"], bold=bool(st["bold"]),
+                    font_name=self.typo["title_font"] if st.get("bold") else self.typo["body_font"],
+                    align=PP_ALIGN.RIGHT if row.get("align") == "right" else PP_ALIGN.LEFT,
+                    name=row.get("id", "row"),
+                )
+
+        if sdata["layout_id"] != "L01" and not sdata.get("text_rows"):
+            self.add_takeaway_and_footer(slide, sdata, show_page_num=(sdata["slide_number"] != 1))
+        elif sdata.get("footer_left") and not any(r.get("id") == "footer_left" for r in (sdata.get("text_rows") or [])):
+            self.add_takeaway_and_footer(slide, sdata, show_page_num=(sdata["slide_number"] != 1 and sdata["layout_id"] != "L01"))
+        self.add_notes(slide, sdata)
+
     def build_slide(self, sdata: dict):
         slide, layout_idx = self._instantiate_slide(sdata)
+        if sdata.get("visuals"):
+            self._build_visual_first_slide(slide, sdata, layout_idx)
+            return
         if sdata.get("text_rows"):
             self._build_precision_slide(slide, sdata)
             return
@@ -890,7 +1739,7 @@ class DeckBuilder:
         elif lid == "L12":
             self._layout_gantt_milestones(slide, sdata, content, ml, top_y, cw, ch)
 
-        self.add_takeaway_and_footer(slide, sdata, show_page_num=True)
+        self.add_takeaway_and_footer(slide, sdata, show_page_num=(sdata["slide_number"] != 1))
         self.add_notes(slide, sdata)
 
     def _layout_cover(self, slide, sdata: dict, content: dict):
@@ -940,7 +1789,7 @@ class DeckBuilder:
 
     def _layout_split_visual_blocks(self, slide, sdata, content, x, y, w, h, divider=True):
         left_w = w * 0.50
-        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.25, h, sdata["slide_number"])
+        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.25, h, sdata["slide_number"], sdata=sdata)
         if divider:
             self.add_rect(slide, x + left_w, y + 0.15, 0.012, h - 0.30, self.pal["hairline"], name="mid_divider")
         rx = x + left_w + 0.42
@@ -971,8 +1820,16 @@ class DeckBuilder:
             cy += 0.78
 
     def _layout_visual_copy(self, slide, sdata, content, x, y, w, h):
-        left_w = w * 0.58
-        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.20, h, sdata["slide_number"])
+        ar = self._primary_visual_aspect_ratio(sdata.get("primary_visual"))
+        stask = sdata.get("slide_task") or ""
+        if ar is not None and ar < 0.85 and stask != "inspect_object":
+            left_w = w * 0.40
+            print(f"[LAYOUT ADAPT] Slide {sdata['slide_number']}: portrait image (AR={ar:.2f}) in L04 -> rebalanced left visual column to 40%.")
+        elif stask == "inspect_object":
+            left_w = w * 0.62
+        else:
+            left_w = w * 0.58
+        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.20, h, sdata["slide_number"], sdata=sdata)
         rx = x + left_w + 0.35
         rw = w - left_w - 0.35
         cy = y + 0.35
@@ -980,27 +1837,35 @@ class DeckBuilder:
             self.add_textbox(slide, rx, cy, rw, 0.48, content["heading"], font_pt=self.fs["section_heading"], color_hex=self.pal["navy"], bold=True, name="copy_heading")
             cy += 0.68
         for idx, b in enumerate(content.get("bullets") or []):
-            self.add_textbox(slide, rx, cy, rw, 0.48, b, font_pt=self.fs["body"], color_hex=self.pal["ink"], name=f"copy_line_{idx}")
-            cy += 0.64
+            self.add_textbox(slide, rx, cy, rw, 0.56, b, font_pt=self.fs["body"], color_hex=self.pal["ink"], name=f"copy_line_{idx}")
+            cy += 0.68
 
     def _layout_visual_kpi(self, slide, sdata, content, x, y, w, h):
-        left_w = w * 0.58
-        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.25, h, sdata["slide_number"])
+        ar = self._primary_visual_aspect_ratio(sdata.get("primary_visual"))
+        stask = sdata.get("slide_task") or ""
+        if ar is not None and ar < 0.85 and stask != "inspect_object":
+            left_w = w * 0.40
+            print(f"[LAYOUT ADAPT] Slide {sdata['slide_number']}: portrait image (AR={ar:.2f}) in L05 -> rebalanced left visual column to 40%.")
+        else:
+            left_w = w * 0.58
+        self.render_visual(slide, sdata.get("primary_visual"), x, y, left_w - 0.25, h, sdata["slide_number"], sdata=sdata)
         rx = x + left_w + 0.35
         rw = w - left_w - 0.35
         cy = y + 0.20
+        kpi_val_str = str(content.get("kpi_value", ""))
+        kpi_font_use = self.typo["title_font"] if re.search(r"[\u4e00-\u9fff]", kpi_val_str) else self.typo["kpi_font"]
         self.add_textbox(
-            slide, rx, cy, rw, 1.05, str(content.get("kpi_value", "")),
+            slide, rx, cy, rw, 1.05, kpi_val_str,
             font_pt=self.fs["kpi_hero"], color_hex=self.pal["terracotta"],
-            bold=True, font_name=self.typo["kpi_font"], name="kpi_hero"
+            bold=True, font_name=kpi_font_use, name="kpi_hero"
         )
         cy += 1.04
         if content.get("kpi_label"):
             self.add_textbox(slide, rx, cy, rw, 0.44, content["kpi_label"], font_pt=17, color_hex=self.pal["ink"], name="kpi_label")
             cy += 0.52
         for idx, line in enumerate(content.get("lines") or []):
-            self.add_textbox(slide, rx, cy, rw, 0.44, line, font_pt=self.fs["body"], color_hex=self.pal["ink"], name=f"kpi_line_{idx}")
-            cy += 0.50
+            self.add_textbox(slide, rx, cy, rw, 0.52, line, font_pt=self.fs["body"], color_hex=self.pal["ink"], name=f"kpi_line_{idx}")
+            cy += 0.56
 
     def _layout_text_left_visual_right(self, slide, sdata, content, x, y, w, h):
         left_w = w * 0.38
@@ -1241,7 +2106,17 @@ class DeckBuilder:
         self.prs.core_properties.last_modified_by = ""
         self.prs.core_properties.title = str(self.meta.get("title", "")).replace("\n", " ")
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        self.prs.save(str(out_path))
+        # Atomic save via temporary file so an aborted/conflicting build NEVER overwrites a prior valid PPTX
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{out_path.stem}_", suffix=".pptx.tmp", dir=str(out_path.parent))
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        try:
+            self.prs.save(str(tmp_path))
+            os.replace(tmp_path, out_path)
+        except Exception:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
+            raise
         tpl_note = " (template-inherited)" if self.using_template else ""
         print(f"[OK] Built editable PPTX [{self.mode}{tpl_note}] ({self.total_slides} slides) -> {out_path}")
 

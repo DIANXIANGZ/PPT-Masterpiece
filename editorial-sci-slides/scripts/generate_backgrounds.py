@@ -160,7 +160,14 @@ def main() -> int:
     cool_img = make_editorial_gradient(width, height, palette, warm_left=False)
     cool_img.save(args.out / "gradient_cool_left.png", optimize=True)
 
-    print(f"[OK] Generated 4 background tiers in {args.out}")
+    # Clean neutral paper & dark canvases for evidence-first / data-first layouts (zero color cast on photos)
+    paper_img = Image.new("RGB", (width, height), hex_to_rgb(palette.get("bg_ivory", "#FAF9F6")))
+    paper_img.save(args.out / "paper_neutral.png", optimize=True)
+
+    dark_img = Image.new("RGB", (width, height), (17, 22, 27))
+    dark_img.save(args.out / "dark_neutral.png", optimize=True)
+
+    print(f"[OK] Generated 6 background tiers in {args.out}")
     return 0
 
 

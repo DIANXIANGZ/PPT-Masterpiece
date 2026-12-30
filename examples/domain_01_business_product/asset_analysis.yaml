@@ -1,0 +1,34 @@
+assets:
+  WALKMAN:
+    status: OK
+    sha256: 2df484164b5264fe36135db6106e56aba37bfc2f3ab3cc319494352cf5392f84
+    width_px: 661
+    height_px: 540
+    aspect_ratio: 1.224
+    orientation: landscape
+    overall_edge_energy: 10.34
+    resolution_tier: medium
+    protected_regions: []
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks:
+    - label: control_panel
+      rect:
+      - 0.22
+      - 0.34
+      - 0.5
+      - 0.4
+      crop_px:
+      - 330
+      - 216
+      edge_energy: 15.54
+      status: INSUFFICIENT_DETAIL
+      recommendation: 原图局部仅 330x216 px（低于阈值 220 px），细节不可辨，请补充该部位近照，严禁凭空补画纹理或裂纹
+    path: assets/B17_sony_walkman.jpg
+    purpose: detail_source
+    usage_rule: mandatory

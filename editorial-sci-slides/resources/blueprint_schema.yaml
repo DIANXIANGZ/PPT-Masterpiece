@@ -1,7 +1,8 @@
 # ==============================================================================
 # Deck Blueprint Schema Contract (Stage 2 Output -> Stage 3 Input)
-# Supports both Mode A (preset) and Mode B (custom template / custom rules)
-# Validated by scripts/validate_blueprint.py and compiled by scripts/build_deck.py
+# Supports Mode A (preset) & Mode B (custom), 100% backward compatible with v1.1.0.
+# Every optional visual-upgrade field below is actively read & validated by
+# validate_blueprint.py, build_deck.py, and qa_audit.py.
 # ==============================================================================
 
 deck_meta:
@@ -16,8 +17,10 @@ deck_meta:
   affiliation: string                 # Optional
   date: string                        # Optional
   theme_preset: string                # "editorial_sci_warm_cool" or "custom"
-  template_pptx: string               # Custom mode: absolute path to user .pptx template (optional)
+  template_pptx: string               # Custom mode: path to user .pptx template (optional)
   inheritance_policy: string          # strict_master | layout_adapt | style_reference
+  allow_custom_opening: boolean       # Optional: allow Slide 1 to use non-L01 layout when content demands it
+  allow_custom_closing: boolean       # Optional: allow final slide to use conclusion layout (e.g. L08/L09) instead of L13
 
 visual_plan:
   cover_photo_path: string            # Optional local path (preset or custom cover)
@@ -28,23 +31,78 @@ slides:
   - slide_number: integer             # 1..N strictly sequential
     layout_id: string                 # One of L01..L13 (defines semantic content structure)
     template_layout_index: integer    # Custom mode: index into user template.slide_layouts (optional)
-    background_tier: string           # cover_photo_scrim | photo_veil | gradient_warm_left | gradient_cool_left | template_inherited
-    section_tag: string               # Custom mode: maps slide to a brief.content_requirements.mandatory_outline section
+    background_tier: string           # cover_photo_scrim | photo_veil | gradient_warm_left | gradient_cool_left | template_inherited | paper_neutral | dark_neutral
+    section_tag: string               # Custom mode: maps slide to brief.content_requirements.mandatory_outline
+    slide_task: string                # Optional (F01): contextualize_scene | inspect_object | compare_conditions | trace_process | evaluate_claim | data_only_evidence
+    reading_order:                    # Optional (F01): working-file reading sequence (never printed on canvas)
+      - string
+    comparison_group:                 # Optional (F03): allows consecutive identical layout when metric/unit/axis/frame match
+      id: string
+      metric: string                  # Optional metric name
+      unit: string                    # Required comparable unit (mismatch flags warning + PENDING, never auto-converts)
+      denominator: string             # Optional (B05/D01): denominator/window boundary (forbid merging different denominators)
+      kind: string                    # Optional: "same_location_over_time" | "multi_condition" | "multi_series"
+      axis_range: [number, number]    # Locked [min, max] axis scale
+      condition_label: string         # Optional experimental/period condition label
+      frame_rect_cm: [number, number, number, number]
+    continuity_exception:             # Optional (F03): explicit progression exception for adjacent same-layout slides
+      group_id: string
+      kind: "comparison" | "progression"
+      reason: string
     kicker: string                    # Optional small label above title
     title: string                     # Question or assertion title
     title_accent_line: string         # Optional second line rendered in accent color
+    title_zone_cm: [number, number, number, number]  # Optional negative-space title box [l, t, w, h] in cm
+    title_on_dark: boolean            # Optional: render title in white when placed on dark negative space
     takeaway: string                  # Optional bottom accent conclusion sentence
-    footer_left: string               # Required on content slides (source / attribution / epistemic disclaimer)
+    footer_left: string               # Required on content slides (source / date / condition boundary)
     epistemic_tags:
       - "VERIFIED_DATA" | "LITERATURE_CITED" | "CONCEPTUAL_MODEL" | "HYPOTHESIS_UNVERIFIED"
     evidence_ids:                     # Must match IDs in brief.ground_truth_ledger
       - "E1"
-    primary_visual:
-      type: string                    # image | user_asset | dot_array | stacked_bars | donut_trio | scatter_plot | none
-      asset_id: string                # Custom mode: references brief.user_assets[].asset_id
-      asset_path: string              # Optional direct path (if type=image)
-      crop_policy: string             # preserve_full | allow_crop_fill (inherited from user_assets when asset_id set)
-      caption: string                 # Optional muted caption under visual
-      spec: object                    # Structured payload for built-in chart renderers
+    data_check:                       # Optional (F03/D01): per-datum binding audited against chart bars, tables & labels
+      - label: string
+        category: string              # Period / category / row key (identity-matched, order-independent)
+        series: string                # Optional series or table column header
+        value: string                 # Expected formatted value (e.g. "12.3%")
+        numeric_value: number         # Optional numeric value for chart height / coordinate encoding check
+        unit: string
+        denominator: string           # Optional denominator boundary (e.g. "新车销量" vs "车辆存量")
+        window: string                # Optional statistical time window
+        condition: string
+        target_type: string           # Optional: "auto" | "bar_chart" | "table" | "multi_series" | "kpi" | "text"
+    data_reconciliation:              # Optional (D02): exact weighted-average / sum / simulated-data checks
+      simulated: boolean
+      weighted_checks:
+        - label: string
+          expected_pct: number
+          weights: [number]
+          rates: [number]
+    primary_visual:                   # Legacy single visual (mutually exclusive with `visuals`)
+      type: string                    # image | user_asset | dot_array | stacked_bars | donut_trio | scatter_plot | bar_chart | multi_series_overlay | small_multiples | none
+      asset_id: string
+      asset_path: string
+      crop_policy: string             # preserve_full | allow_crop_fill
+      caption: string
+      spec: object
+    visuals:                          # Optional (F02): multiple independent visuals & traceable native <a:srcRect> details
+      - asset_id: string              # Registered ID in brief.user_assets
+        object_id: string             # Unique per slide (whole -> user_asset::<aid>, detail -> detail::<aid>::<oid>)
+        rect_cm: [number, number, number, number]
+        crop_policy: string           # preserve_full | allow_crop_fill | allow_detail_crop
+        source_rect: [number, number, number, number]  # Optional normalized [x, y, w, h] in [0, 1] -> native <a:srcRect>
+        derived_from_asset_id: string # Required to equal asset_id when source_rect is set
+        min_detail_px: integer        # Optional detail clarity threshold (default 220px)
+        location_id: string           # Optional (研测1): physical site identifier for cross-time same-location lock
+        observation_date: string      # Optional (研测1): imaging/observation date (e.g. "1986-07-28")
+        caption: string               # Observable audience-facing caption (no internal jargon)
+        caption_rect_cm: [number, number, number, number]
+        relation_note: string         # Optional note clarifying independent specimen/time relation
+    text_rows:                        # Optional exact-cm editable textboxes
+      - id: string
+        style: string
+        rect_cm: [number, number, number, number]
+        text: string
+        align: "left" | "right"
     content: object                   # Layout-specific structured payload (L01..L13)
     speaker_notes: string             # Required non-empty narration + full details/citations

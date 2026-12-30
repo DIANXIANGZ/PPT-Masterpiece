@@ -270,13 +270,41 @@ def render_via_pillow_preview(pptx_path: Path, out_dir: Path) -> list[Path]:
         return int(round((emu / EMU_PER_INCH) * px_per_in))
 
     def render_shape_list(shapes, canvas, draw, skip_placeholders: bool):
+        from pptx.oxml.ns import qn
         for shp in shapes:
             if skip_placeholders and shp.is_placeholder:
+                continue
+            # Skip hidden shapes in preview
+            hidden = False
+            for nv_tag in ("p:nvPicPr", "p:nvSpPr", "p:nvGrpSpPr"):
+                nv = shp._element.find(qn(nv_tag))
+                if nv is not None:
+                    cNvPr = nv.find(qn("p:cNvPr"))
+                    if cNvPr is not None and str(cNvPr.get("hidden") or "").lower() in ("1", "true"):
+                        hidden = True
+            if hidden:
+                continue
+            if shp.shape_type == MSO_SHAPE_TYPE.GROUP:
+                render_shape_list(shp.shapes, canvas, draw, skip_placeholders=skip_placeholders)
                 continue
             x, y, w, h = to_px(shp.left), to_px(shp.top), to_px(shp.width), to_px(shp.height)
 
             if shp.shape_type == MSO_SHAPE_TYPE.PICTURE:
                 im = Image.open(io.BytesIO(shp.image.blob)).convert("RGBA")
+                sr = shp._element.find(".//" + qn("a:srcRect"))
+                if sr is not None:
+                    l_f = int(sr.get("l") or 0) / 100000.0
+                    t_f = int(sr.get("t") or 0) / 100000.0
+                    r_f = int(sr.get("r") or 0) / 100000.0
+                    b_f = int(sr.get("b") or 0) / 100000.0
+                    if any((l_f, t_f, r_f, b_f)) and (l_f + r_f) < 0.999 and (t_f + b_f) < 0.999:
+                        iw, ih = im.size
+                        im = im.crop((
+                            int(round(iw * max(0.0, l_f))),
+                            int(round(ih * max(0.0, t_f))),
+                            max(1, int(round(iw * min(1.0, 1.0 - r_f)))),
+                            max(1, int(round(ih * min(1.0, 1.0 - b_f)))),
+                        ))
                 im = im.resize((max(1, w), max(1, h)), Image.Resampling.LANCZOS)
                 canvas.alpha_composite(im, (x, y))
                 continue
@@ -380,6 +408,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--backend", choices=["auto", "libreoffice", "keynote", "pillow_preview"], default="auto")
     parser.add_argument("--preview-width", type=int, default=0, help="Optional width (e.g. 1600) to resize rendered PNGs.")
+    parser.add_argument("--thumb-width", type=int, default=0, help="Optional thumbnail width (e.g. 400) for round-1 contact sheet.")
     args = parser.parse_args()
 
     if not args.pptx.exists():
@@ -433,6 +462,18 @@ def main() -> int:
     (args.out / "render_notice.txt").write_text("\n".join(notice_lines) + "\n", encoding="utf-8")
 
     make_contact_sheet(pngs, args.out / "contact_sheet.png")
+    if args.thumb_width > 0:
+        tdir = args.out / f"thumbnails_{args.thumb_width}px"
+        tdir.mkdir(parents=True, exist_ok=True)
+        t_pngs = []
+        for p in pngs:
+            with Image.open(p) as im:
+                nw = args.thumb_width
+                nh = int(round(nw * (im.height / max(1, im.width))))
+                tp = tdir / p.name
+                im.resize((nw, nh), Image.Resampling.LANCZOS).save(tp, optimize=True)
+                t_pngs.append(tp)
+        make_contact_sheet(t_pngs, args.out / f"contact_sheet_{args.thumb_width}px.png")
     return 0
 
 

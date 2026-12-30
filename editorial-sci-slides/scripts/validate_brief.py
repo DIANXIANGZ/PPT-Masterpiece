@@ -16,6 +16,9 @@ import sys
 from pathlib import Path
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from asset_lineage import sha256_file
+
 VALID_MODES = {"preset", "custom"}
 VALID_DECK_TYPES = {"course_report", "thesis_proposal", "paper_talk", "tech_briefing"}
 VALID_LANGUAGES = {"zh", "en", "bilingual"}
@@ -28,7 +31,8 @@ VALID_EPISTEMIC_TAGS = {
 VALID_INHERITANCE = {"strict_master", "layout_adapt", "style_reference"}
 VALID_ASSET_KINDS = {"figure", "photo", "logo", "table_data", "icon"}
 VALID_USAGE_RULES = {"mandatory", "optional"}
-VALID_CROP_POLICIES = {"preserve_full", "allow_crop_fill"}
+VALID_CROP_POLICIES = {"preserve_full", "allow_crop_fill", "allow_detail_crop", "detail_crop"}
+VALID_PURPOSES = {"evidence", "atmosphere", "detail_source", "artwork"}
 VALID_CHECK_TYPES = {"auto", "visual", "manual"}
 KNOWN_STRUCTURED_CHECKS = {"slide_count", "verbatim", "outline_order", "required_assets"}
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -145,14 +149,49 @@ def validate_custom_sections(brief: dict, errors: list[str], warnings: list[str]
                 if crop not in VALID_CROP_POLICIES:
                     errors.append(f"user_assets[{aid or idx}].crop_policy invalid; use {sorted(VALID_CROP_POLICIES)}.")
 
+                purpose = item.get("purpose")
+                if purpose is not None and purpose not in VALID_PURPOSES:
+                    errors.append(f"user_assets[{aid or idx}].purpose `{purpose}` invalid; use {sorted(VALID_PURPOSES)}.")
+
+                for reg_field in ("protected_regions", "focus_regions"):
+                    pregs = item.get(reg_field)
+                    if pregs is not None:
+                        if not isinstance(pregs, list):
+                            errors.append(f"user_assets[{aid or idx}].{reg_field} must be a list.")
+                        else:
+                            for pr_i, pr in enumerate(pregs, 1):
+                                rect = pr.get("rect") if isinstance(pr, dict) else None
+                                if not (isinstance(rect, list) and len(rect) == 4 and all(isinstance(v, (int, float)) for v in rect)):
+                                    errors.append(f"user_assets[{aid or idx}].{reg_field}[{pr_i}] must specify rect: [x, y, w, h].")
+                                else:
+                                    rx, ry, rw, rh = [float(v) for v in rect]
+                                    if not (rw > 0 and rh > 0 and rx >= 0 and ry >= 0 and rx + rw <= 1.0001 and ry + rh <= 1.0001):
+                                        errors.append(
+                                            f"user_assets[{aid or idx}].{reg_field}[{pr_i}] rect {rect} out of normalized [0,1] bounds."
+                                        )
+
+                if purpose == "evidence" and (not item.get("source") or not item.get("license")):
+                    warnings.append(
+                        f"user_assets[{aid or idx}] (`evidence`) missing `source` or `license`; QA will flag provenance as PENDING."
+                    )
+
                 apath = str(item.get("path") or "").strip()
                 if not apath or is_placeholder(apath):
                     errors.append(f"user_assets[{aid or idx}].path is empty or placeholder.")
-                elif not resolve_path(apath, base_dir).exists():
-                    if usage == "mandatory":
-                        errors.append(f"Mandatory user asset `{aid}` file not found: `{apath}`.")
-                    else:
-                        warnings.append(f"Optional user asset `{aid}` file not found: `{apath}`.")
+                else:
+                    resolved = resolve_path(apath, base_dir)
+                    if not resolved.exists():
+                        if usage == "mandatory":
+                            errors.append(f"Mandatory user asset `{aid}` file not found: `{apath}` (keep draft status until supplied).")
+                        else:
+                            warnings.append(f"Optional user asset `{aid}` file not found: `{apath}`.")
+                    elif resolved.is_file():
+                        actual_digest = sha256_file(resolved)
+                        declared_digest = str(item.get("sha256") or "").strip().lower()
+                        if declared_digest and declared_digest != actual_digest:
+                            errors.append(
+                                f"user_assets[{aid or idx}] sha256 mismatch: declared `{declared_digest[:12]}` vs actual `{actual_digest[:12]}`."
+                            )
 
     fmt = brief.get("format_requirements")
     if isinstance(fmt, dict):

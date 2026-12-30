@@ -1,0 +1,29 @@
+assets:
+  FLUO_S04:
+    status: OK
+    sha256: 4ff7b9a57fc3a7132d7d400614f8e5d4e7dbd01b7dbbe73a64a45ca26c2f5b74
+    width_px: 531
+    height_px: 540
+    aspect_ratio: 0.983
+    orientation: square
+    overall_edge_energy: 23.99
+    resolution_tier: medium
+    protected_regions:
+    - label: eiv_scale_bar
+      rect:
+      - 0.82
+      - 0.92
+      - 0.16
+      - 0.06
+      source: user_annotated
+    safe_text_regions: []
+    uncertain_regions: []
+    negative_space_candidates: []
+    recommended_strategy: preserve_full_external_text
+    alternative_layouts:
+    - preserve_full_external_text
+    - split_column_preserve_full
+    focus_region_checks: []
+    path: assets/S04_dsx_fluorescence.jpg
+    purpose: detail_source
+    usage_rule: mandatory
